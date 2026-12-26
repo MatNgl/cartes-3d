@@ -1,11 +1,11 @@
 # La roue
 
-Deux des trois collections de [pizza-carte](../README.md), reprise telle quelle de l'ancien projet `pizza-design` (commit `3945ac6`). La carte d'un restaurant italien fictif, en 3D. Deux présentations, chacune en sept styles.
+Deux des trois collections de [cartes-3d](../README.md), reprise telle quelle de l'ancien projet `pizza-design` (commit `3945ac6`). La carte d'un restaurant italien fictif, en 3D. Deux présentations, chacune en sept styles.
 
 | Page | Lien | Ce qu'on y fait |
 |---|---|---|
-| La roue | https://matngl.github.io/pizza-carte/roue/ | On glisse le doigt : les pizzas roulent d'un écran à l'autre |
-| Vue de haut | https://matngl.github.io/pizza-carte/roue/catalogue.html | On fait défiler les pizzas vues de haut ; en toucher une l'ouvre en 3D, avec ses détails |
+| La roue | https://matngl.github.io/cartes-3d/roue/ | On glisse le doigt : les pizzas roulent d'un écran à l'autre |
+| Vue de haut | https://matngl.github.io/cartes-3d/roue/catalogue.html | On fait défiler les pizzas vues de haut ; en toucher une l'ouvre en 3D, avec ses détails |
 
 **Le mode commande** s'allume et s'éteint avec l'interrupteur en haut à droite, dans tous les styles des deux pages. Éteint : la carte du restaurant. Allumé : on ajoute au panier et on commande, sur place, à emporter ou en livraison.
 
@@ -13,15 +13,15 @@ Deux des trois collections de [pizza-carte](../README.md), reprise telle quelle 
 
 | Style | Lien direct | L'idée | Le texte pendant le glissement |
 |---|---|---|---|
-| Controra | [#controra](https://matngl.github.io/pizza-carte/roue/#controra) | La pizza est un soleil sur l'horizon, le verre est la mer | Les lettres coulent puis se relèvent |
-| Ruzzola | [#ruzzola](https://matngl.github.io/pizza-carte/roue/#ruzzola) | Les courbes sont la trajectoire de points fixés à la pizza | Les lettres du nom roulent comme des roues |
-| Lido | [#lido](https://matngl.github.io/pizza-carte/roue/#lido) | Un parasol vu du ciel, dont la toile tourne avec la pizza | Les lettres se plient comme de la toile |
-| Lume | [#lume](https://matngl.github.io/pizza-carte/roue/#lume) | Une seule lampe dans une pièce noire | Les lettres se couchent dans leur ombre |
-| Nebbia | [#nebbia](https://matngl.github.io/pizza-carte/roue/#nebbia) | Fond pâle, verre cannelé, lettres fines | Les lettres glissent derrière les cannelures |
-| Tovaglia | [#tovaglia](https://matngl.github.io/pizza-carte/roue/#tovaglia) | La trattoria italienne : nappe à carreaux, store tricolore, assiettes en majolique | Les lettres sautent comme une pâte qu'on lance |
-| Flipper | [#flipper](https://matngl.github.io/pizza-carte/roue/#flipper) | Le diner américain des années 80 : banquettes en vinyle, damier, chrome et néon | Les lettres tournent comme les pages d'un juke-box |
+| Controra | [#controra](https://matngl.github.io/cartes-3d/roue/#controra) | La pizza est un soleil sur l'horizon, le verre est la mer | Les lettres coulent puis se relèvent |
+| Ruzzola | [#ruzzola](https://matngl.github.io/cartes-3d/roue/#ruzzola) | Les courbes sont la trajectoire de points fixés à la pizza | Les lettres du nom roulent comme des roues |
+| Lido | [#lido](https://matngl.github.io/cartes-3d/roue/#lido) | Un parasol vu du ciel, dont la toile tourne avec la pizza | Les lettres se plient comme de la toile |
+| Lume | [#lume](https://matngl.github.io/cartes-3d/roue/#lume) | Une seule lampe dans une pièce noire | Les lettres se couchent dans leur ombre |
+| Nebbia | [#nebbia](https://matngl.github.io/cartes-3d/roue/#nebbia) | Fond pâle, verre cannelé, lettres fines | Les lettres glissent derrière les cannelures |
+| Tovaglia | [#tovaglia](https://matngl.github.io/cartes-3d/roue/#tovaglia) | La trattoria italienne : nappe à carreaux, store tricolore, assiettes en majolique | Les lettres sautent comme une pâte qu'on lance |
+| Flipper | [#flipper](https://matngl.github.io/cartes-3d/roue/#flipper) | Le diner américain des années 80 : banquettes en vinyle, damier, chrome et néon | Les lettres tournent comme les pages d'un juke-box |
 
-Le nom du style marche aussi pour le catalogue, par exemple [catalogue.html#lido](https://matngl.github.io/pizza-carte/roue/catalogue.html#lido).
+Le nom du style marche aussi pour le catalogue, par exemple [catalogue.html#lido](https://matngl.github.io/cartes-3d/roue/catalogue.html#lido).
 
 ## La carte
 
@@ -30,7 +30,7 @@ Dix-sept produits en cinq familles : trois antipasti, deux pâtes, huit pizzas, 
 - **Le menu des familles** (`src/familles.js`) est le même dans la roue et la vue de haut. Avec une seule famille, il disparaît : c'est alors une pizzeria.
 - **Un plat** est un seul modèle déjà dressé (`src/scene/plat.js`). Il roule comme une pizza, mais ne se compose pas.
 - **Une boisson** est montrée de face, sur un rond de la couleur du style (`rond`, dans chaque style). Elle tourne sur elle-même au lieu de rouler.
-- **Ajouter un plat** : le prendre dans la banque (`node outils/prendre.mjs ../pizza-carte/roue mon_plat`), l'ajouter à `PLATS` dans `src/carte.js` et à `PRIX`, lui donner ses couleurs dans les sept fichiers de `src/styles/`, puis faire ses images : `node roue/scripts/plats.cjs mon_plat`.
+- **Ajouter un plat** : le prendre dans la banque (`node outils/prendre.mjs ../cartes-3d/roue mon_plat`), l'ajouter à `PLATS` dans `src/carte.js` et à `PRIX`, lui donner ses couleurs dans les sept fichiers de `src/styles/`, puis faire ses images : `node roue/scripts/plats.cjs mon_plat`.
 
 ## Utilisation
 

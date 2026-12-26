@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: https://matngl.github.io/pizza-carte/
+      url: https://matngl.github.io/cartes-3d/
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

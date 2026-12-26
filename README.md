@@ -1,4 +1,4 @@
-# Pizza Carte : la carte d'un restaurant en 3D
+# Cartes 3D
 
 Prototype pour montrer à des restaurateurs ce qu'on peut faire de leur carte : des plats modélisés dans Blender, onze styles présentés dans trois collections, et la commande en ligne dans chacun. Les restaurants sont **fictifs**.
 
@@ -14,7 +14,7 @@ Une seule barre sur les trois accueils (`src/commun/accueil.js`) : les collectio
 
 **Séparé** : En scène d'un côté, La roue et Vue de haut de l'autre, ont chacun leur moteur 3D et ses modèles. La roue garde plusieurs pizzas en mémoire, donc un format plus léger (KTX2) ; En scène n'en montre qu'une, en webp. Une page ne charge jamais que son moteur.
 
-**En ligne : https://matngl.github.io/pizza-carte/**
+**En ligne : https://matngl.github.io/cartes-3d/**
 
 ## Lancer le site
 

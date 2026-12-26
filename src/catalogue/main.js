@@ -11,7 +11,7 @@ import './catalogue.css';
 const names = [...document.querySelectorAll('.band b')].map((b) => ({ b, own: b.innerHTML, style: b.innerHTML.split('<small')[0].replace('<br>', ' '), fit: ajuster(b, () => b.parentElement.clientWidth * (innerWidth < 700 ? 0.5 : 0.6), { haut: () => b.parentElement.clientHeight * 0.84, mini: 14 }) }));
 function paintNames() {
   for (const { b, own, style, fit } of names) { b.classList.toggle('nom-resto', !!RESTO); if (RESTO) { const small = document.createElement('small'); small.textContent = style; b.replaceChildren(RESTO.nom, small); } else b.innerHTML = own; fit(); }
-  document.title = RESTO ? `La carte de ${RESTO.nom} | Pizza Carte` : TITLE;
+  document.title = RESTO ? `La carte de ${RESTO.nom} | Cartes 3D` : TITLE;
 }
 const TITLE = document.title; if (RESTO) paintNames();
 

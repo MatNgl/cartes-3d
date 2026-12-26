@@ -22,7 +22,7 @@ const banque = {
     if (manque.length) this.error(`aliments.json attend des fichiers absents de public : ${manque.join(', ')}`);
   },
   // une image d’aperçu qui change prend une nouvelle adresse : les messageries gardent l’ancienne en mémoire
-  transformIndexHtml: (html) => html.replace(/(\.\/|\/pizza-carte\/)((?:img|partage)\/[\w/-]+\.(?:webp|jpg))/g, (tout, base, f) => (images[f] ? `${base}${f}?v=${images[f]}` : tout)),
+  transformIndexHtml: (html) => html.replace(/(\.\/|\/cartes-3d\/)((?:img|partage)\/[\w/-]+\.(?:webp|jpg))/g, (tout, base, f) => (images[f] ? `${base}${f}?v=${images[f]}` : tout)),
 };
 
 // base relative : le site fonctionne sous https://<user>.github.io/<repo>/

@@ -8,9 +8,9 @@ Les deux dépôts côte à côte, `npm install` fait dans la banque :
 
 ```sh
 cd blender-aliments
-node outils/prendre.mjs ../pizza-carte/roue --verifie   # ce qui a changé
-node outils/prendre.mjs ../pizza-carte/roue             # copie, et convertit les modèles en KTX2
-cd ../pizza-carte/roue && bash scripts/images.sh diavola   # refait les images des pizzas concernées
+node outils/prendre.mjs ../cartes-3d/roue --verifie   # ce qui a changé
+node outils/prendre.mjs ../cartes-3d/roue             # copie, et convertit les modèles en KTX2
+cd ../cartes-3d/roue && bash scripts/images.sh diavola   # refait les images des pizzas concernées
 ```
 
 `aliments.json` note ce que le site a pris, dans quelle version, la recette de chaque pizza (clé `recettes`, écrite par la commande) et l'empreinte de chaque fichier. L'empreinte entre dans l'adresse (`?v=`) : un visiteur reçoit tout de suite la nouvelle version.
@@ -47,7 +47,7 @@ Pour en ouvrir une autre : dans la banque, l'ajouter à `PLUS` dans `src/data/re
 ## Ajouter une pizza
 
 1. **Dans la banque** : la recette dans `src/data/pizzas.js` et `blender/recettes.json`, puis la pose, le catalogue et la version.
-2. **La prendre** : `node outils/prendre.mjs ../pizza-carte/roue ma_pizza`.
+2. **La prendre** : `node outils/prendre.mjs ../cartes-3d/roue ma_pizza`.
 3. **La carte**, dans `src/carte.js` : une ligne avec l'identifiant de la pizza, `ecrits` et les détails. Son prix va dans `src/commun/prix.js`, à la racine.
 4. **Les couleurs** : une ligne par style, dans les sept fichiers de `src/styles/`.
 5. `bash scripts/images.sh ma_pizza`, puis les contrôles du README.
