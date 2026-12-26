@@ -9,7 +9,7 @@ const { chromium } = require('playwright'); (async () => {
   const vu = [];
   for (const s of process.argv[3] ? [process.argv[3]] : ['controra', 'ruzzola', 'lido', 'lume', 'nebbia', 'tovaglia', 'flipper']) {
     await p.tap(`#sommaire a[data-style=${s}]`); await p.waitForFunction(`__carte.etat.style==='${s}' && __carte.etat.leve===1 && !__carte.etat.tourne`, null, { timeout: 30000 });
-    const s2 = await c.newCDPSession(p); const T = (type, x) => s2.send('Input.dispatchTouchEvent', { type, touchPoints: x === undefined ? [] : [{ x, y: 260 }] });
+    const s2 = await c.newCDPSession(p); const T = (type, x, y = 260) => s2.send('Input.dispatchTouchEvent', { type, touchPoints: x === undefined ? [] : [{ x, y }] });
     await T('touchStart', 10); await T('touchMove', 200); await T('touchEnd'); const bord = await p.evaluate('__carte.roue.p'); // bord gauche : au système
     await T('touchStart', 320); for (const x of [280, 230, 180]) { await T('touchMove', x); } await T('touchEnd'); await p.waitForFunction('!__carte.etat.tourne');
     // toucher une voisine l'amène ; toucher le centre l'agrandit ; on glisse aussi en grand ; un second toucher range
@@ -17,7 +17,7 @@ const { chromium } = require('playwright'); (async () => {
     const attendu = async (quoi, x, y, r) => { await p.touchscreen.tap(x, y); await calme(); const e = await etat(); if (String(e) !== String(r)) err.push(`${s} ${quoi} : ${e}, attendu ${r}`); };
     await attendu('voisine droite', 382, 330, [2, 0]); await attendu('voisine gauche', 8, 330, [1, 0]); await attendu('agrandir', 195, 300, [1, 1]);
     await p.screenshot({ path: `${O}/plein_${s}.png` });
-    await T('touchStart', 300); for (const x of [260, 200, 150]) await T('touchMove', x); await T('touchEnd'); await calme(); if (String(await etat()) !== '2,1') err.push(`${s} glisser en grand : ${await etat()}`);
+    await T('touchStart', 300, 640); for (const x of [260, 200, 150]) await T('touchMove', x, 640); await T('touchEnd'); await calme(); if (String(await etat()) !== '2,1') err.push(`${s} glisser en grand : ${await etat()}`);
     await attendu('ranger', 195, 300, [2, 0]); await attendu('texte', 100, 560, [2, 0]);
     vu.push([s, bord, await p.evaluate(() => [__carte.roue.p, document.querySelector('.noms .la').textContent, document.querySelector('meta[name=theme-color]').content])].join(' '));
     await p.tap(vu.length % 2 ? '.enseigne' : '.coin .retour'); await p.waitForSelector('#sommaire:not([hidden])');

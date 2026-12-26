@@ -14,6 +14,7 @@ import { tirer } from './versions.js';
 import { ajuster, nomDe } from '../../src/commun/resto.js';
 import { placeEnseigne } from './familles.js';
 import { creerBouton3D, regler3D, trois } from './trois.js';
+import { DESCEND, debout, estVerre, pentes } from './debout.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -63,7 +64,8 @@ function cadrer() {
   const chute = g.plein?.chute ?? 0; site.classList.toggle('zoom', z !== 0);
   texte.degager(z, chute, g.plein ? g.horizon + chute + poignee.offsetHeight - g.mesure.nomHaut : 0); $('.verre').style.transform = eclats.style.transform = poignee.style.transform = z ? `translateY(${(z * chute).toFixed(2)}px)` : '';
   eclats.style.opacity = z ? seul.toFixed(3) : '';
-  const v = { ...g, rayon: g.rayon * vue.zoom, pente: vue.pente, sol: Math.cos(vue.pente) / Math.cos(A_PLAT) };
+  const v = { ...g, rayon: g.rayon * vue.zoom, pente: vue.pente, sol: Math.cos(vue.pente) / Math.cos(A_PLAT), bas3D: 0 };
+  { const k = Math.floor(roue.p), f = roue.p - k, part = (estVerre(CARTE[modulo(k)]) ? 1 - f : 0) + (estVerre(CARTE[modulo(k + 1)]) ? f : 0); v.bas3D = part * DESCEND * debout(vue.pente) * Math.sin(vue.pente) * v.rayon; } // sous un verre debout, le sol descend avec lui
   if (moteur) { moteur.cadrer(v); fond.cadrer(v); extra?.cadrer(v); }
   for (const im of fixes.children) Object.assign(im.style, { left: `${g.cx}px`, top: `${g.cy}px`, width: `${g.rayon * 2.2}px`, height: `${g.rayon * 2.2}px` });
 }
@@ -88,6 +90,7 @@ function peindre() {
   if (moteur && !secours) {
     const voile = reduit ? doux(Math.abs(1 - 2 * f)) : 1; canvas.style.opacity = voile === 1 ? '' : voile;
     const places = proches.map((v) => ({ id: v.id, x: g.cx + v.dx * vue.zoom, y: g.cy, loin: v.loin, angle: v.angle }));
+    if (vue.pente > 0.13 && liste.some((v) => estVerre(CARTE[modulo(v.k)]))) cadrer(); // le sol suit pendant qu'on passe d'un verre à une pizza
     fond.poser(places); extra?.poser(places); moteur.dessiner(liste);
   } else [...fixes.children].forEach((im, i) => { const o = i === modulo(k0) ? 1 - f : i === modulo(k0 + 1) ? f : 0; if (o && !im.src) im.src = im.dataset.src; im.style.opacity = o; });
   decor?.(proches, g);
@@ -180,14 +183,15 @@ perso.onclick = ouvrirAtelier;
 const panier = creerPanier({ hote: site, reduit, changer: servir }); servir(panier.actif);
 
 /* ---------- la 3D : en plein écran, la pizza du centre se penche et se tourne au doigt ---------- */
-const A_PLAT = 7 * rad, PENCHEE = 0.5, PENTE_MAX = 1.05, ZOOM_MAX = 2, VIF = 240; // A_PLAT : l'inclinaison de la roue (scene/moteur.js)
-const vue = { pente: A_PLAT, vp: 0, versPente: PENCHEE, zoom: 1, vz: 0, versZoom: 1, va: 0 }, tours = new Map(); // tours : de combien chaque pizza a été tournée à la main
+const A_PLAT = 7 * rad, PENCHEE = 0.5, PENTE_MAX = 1.05, ZOOM_MAX = 2; // A_PLAT : l'inclinaison de la roue (scene/moteur.js)
+const vue = { pente: A_PLAT, vp: 0, versPente: PENCHEE, zoom: 1, vz: 0, versZoom: 1, va: 0 }, bornes = () => pentes(CARTE[modulo(roue.cible)], PENCHEE, PENTE_MAX), tours = new Map(); // tours : de combien chaque pizza a été tournée à la main
 const en3D = () => zoom.cible === 1 && trois.actif && !!moteur && !secours;
 const bouton3D = creerBouton3D(() => { if (!pret || !style || compo.cible) return; if (!zoom.cible) { regler3D(true); return agrandir(true); } regler3D(!trois.actif); presenter(); }); site.append(bouton3D.el);
 /** Au moment où la 3D s'allume, elle se penche et tourne un peu : on comprend qu'on peut la prendre. */
-function presenter() { bouton3D.peindre({ ouvre: !zoom.cible }); prises.clear(); prise = null; vue.versZoom = 1; vue.versPente = PENCHEE; vue.va = en3D() && !reduit ? -1.1 : 0; reveiller(); }
+function presenter() { bouton3D.peindre({ ouvre: !zoom.cible }); prises.clear(); prise = null; vue.versZoom = 1; vue.versPente = bornes().repos; vue.va = en3D() && !reduit ? -1.1 : 0; reveiller(); }
+let sur = 0;
 function tournerVue(dt) {
-  if (prises.size) return true; let bouge = false; const oui = en3D(), k = roue.cible;
+  if (prises.size) return true; let bouge = false; const oui = en3D(), k = roue.cible, b = bornes(); if (k !== sur) { sur = k; vue.versPente = b.repos; } // une pizza et un verre ne se regardent pas du même côté
   if (oui && vue.va) { vue.va *= Math.exp(-2.6 * dt); tours.set(k, (tours.get(k) ?? 0) + vue.va * dt); if (Math.abs(vue.va) < 0.02) vue.va = 0; bouge = true; } else vue.va = 0;
   for (const [n, v, vers, f] of [['pente', 'vp', oui ? vue.versPente : A_PLAT, 46], ['zoom', 'vz', oui ? vue.versZoom : 1, 120]]) {
     if (vue[n] === vers && !vue[v]) continue; bouge = true; if (reduit) { vue[n] = vers; vue[v] = 0; continue; }
@@ -195,27 +199,26 @@ function tournerVue(dt) {
   }
   return bouge;
 }
-// Comme dans Vue de haut : un geste vif sur le côté amène la suivante, un geste posé la tourne et la penche, deux doigts l'approchent.
+// Comme dans Vue de haut : le doigt posé sur la pizza la tourne et la penche toujours, deux doigts l'approchent. On passe à la suivante en glissant sur son nom, en bas.
 const prises = new Map(); let prise = null;
 const ecartDoigts = () => { const [a, b] = [...prises.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
 /** Rend vrai si la 3D prend ce doigt pour elle. */
 function prendre(e) {
   if (!en3D() || lancee || doigt !== null || prises.size > 1 || (!prises.size && e.clientY > g.horizon + g.plein.chute - 26)) return false;
   prises.set(e.pointerId, { x: e.clientX, y: e.clientY, t: e.timeStamp }); vue.va = vue.vp = vue.vz = 0; vue.versPente = vue.pente; vue.versZoom = vue.zoom;
-  if (prises.size === 1) prise = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, tourne: false }; else { parcouru = 99; prise = { tourne: true, ecart: ecartDoigts(), zoom: vue.zoom }; }
+  if (prises.size === 1) prise = { id: e.pointerId, x: e.clientX, y: e.clientY, tourne: false }; else { parcouru = 99; prise = { tourne: true, ecart: ecartDoigts(), zoom: vue.zoom }; }
   try { site.setPointerCapture(e.pointerId); } catch { /* pointeur déjà parti */ } return true;
 }
 /** Rend vrai si ce mouvement lui appartient. */
 function suivrePrise(e) {
   const d = prises.get(e.pointerId); if (!d) return false;
   if (!prise.tourne) {
-    const dx = Math.abs(e.clientX - prise.x), dy = Math.abs(e.clientY - prise.y); if (Math.hypot(dx, dy) < 8) return true; parcouru = 99;
-    if (dx > dy * 1.2 && vue.zoom < 1.12 && e.timeStamp - prise.t < VIF) { prises.clear(); prise = null; vue.versPente = PENCHEE; doigt = e.pointerId; x0 = e.clientX; roue.saisir(e.timeStamp); document.body.classList.add('tenue'); return false; } // vers la voisine
+    if (Math.hypot(e.clientX - prise.x, e.clientY - prise.y) < 8) return true; parcouru = 99;
     prise.tourne = true; Object.assign(d, { x: e.clientX, y: e.clientY, t: e.timeStamp }); return true;
   }
   const dx = e.clientX - d.x, dy = e.clientY - d.y, dt = Math.max(4, e.timeStamp - d.t) / 1000; Object.assign(d, { x: e.clientX, y: e.clientY, t: e.timeStamp });
   if (prises.size === 2) vue.zoom = vue.versZoom = Math.min(ZOOM_MAX, Math.max(0.9, prise.zoom * ecartDoigts() / prise.ecart));
-  else { const a = dx / (g.rayon * vue.zoom), k = roue.cible; tours.set(k, (tours.get(k) ?? 0) + a); vue.va = vue.va * 0.5 + (a / dt) * 0.5; vue.pente = vue.versPente = Math.min(PENTE_MAX, Math.max(0.02, vue.pente - dy / g.rayon * 0.75)); }
+  else { const a = dx / (g.rayon * vue.zoom), k = roue.cible; tours.set(k, (tours.get(k) ?? 0) + a); vue.va = vue.va * 0.5 + (a / dt) * 0.5; vue.pente = vue.versPente = Math.min(bornes().max, Math.max(bornes().min || 0.02, vue.pente - dy / g.rayon * 0.75)); }
   cadrer(); if (essai) peindre(); reveiller(); return true;
 }
 function lacherPrise(e) {

@@ -64,11 +64,11 @@ Chaque pizza a une référence et cinq alternatives. Le visiteur en voit une, ti
 
 ## Au nom d'un restaurant
 
-`demo.html` met les onze styles au nom d'un vrai restaurant : nom, adresse, couleur, plats servis et prix. Rien n'est enregistré en ligne, tout est dans le lien (`?resto=Chez+Marco&couleur=17463a&prix=regina.12&sans=spritz`). Sans ces mots dans l'adresse, les styles restent ceux d'origine.
+Un champ flottant, sur les trois accueils, prend le nom d'un restaurant : les onze styles le portent aussitôt, en-têtes et cartons à pizza compris. Le nom est dans l'adresse (`?resto=Chez+Marco`) et suit de page en page : il suffit d'envoyer le lien. Sans lui, les styles gardent leurs noms.
 
-- `src/commun/resto.js` lit l'adresse, décline la couleur (toujours lisible, quelle qu'elle soit) et la fait suivre de page en page.
+- `src/commun/accueil.js` : le champ. `src/commun/resto.js` : le nom, et sa taille ajustée à la place disponible.
 - `src/commun/carton.js` imprime le nom sur le couvercle du carton, dans les lettres du style.
-- La couleur habille les en-têtes, les boutons et les fonds. Les couleurs propres à chaque plat ne changent pas.
+- L'adresse comprend aussi `lieu`, `couleur`, `prix` et `sans`, pour préparer un lien à la main (voir `resto.js`).
 
 ## La commande en ligne
 

@@ -14,6 +14,7 @@ import { creerAtelier } from './atelier.js';
 import { tirer } from './versions.js';
 import { creerRoue } from './roue.js';
 import { creerBouton3D, regler3D, trois } from './trois.js';
+import { DESCEND, debout, estVerre, pentes } from './debout.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -60,7 +61,7 @@ let haut = 0; catalogue.addEventListener('scroll', () => { const y = Math.max(0,
 let dprMax = 2, pannes = 0;
 let moteur = null, plateau = null, pretMoteur = null, tour = 0;
 const vue = { angle: 0, pente: 0, zoom: 1, va: 0, vp: 0, vz: 0, versPente: 0, versZoom: 1, versAngle: null }; let g = null, vive = false, tourne = false, dernier = 0;
-const PENTE = 0.66, PENTE_MAX = 1.2, ZOOM_MAX = 2;
+const PENTE = 0.66, PENTE_MAX = 1.2, ZOOM_MAX = 2, bornes = () => pentes(CARTE.find((x) => x.id === ouverte), PENTE, PENTE_MAX);
 
 function reveillerMoteur() {
   pretMoteur ??= (async () => {
@@ -77,7 +78,7 @@ function reveillerMoteur() {
 // q : 0, la fiche est là ; 1, il n'en reste que le nom et la pizza prend l'écran. Le doigt, le toucher et la poignée ne font que bouger q ; tout le reste se lit dessus.
 const paysage = matchMedia('(min-aspect-ratio: 23/20)'), fiche = $('#detail .fiche'), poignee = $('.poignee'), tirable = () => !!style && !paysage.matches; // sur téléphone tenu droit
 const RESTE = ['.cout', '.avec', 'dl', '.duo', '.carte-libre'].map((s) => $(`#detail ${s}`)); // tout sauf le nom
-let q = 0, vq = 0, versQ = 0, plein = false; const pente = () => (!trois.actif ? 0 : versQ ? 0.42 : atelier.ouvert ? 0.42 : PENTE); // en entier, elle se redresse
+let q = 0, vq = 0, versQ = 0, plein = false; const pente = () => (!trois.actif ? 0 : bornes().min ? bornes().repos : versQ ? 0.42 : atelier.ouvert ? 0.42 : PENTE); // en entier, elle se redresse
 function cadre() { // la place de la pizza, entre la vue normale et la vue en entier
   if (!g) return; const { n, p } = g, m = (a, b) => a + (b - a) * q; g.rayon = m(n.rayon, p.rayon); g.cy = m(n.H, p.H) / 2; g.pas = Math.max(3, g.L / 2 / g.rayon + 1.5); /* pas : de quoi sortir en entier, assiette comprise */
   detail.style.setProperty('--d', `${2 * g.rayon}px`); bouton3D.el.style.bottom = paysage.matches ? '' : `${g.bas - q * g.course + 12}px`; fiche.style.translate = q ? `0 ${q * g.course}px` : ''; if (!roule) { for (const e of RESTE) e.style.opacity = q ? Math.max(0, 1 - 1.6 * q) : ''; grand.style.translate = plein ? `0 ${g.cy - g.H / 2}px` : ''; }
@@ -128,15 +129,16 @@ function dessiner() {
     for (const [e, vite] of TEXTES) { const f = Math.min(1, Math.max(0, (Math.abs(s) * vite - 0.05) / 0.43)); e.style.translate = `${-s * vite * Math.min(120, 0.7 * g.rayon)}px`; e.style.opacity = (1 - f) * (vite > 1 ? Math.max(0, 1 - 1.6 * q) : 1); }
   }
   if (!moteur || moteur.perdu || !(vive || roule)) return;
-  v = v.filter((o) => !o.photo).map((o) => ({ id: recette(o.k).id, x: o.x, angle: angleDe(o.k) - o.x })); // sans patinage : angle = distance / rayon
-  moteur.cadrer({ rayon: g.rayon * vue.zoom, cx: g.cx, cy: g.cy - g.rayon * 0.05 * vue.pente, pente: vue.pente });
+  v = v.filter((o) => !o.photo).map((o) => ({ id: recette(o.k).id, x: o.x, angle: angleDe(o.k) - o.x, y: estVerre(recette(o.k)) ? -DESCEND * debout(vue.pente) : 0 })); // sans patinage : angle = distance / rayon
+  const part = v.reduce((n, o) => n + (estVerre(CARTE.find((x) => x.id === o.id)) ? Math.max(0, 1 - Math.abs(o.x) / g.pas) : 0), 0), recul = 1 - 0.23 * Math.min(1, part) * debout(vue.pente); // un verre debout est haut : on recule pour le voir en entier
+  moteur.cadrer({ rayon: g.rayon * vue.zoom * recul, cx: g.cx, cy: g.cy - g.rayon * 0.05 * vue.pente, pente: vue.pente });
   plateau.poser(v.map((o) => ({ ...o, adresse: assiette(style, o.id) }))); moteur.dessiner(v);
 }
 /** La pizza la plus proche du centre devient celle de la fiche. */
 function suivreRoue() {
   const k = Math.round(roue.p), r = recette(k); if (r.id === ouverte) return; const avant = CARTE.findIndex((x) => x.id === ouverte), k0 = [k - 1, k + 1, k - 2, k + 2].find((n) => ((n % N) + N) % N === avant);
   if (k0 !== undefined) bases.set(k0, vue.angle); vue.angle = bases.get(k) ?? repos(r); tour++; ouverte = r.id; [grand, voisin] = [voisin, grand]; scene.prepend(grand); vive = prete(r.id); detail.classList.toggle('vive', vive); detail.classList.remove('autre');
-  remplir(r); history.replaceState(history.state, '', `#${style.id}/${r.id}`);
+  remplir(r); if (vive) vue.versPente = pente(); history.replaceState(history.state, '', `#${style.id}/${r.id}`);
 }
 function partir() { if (roule) return; roule = true; vue.va = 0; if (vive) { vue.versPente = pente(); vue.versZoom = 1; } detail.classList.add('roule'); }
 function arreter() { // plus rien ne roule : tout revient à sa place
@@ -242,9 +244,9 @@ function changer3D(oui) {
 const bouton3D = creerBouton3D(() => changer3D(!trois.actif)); detail.append(bouton3D.el); bouton3D.peindre();
 
 /* ---------- la prendre en main ---------- */
-// Un geste vif sur le côté, sur la pizza ou sur la fiche : la suivante arrive, au bout du doigt. Un geste posé fait tourner la pizza, vers le haut ou le bas il la penche, à deux doigts on s'approche.
-// Pendant qu'on compose ou de tout près, on ne change pas de pizza : le doigt la fait seulement tourner.
-const VIF = 240, doigts = new Map(); let geste = null, ecart = 0, zoom0 = 1, avale = 0;
+// En 3D, le doigt posé sur la pizza la tourne toujours : de côté elle tourne, vers le haut ou le bas elle se penche, à deux doigts on s'approche. C'est en glissant sur la fiche qu'on passe à la suivante.
+// 3D éteinte ou absente, glisser sur la pizza passe aussi à la suivante. Pendant qu'on compose, on ne change pas de pizza.
+const manipulable = () => trois.actif && !bouton3D.el.hidden, doigts = new Map(); let geste = null, ecart = 0, zoom0 = 1, avale = 0;
 const distance = () => { const [a, b] = [...doigts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
 const tenir = (e) => { try { detail.setPointerCapture(e.pointerId); } catch { /* pointeur déjà parti */ } };
 const prendre = (e) => { doigts.clear(); geste.mode = 'passer'; geste.x = e.clientX; tenir(e); if (!reduit) { partir(); roue.saisir(e.timeStamp); reveiller(); } };
@@ -260,7 +262,7 @@ detail.addEventListener('pointermove', (e) => {
   if (!geste) return;
   if (!geste.mode && e.pointerId === geste.id) {
     const dx = Math.abs(e.clientX - geste.x0), dy = Math.abs(e.clientY - geste.y0); if (Math.hypot(dx, dy) < 8) return;
-    if (dx > dy * 1.2 && !atelier.ouvert && (!geste.dessus || !vive || !trois.actif || (vue.zoom < 1.12 && e.timeStamp - geste.t0 < VIF))) return prendre(e);
+    if (dx > dy * 1.2 && !atelier.ouvert && (!geste.dessus || !manipulable())) return prendre(e);
     if (geste.tire && dy > dx) { // la jointure entre la pizza et la fiche, ou la fiche elle-même
       if (e.clientY < geste.y0 && !versQ && q === 0) { doigts.delete(e.pointerId); geste = null; return; } // déjà en haut : rien
       doigts.clear(); Object.assign(geste, { mode: 'tirer', y: e.clientY, q0: versQ, traces: [[e.timeStamp, q]] }); vq = 0; tenir(e); etendre(true); return;
@@ -275,7 +277,7 @@ detail.addEventListener('pointermove', (e) => {
   }
   const d = doigts.get(e.pointerId); if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y, dt = Math.max(4, e.timeStamp - d.t) / 1000; Object.assign(d, { x: e.clientX, y: e.clientY, t: e.timeStamp });
   if (doigts.size === 1) { // le bord proche suit le doigt
-    const da = dx / (g.rayon * vue.zoom); vue.angle += da; vue.va = vue.va * 0.5 + (da / dt) * 0.5; vue.pente = vue.versPente = Math.min(PENTE_MAX, Math.max(0, vue.pente - dy / g.rayon * 0.75));
+    const da = dx / (g.rayon * vue.zoom); vue.angle += da; vue.va = vue.va * 0.5 + (da / dt) * 0.5; vue.pente = vue.versPente = Math.min(bornes().max, Math.max(bornes().min, vue.pente - dy / g.rayon * 0.75));
   } else if (doigts.size === 2) { vue.zoom = vue.versZoom = Math.min(ZOOM_MAX, Math.max(0.9, zoom0 * distance() / ecart)); }
   reveiller();
 });
@@ -298,7 +300,7 @@ addEventListener('keydown', (e) => {
   if (!ouverte) { if (e.key === 'Escape' && style) location.hash = ''; return; }
   if (e.key === 'Escape') return (versQ ? (enEntier(false), true) : atelier.fermer()) || revenir();
   const cote = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (cote && !e.shiftKey && !atelier.ouvert) { e.preventDefault(); return passer(cote); } if (!vive || !trois.actif) return; // avec Maj, les flèches la font tourner
-  if (cote) vue.va = 2.4 * cote; else if (e.key === 'ArrowUp') vue.versPente = Math.min(PENTE_MAX, vue.versPente + 0.2); else if (e.key === 'ArrowDown') vue.versPente = Math.max(0, vue.versPente - 0.2); else return;
+  if (cote) vue.va = 2.4 * cote; else if (e.key === 'ArrowUp') vue.versPente = Math.min(bornes().max, vue.versPente + 0.2); else if (e.key === 'ArrowDown') vue.versPente = Math.max(bornes().min, vue.versPente - 0.2); else return;
   e.preventDefault(); reveiller();
 });
 document.addEventListener('gesturestart', (e) => e.preventDefault()); addEventListener('dragstart', (e) => e.preventDefault());

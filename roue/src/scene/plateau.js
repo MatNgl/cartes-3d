@@ -22,11 +22,11 @@ export function creerPlateau(scene, renderer) {
     oublier() { images.clear(); for (const p of places) p.dessin.material.map = null; },
     /** Sans l'assiette, pour une photo. */
     montrer(oui) { visible = oui; for (const p of places) p.groupe.visible = p.ombre.visible = oui && p.la; },
-    /** liste : [{ adresse, x (en rayons), angle }], deux au plus. */
+    /** liste : [{ adresse, x (en rayons), angle, y }], deux au plus. y : plus bas sous un verre debout. */
     poser(liste) {
       places.forEach((p, i) => {
         const v = liste[i]; p.la = !!v; p.groupe.visible = p.ombre.visible = visible && p.la; if (!v) return;
-        p.groupe.position.x = p.ombre.position.x = v.x; p.groupe.rotation.y = v.angle; const t = images.get(v.adresse) ?? null, m = p.dessin.material; if (m.map !== t) { if (!m.map !== !t) m.needsUpdate = true; m.map = t; } p.dessin.visible = !!t;
+        p.groupe.position.x = p.ombre.position.x = v.x; p.groupe.position.y = v.y ?? 0; p.ombre.position.y = -0.012 + (v.y ?? 0); p.groupe.rotation.y = v.angle; const t = images.get(v.adresse) ?? null, m = p.dessin.material; if (m.map !== t) { if (!m.map !== !t) m.needsUpdate = true; m.map = t; } p.dessin.visible = !!t;
       });
     },
   };

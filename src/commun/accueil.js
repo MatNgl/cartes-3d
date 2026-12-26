@@ -1,6 +1,6 @@
-// Ce que partagent les trois accueils : la barre des collections avec l'interrupteur « Commander », et l'enseigne qui mène à la démo d'un restaurant.
+// Ce que partagent les trois accueils : la barre des collections avec l'interrupteur « Commander », et le champ où l'on tape le nom de son restaurant.
 import './accueil.css';
-import { RESTO } from './resto.js';
+import { NOM_MAX, nommer, RESTO } from './resto.js';
 export const SAC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.500h14l-1 12H6zM8.500 8.500V7a3.500 3.500 0 0 1 7 0v1.500"/></svg>';
 const COLLECTIONS = [
   { id: 'scene', href: '', nom: 'En scène', icone: '<ellipse cx="12" cy="13.500" rx="9" ry="4.300"/><path d="M3 13.500v1.800c0 2.500 4 4.500 9 4.500s9-2 9-4.500v-1.800"/><path class="feux" d="M12 2.500v3M5.800 3.800l1.300 2.600M18.200 3.800l-1.300 2.600"/>' },
@@ -17,15 +17,21 @@ export function creerBarre({ page, base, changer }) {
   barre.append(nav, b); return { el: barre, peindre(oui) { b.setAttribute('aria-checked', String(oui)); for (const a of liens) a.hash = oui ? '#commande' : '#carte'; } };
 }
 
-/** modeles : [{ fond, encre, style }], style étant les propriétés de lettres. Un nom de restaurant s'y écrit, puis change de lettres et de couleurs. */
-export function creerEnseigne(base, modeles) {
-  const noms = RESTO ? [RESTO.nom] : ['Chez Marco', 'Da Luigi', 'La Piazza', 'Bella Vita'], phrase = RESTO ? 'Modifier cette démonstration' : 'Ces styles au nom de votre restaurant';
-  const a = el('a', 'demo', '<b aria-hidden="true"><span></span></b><em></em><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15.500M13 5l7 7-7 7"/></svg></i>'); a.href = `${base}demo.html`; a.querySelector('em').textContent = phrase; const [mot, lettre] = [a.querySelector('b'), a.querySelector('b span')];
-  let n = 0, minuterie = 0, vue = false; const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const habiller = () => { const m = modeles[n % modeles.length]; a.style.setProperty('--fond', m.fond); a.style.color = m.encre; mot.removeAttribute('style'); Object.assign(mot.style, m.style); };
-  const tenir = (nom) => { mot.style.fontSize = ''; lettre.textContent = nom; const place = a.clientWidth - 112, large = lettre.offsetWidth; if (large > place && place > 0) mot.style.fontSize = `${Math.max(18, parseFloat(getComputedStyle(mot).fontSize) * place / large)}px`; };
-  const ecrire = (k = 0) => { if (!vue) return; const nom = noms[n % noms.length]; if (!k) { habiller(); tenir(nom); } lettre.textContent = nom.slice(0, k); minuterie = setTimeout(() => { if (k < nom.length) return ecrire(k + 1); n++; ecrire(); }, k < nom.length ? 75 : 2400); };
-  habiller(); lettre.textContent = noms[0]; document.fonts.ready.then(() => tenir(noms[0]));
-  if (!calme) new IntersectionObserver(([e]) => { if (e.isIntersecting === vue) return; vue = e.isIntersecting; clearTimeout(minuterie); if (vue) { a.classList.add('ecrit'); ecrire(); } }, { threshold: 0.3 }).observe(a);
-  return a;
+/** Le champ flottant : on y tape le nom de son restaurant, et tous les styles le prennent aussitôt. peindre() : redessine les noms de la page. */
+export function creerNom(peindre) {
+  const f = el('form', 'nom', `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 10v9.500h15V10M3 9.200 5 4.500h14l2 4.700a3 3 0 0 1-6 .3 3 3 0 0 1-6 0 3 3 0 0 1-6-.3zM10 19.500v-5h4v5"/></svg><label><span></span><input type="text" maxlength="${NOM_MAX}" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label><button type="button" class="nom__partage" aria-label="Partager le lien"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M7 11H5v9.500h14V11h-2"/></svg></button><button type="button" aria-label="Effacer le nom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
+  const [mot, champ, partage, effacer] = [f.querySelector('span'), f.querySelector('input'), ...f.querySelectorAll('button')], exemples = ['Chez Marco', 'Da Luigi', 'La Piazza', 'Bella Vita']; champ.value = RESTO?.nom ?? '';
+  const dire = () => { mot.textContent = RESTO ? 'Touchez un style' : 'Le nom de votre restaurant'; effacer.hidden = !champ.value; partage.hidden = !RESTO; f.classList.toggle('rempli', !!RESTO); };
+  let attente = 0; const changer = () => { cancelAnimationFrame(attente); attente = requestAnimationFrame(() => { if (nommer(champ.value)) peindre(); dire(); }); };
+  champ.oninput = changer; effacer.onclick = () => { champ.value = ''; changer(); champ.focus(); }; partage.onclick = async () => { // la feuille de partage du téléphone ; sinon, le lien est copié
+    const lien = { title: RESTO.nom, text: `La carte de ${RESTO.nom}, en 3D`, url: location.href };
+    if (navigator.share) { try { await navigator.share(lien); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(lien.url); mot.textContent = 'Lien copié'; } catch { mot.textContent = 'Copiez l’adresse de la page'; } setTimeout(dire, 2200);
+  }; f.onsubmit = (e) => { e.preventDefault(); champ.blur(); };
+  // un exemple s'écrit tout seul tant que le champ est vide
+  let n = 0, k = 0; const calme = matchMedia('(prefers-reduced-motion: reduce)').matches; champ.placeholder = exemples[0];
+  if (!calme) setInterval(() => { if (document.hidden || champ.value || !f.offsetParent) return; const x = exemples[n]; k++; if (k > x.length + 26) { k = 0; n = (n + 1) % exemples.length; } champ.placeholder = `${exemples[n].slice(0, k)}${k <= exemples[n].length ? '|' : ''}`; }, 85);
+  // au-dessus du clavier du téléphone
+  const vv = window.visualViewport, monter = () => { const d = document.activeElement === champ && vv ? Math.min(0, vv.offsetTop + vv.height - innerHeight) : 0; f.style.translate = d ? `0 ${d}px` : ''; }; vv?.addEventListener('resize', monter); vv?.addEventListener('scroll', monter); champ.addEventListener('blur', () => { monter(); champ.value = RESTO?.nom ?? ''; dire(); });
+  dire(); return f;
 }
