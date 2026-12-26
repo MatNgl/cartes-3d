@@ -52,6 +52,7 @@ Dix-sept produits en cinq familles : trois antipasti, deux pâtes, huit pizzas, 
 - L'heure annoncée est toujours celle de la validation plus 30 minutes.
 - Dans la vue 3D du catalogue, un glissement vif à gauche ou à droite fait rouler la pizza suivante ; un glissement posé la fait tourner, vers le haut ou le bas il la penche, à deux doigts on zoome.
 - Sur téléphone, dans la roue comme dans le catalogue : toucher la pizza, ou tirer la fiche vers le bas, la montre en entier avec son nom ; on remonte la fiche pour retrouver les informations. On passe d'une pizza à l'autre dans les deux vues.
+- **3D** (`src/trois.js`) : active par défaut, choix retenu d'une page à l'autre. Dans Vue de haut, le bouton est sur la fiche : éteinte, la pizza se couche à plat et ne se manipule plus. Dans la roue, il ouvre le plein écran, où la pizza se penche et se tourne ; le sol du décor se penche avec elle (`uSol` dans `src/scene/fond.js`).
 - **Personnaliser**, dans la roue comme dans la vue 3D du catalogue : quatre suppléments choisis pour chaque pizza, trois au maximum ; on retire ou on ajoute un ingrédient, la pizza change sous les yeux, et le panier garde sa vraie photo avec ce qui a changé (− olives noires, + basilic).
 - C'est un prototype : rien n'est envoyé ni payé. Le panier reste dans le navigateur de l'appareil.
 

@@ -8,7 +8,7 @@ Prototype pour montrer à des restaurateurs ce qu'on peut faire de leur carte : 
 | **La roue** | Les pizzas roulent d'un écran à l'autre | Controra, Ruzzola, Lido, Lume, Nebbia, Tovaglia, Flipper | `roue/index.html` ([README](roue/README.md)) |
 | **Vue de haut** | Les pizzas défilent, vues de haut | les sept mêmes | `roue/catalogue.html` |
 
-Sous chaque collection, l'accueil propose « Carte » (la carte au restaurant) ou « Commande » (la commande en ligne). Le choix passe d'une collection à l'autre par l'adresse : `#carte` ou `#commande`.
+Une seule barre sur les trois accueils (`src/commun/accueil.js`) : les collections, et l'interrupteur « Commander » qui passe de la carte à la commande. Le même interrupteur est dans l'en-tête de chaque style. Le choix passe d'une collection à l'autre par l'adresse : `#carte` ou `#commande`.
 
 **En commun** : les prix (`src/commun/prix.js`) et le panier (`src/commun/panier.js`). Un plat ajouté dans un style se retrouve dans les dix autres, au même prix.
 
@@ -72,7 +72,7 @@ Chaque pizza a une référence et cinq alternatives. Le visiteur en voit une, ti
 
 ## La commande en ligne
 
-L'onglet « Commande » de l'accueil ouvre `commande.html#<style>`. La flèche et le nom du style ramènent à l'accueil. Même parcours dans les quatre styles (`src/commande/`).
+L'interrupteur « Commander », sur l'accueil ou dans un style, ouvre `commande.html#<style>`. La flèche et le nom du style ramènent à l'accueil. Même parcours dans les quatre styles (`src/commande/`).
 
 - Toutes les familles de `src/data/carte.js` s'y trouvent, avec des onglets dans l'en-tête et un seul panier.
 - Carte, fiche en 3D (retirer un ingrédient l'enlève de la pizza), panier, livraison ou à emporter, coordonnées, confirmation.

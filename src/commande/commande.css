@@ -108,3 +108,4 @@ button, input, select, textarea { font: inherit; color: inherit; } button { back
 @media (min-width: 1000px) { .pz .pz__sheet { max-height: none; padding: 62px 26px 40px; } }
 /* « Champignons +1,50 € » tient sur une ligne dans les quatre styles */
 @media (min-width: 375px) { .opts .opt--plus { padding-inline: 6px 7px; gap: 4px; } .opt--plus .opt__name { font-size: .94em; letter-spacing: -.01em; } .opt--plus .opt__price { letter-spacing: -.03em; } }
+.top .inter { --inter: var(--top, var(--bg)); } @media (min-width: 1000px) { .top .back { grid-area: 1 / 1; } .top__name { grid-area: 1 / 2; } .top .inter { grid-area: 1 / 1; justify-self: start; margin-left: 54px; } }

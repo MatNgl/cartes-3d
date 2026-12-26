@@ -1,5 +1,6 @@
 import { EMPORTER } from '../commun/prix.js';
 import { ajuster, nomDe } from '../commun/resto.js';
+import { SAC } from '../commun/accueil.js';
 
 export const NB = '\u00a0';
 export const priceOf = (pizza, mode) => pizza.price - (mode === 'box' && !pizza.dish ? EMPORTER.remise : 0);
@@ -19,12 +20,16 @@ export const h = (tag, props = {}, ...kids) => {
   el.append(...kids.filter((x) => x != null));
   return el;
 };
-/** l’en-tête d’un style : une flèche et le nom, qui ramènent tous deux à l’accueil. what : ce qu’est la page, pour les lecteurs d’écran */
+/** l’en-tête d’un style : une flèche et le nom, qui ramènent tous deux à l’accueil, puis l’interrupteur entre la carte et la commande du même style. what : ce qu’est la page, pour les lecteurs d’écran */
 export const heading = (style, what, { usage = 'carte', tag = 'h1', cls = 'brand__name' } = {}) => {
-  const name = nomDe(style), home = h('a', { class: 'home', href: `./index.html#${usage}`, title: 'Tous les styles' }, name); ajuster(home, () => innerWidth - (innerWidth < 1000 ? 136 : innerWidth * 0.72));
+  const name = nomDe(style), home = h('a', { class: 'home', href: `./index.html#${usage}`, title: 'Tous les styles' }, name); ajuster(home, () => innerWidth - (innerWidth < 1000 ? 168 : innerWidth * 0.72));
   const href = `./index.html#${usage}`, back = h('a', { class: 'back', href, 'aria-label': 'Tous les styles' });
   back.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4.5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  return [back, h(tag, { class: cls }, home, h('span', { class: 'vh' }, `, ${what}`))];
+  const on = usage === 'commande', id = on ? document.documentElement.dataset.shop : /([\w-]+?)(?:\.html)?$/.exec(location.pathname)?.[1], // la page, pas le nom : en démo, c’est celui du restaurant
+     swap = h('a', { class: 'inter', role: 'switch', 'aria-checked': String(on), 'aria-label': 'Commander', title: on ? 'Revenir à la carte' : 'Commander', href: on ? `./${id}.html` : `./commande.html#${id}`,
+    onclick: (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || matchMedia('(prefers-reduced-motion: reduce)').matches) return; e.preventDefault(); swap.setAttribute('aria-checked', String(!on)); setTimeout(() => { location.href = swap.href; }, 210); } }); // le bouton glisse, puis la page change
+  swap.innerHTML = `<i>${SAC}</i>`; addEventListener('pageshow', () => swap.setAttribute('aria-checked', String(on)));
+  return [back, h(tag, { class: cls }, home, h('span', { class: 'vh' }, `, ${what}`)), swap];
 };
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 export const lerp = (a, b, t) => a + (b - a) * t;

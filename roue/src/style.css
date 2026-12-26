@@ -168,16 +168,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 }
 
 /* ---------- le choix ---------- */
-#sommaire { position: absolute; inset: 0; background: #000; }
-.onglets { position: sticky; top: 0; z-index: 3; padding: env(safe-area-inset-top) 12px 6px; background: #0b0a09; font: 600 17px/1 Hanken, system-ui, sans-serif; } /* mêmes onglets que l'accueil d'En scène (src/catalogue/catalogue.css) : on passe de l'un à l'autre sans que rien ne bouge */
-.onglets nav { display: flex; justify-content: center; align-items: center; gap: 6px; } .collections { height: 58px; }
-.onglets a { min-height: 44px; padding: 0 20px; display: inline-flex; align-items: center; border-radius: 22px; color: #b9b2a8; text-decoration: none; white-space: nowrap; }
-.collections a[aria-current] { background: #fff; color: #0b0a09; }
-.usages a { position: relative; font-size: 16px; font-weight: 500; padding: 0 14px; } .usages a[aria-current] { color: #fff; } .usages a[aria-current]::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 2px; background: currentColor; }
-@media (max-width: 430px) { .collections a { padding: 0 16px; } } @media (max-width: 359px) { .onglets { padding-inline: 6px; } .onglets .collections { gap: 2px; } .collections a { padding: 0 11px; font-size: 16px; } }
+#sommaire { position: absolute; inset: 0; background: #0b0a09; } #sommaire .barre { position: sticky; top: 0; }
 #sommaire .choix small { display: none; width: max-content; margin-top: .6em; padding: .5em .85em; border-radius: 99px; background: #fff; color: #0b0a09; font: 600 clamp(13.5px, 3.5vw, 17px)/1.1 Hanken, system-ui, sans-serif; letter-spacing: 0; text-shadow: none; } #sommaire[data-usage=commande] .choix small { display: block; } /* sur fond blanc : lisible par-dessus toutes les pizzas */
 #sommaire .choix a { position: relative; height: clamp(136px, 24vh, 230px); display: flex; align-items: center; overflow: hidden; color: #fff; text-decoration: none; background: var(--bande) 100% 40% / cover; padding: 0 20px; }
-.demo { display: flex; align-items: center; justify-content: center; height: calc(58px + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); background: #0b0a09; color: #fff; font: 600 16px/1.2 Hanken, system-ui, sans-serif; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: rgb(255 255 255 / .5); }
 .is-demo #sommaire .choix span { white-space: normal; max-width: 58%; line-height: 1; } .is-demo #sommaire .choix small { display: block; }
 /* un nom long passe devant la pizza : un halo de la couleur du fond le détache */
 .is-demo #sommaire .choix a:is([data-style=controra], [data-style=ruzzola], [data-style=lido], [data-style=lume], [data-style=nebbia]) span { text-shadow: 0 0 .06em var(--halo), 0 0 .12em var(--halo), 0 0 .22em var(--halo), 0 0 .4em var(--halo); }

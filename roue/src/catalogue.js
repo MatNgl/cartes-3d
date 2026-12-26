@@ -13,6 +13,7 @@ import { creerPanier } from './panier.js';
 import { creerAtelier } from './atelier.js';
 import { tirer } from './versions.js';
 import { creerRoue } from './roue.js';
+import { creerBouton3D, regler3D, trois } from './trois.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -76,10 +77,10 @@ function reveillerMoteur() {
 // q : 0, la fiche est là ; 1, il n'en reste que le nom et la pizza prend l'écran. Le doigt, le toucher et la poignée ne font que bouger q ; tout le reste se lit dessus.
 const paysage = matchMedia('(min-aspect-ratio: 23/20)'), fiche = $('#detail .fiche'), poignee = $('.poignee'), tirable = () => !!style && !paysage.matches; // sur téléphone tenu droit
 const RESTE = ['.cout', '.avec', 'dl', '.duo', '.carte-libre'].map((s) => $(`#detail ${s}`)); // tout sauf le nom
-let q = 0, vq = 0, versQ = 0, plein = false; const pente = () => (versQ ? 0.42 : atelier.ouvert ? 0.42 : PENTE); // en entier, elle se redresse
+let q = 0, vq = 0, versQ = 0, plein = false; const pente = () => (!trois.actif ? 0 : versQ ? 0.42 : atelier.ouvert ? 0.42 : PENTE); // en entier, elle se redresse
 function cadre() { // la place de la pizza, entre la vue normale et la vue en entier
   if (!g) return; const { n, p } = g, m = (a, b) => a + (b - a) * q; g.rayon = m(n.rayon, p.rayon); g.cy = m(n.H, p.H) / 2; g.pas = Math.max(3, g.L / 2 / g.rayon + 1.5); /* pas : de quoi sortir en entier, assiette comprise */
-  detail.style.setProperty('--d', `${2 * g.rayon}px`); fiche.style.translate = q ? `0 ${q * g.course}px` : ''; if (!roule) { for (const e of RESTE) e.style.opacity = q ? Math.max(0, 1 - 1.6 * q) : ''; grand.style.translate = plein ? `0 ${g.cy - g.H / 2}px` : ''; }
+  detail.style.setProperty('--d', `${2 * g.rayon}px`); bouton3D.el.style.bottom = paysage.matches ? '' : `${g.bas - q * g.course + 12}px`; fiche.style.translate = q ? `0 ${q * g.course}px` : ''; if (!roule) { for (const e of RESTE) e.style.opacity = q ? Math.max(0, 1 - 1.6 * q) : ''; grand.style.translate = plein ? `0 ${g.cy - g.H / 2}px` : ''; }
 }
 /** L'image prend tout l'écran dès que la fiche bouge, et reprend sa taille quand elle est revenue. */
 function etendre(oui) { if (plein === oui) return; plein = oui; detail.classList.toggle('plein', oui); mesurer(); dessiner(); }
@@ -93,7 +94,7 @@ poignee.onclick = () => enEntier(!versQ);
 /* La pizza à la carte : l'atelier dit ce qu'on veut, la 3D suit, le panier compte. */
 const atelier = creerAtelier({ detail,
   changer: async (choix) => { panier.repeindre($('#detail .rangee')); await recomposer(choix); },
-  ouvrirFermer: (oui) => { panier.repeindre($('#detail .rangee')); mesurer(); $('#detail .fiche').scrollTop = 0; if (oui && vive) { vue.va = 0; vue.versPente = 0.42; vue.versZoom = 1; } dessiner(); reveiller(); } }); // elle se redresse un peu : on voit tous les ingrédients
+  ouvrirFermer: (oui) => { if (oui && !trois.actif) changer3D(true); panier.repeindre($('#detail .rangee')); mesurer(); $('#detail .fiche').scrollTop = 0; if (oui && vive) { vue.va = 0; vue.versPente = 0.42; vue.versZoom = 1; } dessiner(); reveiller(); } }); // elle se redresse un peu : on voit tous les ingrédients
 async function recomposer(choix, dUnCoup = false) {
   const p = vive || dUnCoup ? moteur?.pretes.get(ouverte) : null; if (!p) return;
   try { await p.composer(choix); } catch (e) { console.warn('à la carte', e); return; }
@@ -106,7 +107,7 @@ function mesurer() {
   const s = scene.getBoundingClientRect(), n = { H: s.height }, p = {}; detail.classList.toggle('tirable', tirable()); if (plein && !tirable()) { rabattre(); return mesurer(); }
   const bas = fiche.offsetHeight + parseFloat(getComputedStyle(fiche).marginBottom), T = $('#detail .titre'), reste = T.offsetTop + T.offsetHeight + 14 + (parseFloat(getComputedStyle(poignee).scrollMarginBottom) || 0); // ce qui dépasse encore de la fiche, le nom
   if (plein) n.H = detail.clientHeight - bas; n.rayon = Math.min(s.width * 0.41, n.H * 0.43); p.H = detail.clientHeight - reste; p.rayon = Math.min(s.width * 0.455, p.H * 0.43);
-  g = { L: s.width, H: s.height, cx: s.width / 2, n, p, course: bas - reste }; cadre();
+  g = { L: s.width, H: s.height, cx: s.width / 2, n, p, bas, course: bas - reste }; cadre();
   moteur?.taille(s.width, s.height, Math.min(devicePixelRatio || 1, dprMax));
 }
 
@@ -153,6 +154,7 @@ function passer(n) {
 }
 /** Les voisines se préparent dès que la pizza est posée, et les autres rendent leur mémoire. */
 async function approcher() {
+  if (!trois.actif) return;
   const moi = tour, k = Math.round(roue.p), garde = [0, 1, -1].map((n) => recette(k + n)); moteur.garder(garde.map((r) => r.id));
   for (const r of garde) { try { await moteur.charger(r); await plateau.preparer(assiette(style, r.id)); } catch { return; } if (moi !== tour || !ouverte) return; }
   moteur.garder(garde.map((r) => r.id));
@@ -213,7 +215,8 @@ async function ouvrir(id, depuis) {
 }
 /** La 3D prend la place de l'image. */
 async function montrer(r, moi, pose = Promise.resolve()) {
-  const { id } = r; moteur = await reveillerMoteur(); if (!moteur || moi !== tour) return;
+  bouton3D.peindre(); if (!trois.actif) return; // à plat : la photo suffit
+  const { id } = r; moteur = await reveillerMoteur(); if (!moteur) bouton3D.el.hidden = true; if (!moteur || moi !== tour) return;
   try { await Promise.all([moteur.charger(r), plateau.preparer(assiette(style, id)), pose.catch(() => {})]); } catch (e) { console.warn('3D indisponible', e); return; }
   if (moi !== tour) return;
   await recomposer(atelier.choix, true); if (moi !== tour) return; // telle quelle, ou ce qu'on composait si la carte graphique vient d'être réinitialisée
@@ -231,6 +234,13 @@ function fermer() {
   const a = id && etal.querySelector(`[data-id=${id}]`); if (a) { a.scrollIntoView({ block: 'nearest' }); a.querySelector('a').focus({ preventScroll: true }); }
 }
 
+/** Le bouton « 3D ». Éteinte, la pizza se couche à plat et ne se manipule plus ; elle garde ce qu'on a composé. */
+function changer3D(oui) {
+  regler3D(oui); bouton3D.peindre(); if (!ouverte || roule) return; doigts.clear(); if (!oui) { vue.va = 0; vue.versPente = 0; vue.versZoom = 1; if (reduit) { vue.pente = 0; dessiner(); } return reveiller(); }
+  if (!vive) return montrer(CARTE.find((x) => x.id === ouverte), ++tour); vue.versPente = pente(); vue.va = reduit ? 0 : -1.1; if (reduit) { vue.pente = vue.versPente; dessiner(); } reveiller(); approcher();
+}
+const bouton3D = creerBouton3D(() => changer3D(!trois.actif)); detail.append(bouton3D.el); bouton3D.peindre();
+
 /* ---------- la prendre en main ---------- */
 // Un geste vif sur le côté, sur la pizza ou sur la fiche : la suivante arrive, au bout du doigt. Un geste posé fait tourner la pizza, vers le haut ou le bas il la penche, à deux doigts on s'approche.
 // Pendant qu'on compose ou de tout près, on ne change pas de pizza : le doigt la fait seulement tourner.
@@ -239,10 +249,10 @@ const distance = () => { const [a, b] = [...doigts.values()]; return Math.hypot(
 const tenir = (e) => { try { detail.setPointerCapture(e.pointerId); } catch { /* pointeur déjà parti */ } };
 const prendre = (e) => { doigts.clear(); geste.mode = 'passer'; geste.x = e.clientX; tenir(e); if (!reduit) { partir(); roue.saisir(e.timeStamp); reveiller(); } };
 detail.addEventListener('pointerdown', (e) => {
-  if (!ouverte || e.button > 0 || (e.pointerType === 'touch' && e.clientX < 24) || geste?.mode === 'passer') return; // le bord gauche reste au geste « retour »
+  if (!ouverte || e.button > 0 || (e.pointerType === 'touch' && e.clientX < 24) || geste?.mode === 'passer' || bouton3D.el.contains(e.target)) return; // le bord gauche reste au geste « retour »
   const dessus = scene.contains(e.target); if (geste && !(dessus && geste.dessus)) return;
   if (!geste) { geste = { id: e.pointerId, dessus, x0: e.clientX, y0: e.clientY, t0: e.timeStamp, mode: null, tire: tirable() && (dessus ? e.clientY > fiche.getBoundingClientRect().top - 30 : !detail.classList.contains('long') || q > 0 || !!e.target.closest('.poignee, .titre, .cout')) }; if (roule) return prendre(e); } // rattrapée en route
-  if (!dessus || !vive) return;
+  if (!dessus || !vive || !trois.actif) return;
   doigts.set(e.pointerId, { x: e.clientX, y: e.clientY, t: e.timeStamp }); vue.va = vue.vp = vue.vz = 0; vue.versPente = vue.pente;
   if (doigts.size === 2) { geste.mode = 'tourner'; ecart = distance(); zoom0 = vue.zoom; tenir(e); } reveiller();
 });
@@ -250,7 +260,7 @@ detail.addEventListener('pointermove', (e) => {
   if (!geste) return;
   if (!geste.mode && e.pointerId === geste.id) {
     const dx = Math.abs(e.clientX - geste.x0), dy = Math.abs(e.clientY - geste.y0); if (Math.hypot(dx, dy) < 8) return;
-    if (dx > dy * 1.2 && !atelier.ouvert && (!geste.dessus || !vive || (vue.zoom < 1.12 && e.timeStamp - geste.t0 < VIF))) return prendre(e);
+    if (dx > dy * 1.2 && !atelier.ouvert && (!geste.dessus || !vive || !trois.actif || (vue.zoom < 1.12 && e.timeStamp - geste.t0 < VIF))) return prendre(e);
     if (geste.tire && dy > dx) { // la jointure entre la pizza et la fiche, ou la fiche elle-même
       if (e.clientY < geste.y0 && !versQ && q === 0) { doigts.delete(e.pointerId); geste = null; return; } // déjà en haut : rien
       doigts.clear(); Object.assign(geste, { mode: 'tirer', y: e.clientY, q0: versQ, traces: [[e.timeStamp, q]] }); vq = 0; tenir(e); etendre(true); return;
@@ -282,12 +292,12 @@ const lacher = (e) => {
 addEventListener('pointerup', lacher); addEventListener('pointercancel', lacher);
 detail.addEventListener('click', (e) => { if (performance.now() - avale < 300 && e.detail) { e.preventDefault(); e.stopPropagation(); } }, true); // un glissement parti d'un bouton n'appuie pas dessus
 $('#avant').onclick = () => passer(-1); $('#apres').onclick = () => passer(1);
-scene.addEventListener('wheel', (e) => { e.preventDefault(); if (!vive) return; vue.versZoom = Math.min(ZOOM_MAX, Math.max(1, vue.versZoom * Math.exp(-e.deltaY * 0.0015))); reveiller(); }, { passive: false });
+scene.addEventListener('wheel', (e) => { e.preventDefault(); if (!vive || !trois.actif) return; vue.versZoom = Math.min(ZOOM_MAX, Math.max(1, vue.versZoom * Math.exp(-e.deltaY * 0.0015))); reveiller(); }, { passive: false });
 addEventListener('keydown', (e) => {
   if (panier.ouvert) return;
   if (!ouverte) { if (e.key === 'Escape' && style) location.hash = ''; return; }
   if (e.key === 'Escape') return (versQ ? (enEntier(false), true) : atelier.fermer()) || revenir();
-  const cote = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (cote && !e.shiftKey && !atelier.ouvert) { e.preventDefault(); return passer(cote); } if (!vive) return; // avec Maj, les flèches la font tourner
+  const cote = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (cote && !e.shiftKey && !atelier.ouvert) { e.preventDefault(); return passer(cote); } if (!vive || !trois.actif) return; // avec Maj, les flèches la font tourner
   if (cote) vue.va = 2.4 * cote; else if (e.key === 'ArrowUp') vue.versPente = Math.min(PENTE_MAX, vue.versPente + 0.2); else if (e.key === 'ArrowDown') vue.versPente = Math.max(0, vue.versPente - 0.2); else return;
   e.preventDefault(); reveiller();
 });

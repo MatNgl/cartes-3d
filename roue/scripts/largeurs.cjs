@@ -17,7 +17,7 @@ const { chromium } = require('playwright');
       }
       { // le menu des familles ne cache ni la flèche, ni le nom du style, ni l'interrupteur, et tient à l'écran
         const B = (q) => document.querySelector(q)?.getBoundingClientRect(), m = B('.familles'); if (m.left < 0 || m.right > W) f.push('menu hors de l’écran'); if (document.querySelector('.familles').scrollWidth > m.width + 1) f.push('menu coupé');
-        for (const q of ['.coin .retour', '.enseigne', '.bascule', '.sac']) { const x = B(q); if (x?.width && Math.min(x.right, m.right) - Math.max(x.left, m.left) > 1 && Math.min(x.bottom, m.bottom) - Math.max(x.top, m.top) > 1) f.push(`menu sur ${q}`); } }
+        for (const q of ['.coin .retour', '.enseigne', '.bascule', '.sac', '#site > .trois']) { const x = B(q); if (x?.width && Math.min(x.right, m.right) - Math.max(x.left, m.left) > 1 && Math.min(x.bottom, m.bottom) - Math.max(x.top, m.top) > 1) f.push(`menu sur ${q}`); } }
       if (c.g.plein) { // vue entière : la fiche ne montre plus que le nom, entier, sous la pizza
         c.zoom.z = c.zoom.cible = 1; c.cadrer(); const g = c.g;
         for (let k = 0; k < c.CARTE.length; k++) { c.roue.p = c.roue.cible = k; c.peindre(); const [a, t, d, u] = encre('.noms .la span:not(.mot)'); const nom = c.CARTE[k].nom;

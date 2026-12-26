@@ -3,17 +3,9 @@
 html, body { height: 100%; background: #0b0a09; -webkit-text-size-adjust: 100%; } body { -webkit-tap-highlight-color: transparent; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 main { height: 100%; }
-:root { --tabs: calc(58px + env(safe-area-inset-top, 0px)); }
-.top { position: relative; z-index: 3; flex: none; background: #0b0a09; padding-bottom: 6px; }
-.tabs { position: relative; z-index: 3; flex: none; height: var(--tabs); padding: env(safe-area-inset-top, 0px) 12px 0; display: flex; justify-content: center; align-items: center; gap: 6px; background: #0b0a09; }
-.tabs a { position: relative; min-height: 44px; padding: 0 20px; display: inline-flex; align-items: center; border-radius: 22px; color: #b9b2a8; font: 600 17px/1 'Hanken Grotesk Variable', system-ui, sans-serif; text-decoration: none; white-space: nowrap; transition: color .3s; } .tabs a[aria-current] { color: #0b0a09; }
-.tabs a::before { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: #fff; opacity: 0; transform: scale(.8); transition: opacity .25s, transform .35s cubic-bezier(.3,1.4,.5,1); } .tabs a[aria-current]::before { opacity: 1; transform: none; } .tabs a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; } @media (hover: hover) { .tabs a:hover:not([aria-current]) { color: #fff; } }
-.uses { display: flex; justify-content: center; gap: 6px; } .uses a { position: relative; min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; color: #b9b2a8; font: 500 16px/1 'Hanken Grotesk Variable', system-ui, sans-serif; text-decoration: none; } .uses a[aria-selected="true"] { color: #fff; } .uses a[aria-selected="true"]::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 2px; background: currentColor; } .uses a:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
-/* mêmes mesures dans roue/src/style.css */
-@media (max-width: 430px) { .tabs a { padding: 0 16px; } } @media (max-width: 359px) { .tabs { padding-inline: 6px; gap: 2px; } .tabs a { padding: 0 11px; font-size: 16px; } }
 /* seules les bandes défilent, sous les onglets : l’iPhone montre derrière l’heure tout ce que la page fait défiler */
 html, body { height: 100%; overflow: hidden; } body { position: fixed; inset: 0; display: flex; flex-direction: column; } main { flex: 1 1 0; height: auto; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; }
-.bands { min-height: calc(100% - 58px - env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; } .bands[hidden] { display: none; }
+.bands { min-height: calc(100% - 132px - env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; } .bands[hidden] { display: none; }
 .band { --d: clamp(230px, 62vw, 78vh); position: relative; flex: 1 1 0; min-height: 128px; overflow: hidden; display: flex; align-items: center; padding: 0 clamp(20px, 5vw, 88px); text-decoration: none; isolation: isolate;
   transition: flex-grow .56s cubic-bezier(.6,0,.2,1), min-height .56s cubic-bezier(.6,0,.2,1), opacity .4s; }
 .band b { position: relative; z-index: 1; font-weight: 400; white-space: nowrap; }
@@ -41,6 +33,4 @@ html, body { height: 100%; overflow: hidden; } body { position: fixed; inset: 0;
 @media (hover: hover) { .is-on .bands--order .band:hover img { transform: translateY(-3%) scale(1.03); } } .is-on .bands--order.is-leaving .is-chosen img { transform: translate(-8%, -6%) scale(1.15); }
 @media (prefers-reduced-motion: reduce) { .band, .band img { transition: none; } .band img { transform: none; } }
 .band b.nom { white-space: normal; max-width: 58%; line-height: 1; } .band .nom small { letter-spacing: 0; }
-/* vers la page qui met les styles au nom d'un restaurant ; même lien dans roue/src/style.css */
-.demo { display: flex; align-items: center; justify-content: center; height: calc(58px + env(safe-area-inset-bottom, 0px)); padding: 0 16px env(safe-area-inset-bottom, 0px); color: #fff; font: 600 16px/1.2 'Hanken Grotesk Variable', system-ui, sans-serif; text-decoration: none; } .demo span { border-bottom: 2px solid rgb(255 255 255 / .5); padding-bottom: 3px; } .demo:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
 .is-demo .giro::before { right: calc(var(--d) * -.76); } /* le nom peut être long : le rond lui laisse la place */
