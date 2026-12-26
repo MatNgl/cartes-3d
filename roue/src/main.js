@@ -61,7 +61,9 @@ function cadrer() {
     fiche.style.translate = c >= 1 ? '' : g.large ? `${(1 - c) * 104}% 0` : `0 ${(1 - c) * 104}%`;
   }
   const seul = Math.max(0, 1 - Math.max(z, c) * 1.6); enseigne.style.opacity = z || c ? seul.toFixed(3) : ''; enseigne.style.visibility = seul ? '' : 'hidden';
-  const chute = g.plein?.chute ?? 0; site.classList.toggle('zoom', z !== 0);
+  const chute = g.plein?.chute ?? 0; site.classList.toggle('zoom', z !== 0); site.classList.toggle('entiere', z > 0.62);
+  site.style.setProperty('--z', z.toFixed(4)); site.style.setProperty('--seul', seul.toFixed(3)); // les menus suivent le mouvement : ils n'attendent pas qu'il soit fini
+  bouton3D.el.classList.toggle('bas', z > 0.5); bouton3D.el.style.translate = z > 0.5 && z < 1 ? `0 ${((z - 1) * (g.plein?.chute ?? 0)).toFixed(1)}px` : ''; bouton3D.el.style.opacity = c ? '' : Math.max(0, 1 - z / 0.16, (z - 0.84) / 0.16).toFixed(3); bouton3D.el.style.pointerEvents = z > 0.1 && z < 0.9 ? 'none' : ''; // il s'efface pour changer de place
   texte.degager(z, chute, g.plein ? g.horizon + chute + poignee.offsetHeight - g.mesure.nomHaut : 0); $('.verre').style.transform = eclats.style.transform = poignee.style.transform = z ? `translateY(${(z * chute).toFixed(2)}px)` : '';
   eclats.style.opacity = z ? seul.toFixed(3) : '';
   const v = { ...g, rayon: g.rayon * vue.zoom, pente: vue.pente, sol: Math.cos(vue.pente) / Math.cos(A_PLAT), bas3D: 0 };
@@ -193,7 +195,7 @@ let sur = 0;
 function tournerVue(dt) {
   if (prises.size) return true; let bouge = false; const oui = en3D(), k = roue.cible, b = bornes(); if (k !== sur) { sur = k; vue.versPente = b.repos; } // une pizza et un verre ne se regardent pas du même côté
   if (oui && vue.va) { vue.va *= Math.exp(-2.6 * dt); tours.set(k, (tours.get(k) ?? 0) + vue.va * dt); if (Math.abs(vue.va) < 0.02) vue.va = 0; bouge = true; } else vue.va = 0;
-  for (const [n, v, vers, f] of [['pente', 'vp', oui ? vue.versPente : A_PLAT, 46], ['zoom', 'vz', oui ? vue.versZoom : 1, 120]]) {
+  for (const [n, v, vers, f] of [['pente', 'vp', oui ? vue.versPente : A_PLAT, zoom.cible ? 46 : 120], ['zoom', 'vz', oui ? vue.versZoom : 1, 120]]) {
     if (vue[n] === vers && !vue[v]) continue; bouge = true; if (reduit) { vue[n] = vers; vue[v] = 0; continue; }
     for (let i = 0; i < 4; i++) { vue[v] += (-f * (vue[n] - vers) - 1.7 * Math.sqrt(f) * vue[v]) * dt / 4; vue[n] += vue[v] * dt / 4; } if (Math.abs(vue[n] - vers) < 0.0006 && Math.abs(vue[v]) < 0.006) { vue[n] = vers; vue[v] = 0; }
   }

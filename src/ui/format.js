@@ -1,6 +1,8 @@
 import { EMPORTER } from '../commun/prix.js';
 import { ajuster, nomDe } from '../commun/resto.js';
 import { SAC } from '../commun/accueil.js';
+let holes = 0; // sur la carte, le sac est découpé dans le bouton : il se voit sur la couleur de chaque plat
+const cutBag = () => { const id = `sac-${++holes}`; return `<svg class="creux" viewBox="0 0 24 24" aria-hidden="true"><mask id="${id}"><rect width="24" height="24" fill="#fff"/><path transform="translate(3.600 3.300) scale(.7)" d="M5 8.500h14l-1 12H6zM8.500 8.500V7a3.500 3.500 0 0 1 7 0v1.500" fill="none" stroke="#000" stroke-width="2.300"/></mask><circle cx="12" cy="12" r="12" fill="currentColor" stroke="none" mask="url(#${id})"/></svg>`; };
 
 export const NB = '\u00a0';
 export const priceOf = (pizza, mode) => pizza.price - (mode === 'box' && !pizza.dish ? EMPORTER.remise : 0);
@@ -28,7 +30,7 @@ export const heading = (style, what, { usage = 'carte', tag = 'h1', cls = 'brand
   const on = usage === 'commande', id = on ? document.documentElement.dataset.shop : /([\w-]+?)(?:\.html)?$/.exec(location.pathname)?.[1], // la page, pas le nom : en démo, c’est celui du restaurant
      swap = h('a', { class: 'inter', role: 'switch', 'aria-checked': String(on), 'aria-label': 'Commander', title: on ? 'Revenir à la carte' : 'Commander', href: on ? `./${id}.html` : `./commande.html#${id}`,
     onclick: (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || matchMedia('(prefers-reduced-motion: reduce)').matches) return; e.preventDefault(); swap.setAttribute('aria-checked', String(!on)); setTimeout(() => { location.href = swap.href; }, 210); } }); // le bouton glisse, puis la page change
-  swap.innerHTML = `<i>${SAC}</i>`; addEventListener('pageshow', () => swap.setAttribute('aria-checked', String(on)));
+  swap.innerHTML = `<i>${on ? SAC : cutBag()}</i>`; addEventListener('pageshow', () => swap.setAttribute('aria-checked', String(on)));
   return [back, h(tag, { class: cls }, home, h('span', { class: 'vh' }, `, ${what}`)), swap];
 };
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));

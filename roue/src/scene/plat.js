@@ -14,20 +14,21 @@ let douce = null; const contact = () => { if (douce) return douce; const c = doc
 
 export async function creerPlat(modeles, recette) {
   const pieces = await modeles.modele('plats', recette.plat); const verre = recette.forme === 'verre';
-  const groupe = new THREE.Group(), corps = new THREE.Group(), jour = { value: 1 }, matieres = new Map(); groupe.add(corps);
+  const groupe = new THREE.Group(), corps = new THREE.Group(), jour = { value: 1 }, matieres = new Map(), vitres = []; groupe.add(corps);
   const boite = new THREE.Box3(), v = new THREE.Vector3(); let portee = 0;
   for (const { geometry, matrix } of pieces.values()) { const p = geometry.attributes.position; for (let i = 0; i < p.count; i += 3) { v.fromBufferAttribute(p, i).applyMatrix4(matrix); boite.expandByPoint(v); portee = Math.max(portee, Math.hypot(v.x, v.z)); } }
   const haut = boite.max.y, k = verre ? 1.74 / haut : 1 / portee, demi = 0.87, large = portee * k; corps.scale.setScalar(k);
   for (const [nom, { geometry, material, matrix }] of pieces) {
     if (!matieres.has(material)) { const m = matiere(material, `plat_${nom}`, null, jour); if (m.transparent) { m.depthWrite = false; if (verre) border(m); } matieres.set(material, m); }
     const m = new THREE.Mesh(geometry, matieres.get(material)); m.matrixAutoUpdate = false; m.matrix.copy(matrix); if (verre) m.matrix.premultiply(new THREE.Matrix4().makeTranslation(0, -haut / 2, 0));
-    m.castShadow = !(verre && material.transparent); /* le verre laisse passer la lumière */ m.receiveShadow = !verre; /* sinon le verre assombrit sa propre boisson */ m.frustumCulled = false; if (material.transparent) m.renderOrder = 1; corps.add(m);
+    m.castShadow = true; if (verre && material.transparent) vitres.push(m); m.receiveShadow = !verre; /* sinon le verre assombrit sa propre boisson */ m.frustumCulled = false; if (material.transparent) m.renderOrder = 1; corps.add(m);
   }
   let fond = null, ombre = null, sous = null;
   if (verre) { // le rond est dessiné avant tout le reste ; l'ombre, elle, passe derrière le verre
     fond = new THREE.Mesh(rond, new THREE.MeshBasicMaterial({ toneMapped: false, depthTest: false, depthWrite: false })); fond.renderOrder = -50;
     ombre = new THREE.Mesh(rond, new THREE.ShadowMaterial({ opacity: 0.3, transparent: true, depthWrite: false })); ombre.renderOrder = -49; ombre.receiveShadow = true; ombre.position.y = -0.3;
-    let pied = 0; for (const { geometry, matrix } of pieces.values()) { const p = geometry.attributes.position; for (let i = 0; i < p.count; i += 3) { v.fromBufferAttribute(p, i).applyMatrix4(matrix); if (v.y < haut * 0.04) pied = Math.max(pied, Math.hypot(v.x, v.z)); } }
+    let pied = 0, bas = 0; for (const { geometry, matrix } of pieces.values()) { const p = geometry.attributes.position; for (let i = 0; i < p.count; i += 3) { v.fromBufferAttribute(p, i).applyMatrix4(matrix); const r = Math.hypot(v.x, v.z); if (v.y < haut * 0.04) pied = Math.max(pied, r); else if (v.y > haut * 0.14 && v.y < haut * 0.24) bas = Math.max(bas, r); } }
+    if (bas > pied * 0.5) vitres.length = 0; // une bouteille n'a pas de tige : elle fait de l'ombre tout entière
     sous = new THREE.Mesh(rond, new THREE.MeshBasicMaterial({ map: contact(), transparent: true, depthWrite: false, toneMapped: false })); sous.rotation.x = -Math.PI / 2; sous.scale.setScalar(pied * k * 1.35); sous.renderOrder = 0; sous.position.y = -0.006; groupe.add(sous);
     for (const m of [fond, ombre]) { m.rotation.x = -Math.PI / 2; m.visible = false; groupe.add(m); }
   }
@@ -38,7 +39,7 @@ export async function creerPlat(modeles, recette) {
     placer({ x, angle, jour: j = 1, couleur }, pente) {
       const t = verre ? debout(pente) : 0; groupe.position.set(x, -DESCEND * t, 0); jour.value = j;
       if (verre) { // a : de couché (vu de face) à debout ; il remonte de quoi toucher l'assiette sans jamais la traverser
-        const a = (pente + FACE - Math.PI / 2) * (1 - t); corps.rotation.set(a, 0, 0); corps.rotateY(angle); corps.position.y = (demi * Math.cos(a) + large * Math.abs(Math.sin(a))) * Math.min(1, t * 4); ombre.position.y = -0.3 * (1 - t); sous.material.opacity = t; sous.visible = t > 0.02;
+        const a = (pente + FACE - Math.PI / 2) * (1 - t); corps.rotation.set(a, 0, 0); corps.rotateY(angle); corps.position.y = (demi * Math.cos(a) + large * Math.abs(Math.sin(a))) * Math.min(1, t * 4); ombre.position.y = -0.3 * (1 - t); sous.material.opacity = t; sous.visible = t > 0.02; for (const m of vitres) m.castShadow = t < 0.3; // debout, un pied de verre laisse passer la lumière
       } else corps.rotation.y = angle;
       if (fond) { fond.visible = ombre.visible = !!couleur; if (couleur) fond.material.color.copy(teinte.set(couleur)).multiplyScalar(j); }
     },

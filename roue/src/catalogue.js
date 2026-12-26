@@ -253,7 +253,7 @@ const prendre = (e) => { doigts.clear(); geste.mode = 'passer'; geste.x = e.clie
 detail.addEventListener('pointerdown', (e) => {
   if (!ouverte || e.button > 0 || (e.pointerType === 'touch' && e.clientX < 24) || geste?.mode === 'passer' || bouton3D.el.contains(e.target)) return; // le bord gauche reste au geste « retour »
   const dessus = scene.contains(e.target); if (geste && !(dessus && geste.dessus)) return;
-  if (!geste) { geste = { id: e.pointerId, dessus, x0: e.clientX, y0: e.clientY, t0: e.timeStamp, mode: null, tire: tirable() && (dessus ? e.clientY > fiche.getBoundingClientRect().top - 30 : !detail.classList.contains('long') || q > 0 || !!e.target.closest('.poignee, .titre, .cout')) }; if (roule) return prendre(e); } // rattrapée en route
+  if (!geste) { geste = { id: e.pointerId, dessus, x0: e.clientX, y0: e.clientY, t0: e.timeStamp, mode: null, tire: tirable() && (dessus ? !manipulable() || e.clientY > fiche.getBoundingClientRect().top - 30 : !detail.classList.contains('long') || q > 0 || !!e.target.closest('.poignee, .titre, .cout')) }; if (roule) return prendre(e); } // rattrapée en route
   if (!dessus || !vive || !trois.actif) return;
   doigts.set(e.pointerId, { x: e.clientX, y: e.clientY, t: e.timeStamp }); vue.va = vue.vp = vue.vz = 0; vue.versPente = vue.pente;
   if (doigts.size === 2) { geste.mode = 'tourner'; ecart = distance(); zoom0 = vue.zoom; tenir(e); } reveiller();
