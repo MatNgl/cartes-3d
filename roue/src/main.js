@@ -66,9 +66,11 @@ function cadrer() {
   bouton3D.el.classList.toggle('bas', z > 0.5); bouton3D.el.style.translate = z > 0.5 && z < 1 ? `0 ${((z - 1) * (g.plein?.chute ?? 0)).toFixed(1)}px` : ''; bouton3D.el.style.opacity = c ? '' : Math.max(0, 1 - z / 0.16, (z - 0.84) / 0.16).toFixed(3); bouton3D.el.style.pointerEvents = z > 0.1 && z < 0.9 ? 'none' : ''; // il s'efface pour changer de place
   texte.degager(z, chute, g.plein ? g.horizon + chute + poignee.offsetHeight - g.mesure.nomHaut : 0); $('.verre').style.transform = eclats.style.transform = poignee.style.transform = z ? `translateY(${(z * chute).toFixed(2)}px)` : '';
   eclats.style.opacity = z ? seul.toFixed(3) : '';
-  const v = { ...g, rayon: g.rayon * vue.zoom, pente: vue.pente, sol: Math.cos(vue.pente) / Math.cos(A_PLAT), bas3D: 0 };
-  { const k = Math.floor(roue.p), f = roue.p - k, part = (estVerre(CARTE[modulo(k)]) ? 1 - f : 0) + (estVerre(CARTE[modulo(k + 1)]) ? f : 0); v.bas3D = part * DESCEND * debout(vue.pente) * Math.sin(vue.pente) * v.rayon; } // sous un verre debout, le sol descend avec lui
-  if (moteur) { moteur.cadrer(v); fond.cadrer(v); extra?.cadrer(v); }
+  if (moteur) { // le décor reste en place ; le plat, son support et leur ombre se penchent et s'approchent
+    const rayon = g.rayon * vue.zoom, k = Math.floor(roue.p), f = roue.p - k, part = (estVerre(CARTE[modulo(k)]) ? 1 - f : 0) + (estVerre(CARTE[modulo(k + 1)]) ? f : 0); // sous un verre debout, le support descend avec lui
+    moteur.cadrer({ ...g, rayon, pente: vue.pente }); extra?.cadrer(g);
+    fond.cadrer(g, { rayon, sol: Math.cos(vue.pente) / Math.cos(A_PLAT), bas: part * DESCEND * debout(vue.pente) * Math.sin(vue.pente) * rayon });
+  }
   for (const im of fixes.children) Object.assign(im.style, { left: `${g.cx}px`, top: `${g.cy}px`, width: `${g.rayon * 2.2}px`, height: `${g.rayon * 2.2}px` });
 }
 

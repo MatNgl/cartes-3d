@@ -60,7 +60,7 @@ export default {
     c = mix(c, vec3(1., .86, .58) * 1.15, 1. - smoothstep(1. - 3. / rl, 1., length(l / vec2(.86, .2))));
     c += vec3(1., .62, .26) * halo * .10;
     for (int k = MAX - 1; k >= 0; k--) { // l'assiette : liseré en damier qui roule, bord chromé qui garde sa lumière
-      vec2 d = (p - uC[k].xy) / R; float r = length(d), a = atan(d.y, d.x);
+      float R = uPlat, px = 1. / R; vec2 d = pose(p, k) / R; float r = length(d), a = atan(d.y, d.x);
       c *= 1. - .55 * (1. - smoothstep(1.06, 1.32, length(d - vec2(.07, .11))));
       vec3 e = vec3(.86, .82, .74) * (1. + .10 * dot(d, vec2(-.7, -.7)));
       float q = (a + uC[k].w) / 6.2831853 * 72., an = 6.2831853 * r * R / 144.;

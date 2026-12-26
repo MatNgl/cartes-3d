@@ -28,13 +28,13 @@ export default {
     vec3 c = fondu(p, 2); vec2 lum = normalize(vec2(-.72, -.69));
     c *= 1. + .05 * dot((p - uTaille * .5) / uTaille.y, lum);
     for (int k = MAX - 1; k >= 0; k--) { // la plus proche par-dessus
-      vec2 q = (p - uC[k].xy) / uRayon; float ouvert = 1. - smoothstep(.12, .52, uC[k].z); float bord = mix(1.20, mix(1.60, 1.30, uPlein), ouvert);
-      float px = 1. / uRayon;
+      vec2 q = pose(p, k) / uPlat; float ouvert = 1. - smoothstep(.12, .52, uC[k].z); float bord = mix(1.20, mix(1.60, 1.30, uPlein), ouvert);
+      float px = 1. / uPlat;
       vec2 o = q - vec2(.09, .12) * ouvert; c *= 1. - .30 * (1. - smoothstep(bord - .10, bord + .04, length(o)));
       float a = atan(q.y, q.x) + uC[k].w, sec = 6.2831853 / 16., s = a / sec, n = floor(s), f = s - n; // la toile tourne avec la pizza
       float r = length(q), ourlet = bord * cos(sec * .5) / cos((f - .5) * sec) * (1. - .018 * sin(f * 3.14159));
       float dedans = 1. - smoothstep(-px, px, r - ourlet);
-      float raie = mod(n, 2.); float la = r * sec * uRayon; // largeur d'un panneau en px
+      float raie = mod(n, 2.); float la = r * sec * uPlat; // largeur d'un panneau en px
       float t = smoothstep(0., 1.2 / la, f) * smoothstep(0., 1.2 / la, 1. - f);
       vec3 toile = mix(mix(ton(k, 0), ton(k, 1), .5), mix(ton(k, 0), ton(k, 1), raie), t);
       // chaque panneau bombe entre ses baleines ; la lumière, elle, ne tourne pas

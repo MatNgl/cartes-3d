@@ -33,7 +33,7 @@ export default {
     c *= 1.07 - .22 * length((p - vec2(uTaille.x * .2, uTaille.y * .15)) / uTaille.y);       // la lumière vient d'en haut à gauche
     vec3 bleu = vec3(.015, .06, .30), citron = vec3(.95, .62, .02), email = vec3(.88, .85, .76);
     for (int k = MAX - 1; k >= 0; k--) {
-      vec2 d = (p - uC[k].xy) / uRayon; float r = length(d), px = 1. / uRayon;
+      vec2 d = pose(p, k) / uPlat; float r = length(d), px = 1. / uPlat;
       c *= 1. - .38 * (1. - smoothstep(1.08, 1.26, length(d - vec2(.07, .10))));
       float dedans = 1. - smoothstep(1.15 - px, 1.15 + px, r);
       float a = atan(d.y, d.x) + uC[k].w;                                                    // l'assiette roule avec la pizza
