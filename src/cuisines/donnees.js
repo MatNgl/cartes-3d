@@ -1,0 +1,27 @@
+// Les cuisines de la vitrine. L'italienne a ses propres pages ; les suivantes sont ici : leurs produits, leurs prix (en euros, inventés) et de quoi ils sont faits.
+// Les identifiants des produits et des pièces sont ceux demandés à la banque de modèles : le jour où elle les livre, la 3D prend la place des croquis (croquis.js).
+export const CUISINES = [
+  { id: 'italien', nom: 'Italienne', etat: 'Onze styles', href: '' },
+  { id: 'burger', nom: 'Burgers', etat: 'En préparation', href: 'cuisine.html#burger' },
+  { id: 'galette', nom: 'Galettes et crêpes', etat: 'En préparation', href: 'cuisine.html#galette' },
+  { id: 'poke', nom: 'Poké', etat: 'Bientôt', href: 'cuisine.html#poke' },
+];
+export const PIECES = { // identifiant dans la banque : nom sur la carte
+  bun_sesame: 'pain brioché au sésame', bun_potato: 'pain à la pomme de terre', beef_patty: 'steak haché', smash_patty: 'steak smashé', fried_chicken: 'poulet pané', veggie_patty: 'galette de légumes', cheddar: 'cheddar', raclette: 'raclette', bacon: 'bacon grillé', lettuce: 'salade', tomato_slice: 'tomate', pickle: 'cornichons', red_onion: 'oignon rouge', fried_onion: 'oignons frits', sauce_burger: 'sauce burger', sauce_bbq: 'sauce barbecue', sauce_mayo: 'mayonnaise',
+  egg: 'œuf miroir', ham: 'jambon blanc', emmental: 'emmental', lardons: 'lardons', mushroom: 'champignons', cream: 'crème', goat_cheese: 'chèvre', honey: 'miel', walnut: 'noix', spinach: 'épinards', smoked_salmon: 'saumon fumé', andouille: 'andouille de Guémené', onion_confit: 'oignons confits', butter: 'beurre demi-sel', sugar: 'sucre', caramel: 'caramel au beurre salé', chocolate: 'chocolat', banana: 'banane', lemon: 'citron',
+};
+const b = (id, nom, prix, etages) => ({ id, nom, prix, type: 'burger', etages }), g = (id, nom, prix, dedans) => ({ id, nom, prix, type: 'galette', dedans }), c = (id, nom, prix, dedans) => ({ id, nom, prix, type: 'crepe', dedans }), s = (id, nom, prix, texte, dessin) => ({ id, nom, prix, type: 'simple', texte, dessin });
+export const CARTES = {
+  burger: [
+    { nom: 'Burgers', produits: [ // etages : de bas en haut, entre les deux moitiés du pain
+      b('classic_cheese', 'Classic Cheese', 12.5, ['bun_sesame', 'sauce_burger', 'lettuce', 'beef_patty', 'cheddar', 'tomato_slice', 'red_onion', 'pickle']), b('double_smash', 'Double Smash', 14, ['bun_potato', 'sauce_burger', 'smash_patty', 'cheddar', 'smash_patty', 'cheddar', 'pickle']), b('bacon_bbq', 'Bacon BBQ', 14.5, ['bun_sesame', 'lettuce', 'beef_patty', 'cheddar', 'bacon', 'fried_onion', 'sauce_bbq']),
+      b('crispy_chicken', 'Crispy Chicken', 13.5, ['bun_potato', 'sauce_mayo', 'lettuce', 'fried_chicken', 'pickle', 'tomato_slice']), b('montagnard', 'Montagnard', 15, ['bun_sesame', 'lettuce', 'beef_patty', 'raclette', 'bacon', 'fried_onion']), b('veggie', 'Veggie', 13, ['bun_potato', 'sauce_burger', 'lettuce', 'veggie_patty', 'cheddar', 'tomato_slice', 'red_onion'])] },
+    { nom: 'À côté', produits: [s('fries', 'Frites maison', 4.5, 'Coupées et cuites deux fois sur place', 'frites'), s('onion_rings', 'Onion rings', 5, 'Six rondelles d’oignon panées', 'rings')] },
+    { nom: 'Sucré', produits: [s('cookie', 'Cookie', 4, 'Pépites de chocolat, fleur de sel', 'cookie'), s('milkshake', 'Milkshake vanille', 6.5, 'Glace vanille, lait entier, chantilly', 'shake')] }],
+  galette: [
+    { nom: 'Galettes', produits: [g('complete', 'La Complète', 9.5, ['ham', 'emmental', 'egg']), g('forestiere', 'La Forestière', 10.5, ['mushroom', 'lardons', 'cream', 'emmental']), g('paysanne', 'La Paysanne', 11, ['lardons', 'onion_confit', 'emmental', 'egg']), g('chevre_miel', 'Chèvre et miel', 10.5, ['goat_cheese', 'honey', 'walnut', 'spinach']), g('oceane', 'L’Océane', 12.5, ['smoked_salmon', 'cream', 'spinach', 'lemon']), g('guemene', 'La Guémené', 11.5, ['andouille', 'onion_confit', 'cream'])] },
+    { nom: 'Crêpes', produits: [c('beurre_sucre', 'Beurre sucre', 4, ['butter', 'sugar']), c('caramel', 'Caramel beurre salé', 5.5, ['caramel']), c('choco_banane', 'Chocolat banane', 6.5, ['chocolate', 'banana'])] },
+    { nom: 'À boire', produits: [s('cidre', 'Bolée de cidre', 4, 'Cidre brut fermier, 25 cl', 'bolee')] }],
+};
+export const texte = (p) => { const l = (p.etages ?? p.dedans)?.map((i) => PIECES[i]); if (!l) return p.texte; const t = [...new Set(l)].join(', '); return t[0].toUpperCase() + t.slice(1); };
+export const prix = (n) => `${Number.isInteger(n) ? n : n.toFixed(2).replace('.', ',')}\u00a0€`;

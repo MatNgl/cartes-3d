@@ -16,6 +16,16 @@ Une seule barre sur les trois accueils (`src/commun/accueil.js`) : les collectio
 
 **En ligne : https://matngl.github.io/cartes-3d/**
 
+## Les cuisines
+
+Un bouton en haut des accueils (`src/commun/cuisines.js`) choisit la cuisine : italienne, burgers, galettes et crêpes, poké. L'italienne a les onze styles ci-dessus. Les autres sont dans `cuisine.html`, code dans `src/cuisines/` :
+
+- `donnees.js` : les produits, leurs prix et leurs pièces. Les identifiants sont ceux demandés à la banque.
+- `themes.js` et `themes.css` : huit ambiances proposées par cuisine, dans l'ordre de préférence. Cinq seront gardées, chacune avec sa scène 3D.
+- `croquis.js` : les dessins qui tiennent la place des plats tant que la banque ne les a pas livrés.
+
+`cuisine.html?choisir#burger` ajoute de quoi retenir cinq ambiances et envoyer son choix. Le poké n'est qu'une page d'attente. Ni la commande ni la 3D n'existent encore pour ces cuisines.
+
 ## Lancer le site
 
 ```bash

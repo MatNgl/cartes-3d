@@ -1,5 +1,6 @@
 // Ce que partagent les trois accueils : la barre des collections avec l'interrupteur « Commander », et le champ où l'on tape le nom de son restaurant.
 import './accueil.css';
+import { creerCuisines } from './cuisines.js';
 import { NOM_MAX, nommer, RESTO } from './resto.js';
 export const SAC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.500h14l-1 12H6zM8.500 8.500V7a3.500 3.500 0 0 1 7 0v1.500"/></svg>';
 const COLLECTIONS = [
@@ -14,7 +15,7 @@ export function creerBarre({ page, base, changer }) {
   const barre = el('header', 'barre'), nav = el('nav', 'barre__collections'), i = COLLECTIONS.findIndex((c) => c.id === page); nav.setAttribute('aria-label', 'Les collections'); nav.style.setProperty('--i', i); nav.append(el('span', 'barre__ici'));
   const liens = COLLECTIONS.map((c) => { const a = el('a', '', `<svg viewBox="0 0 24 24" aria-hidden="true">${c.icone}</svg><span>${c.nom}</span>`); a.href = `${base}${c.href}` || './'; if (c.id === page) a.setAttribute('aria-current', 'true'); nav.append(a); return a; });
   const b = el('button', 'barre__commande', `<i>${SAC}</i><span>Commander</span>`); b.type = 'button'; b.setAttribute('role', 'switch'); b.onclick = () => changer(b.getAttribute('aria-checked') !== 'true');
-  barre.append(nav, b); return { el: barre, peindre(oui) { b.setAttribute('aria-checked', String(oui)); for (const a of liens) a.hash = oui ? '#commande' : '#carte'; } };
+  barre.append(creerCuisines({ base, ici: 'italien' }), nav, b); return { el: barre, peindre(oui) { b.setAttribute('aria-checked', String(oui)); for (const a of liens) a.hash = oui ? '#commande' : '#carte'; } };
 }
 
 /** Le champ flottant : on y tape le nom de son restaurant, et tous les styles le prennent aussitôt. peindre() : redessine les noms de la page. */
