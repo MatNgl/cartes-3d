@@ -10,12 +10,17 @@ const COLLECTIONS = [
 ];
 const el = (nom, classe, dedans = '') => { const e = document.createElement(nom); e.className = classe; e.innerHTML = dedans; return e; };
 
+/** L'interrupteur « Commander » des accueils. changer(oui) : il vient d'être touché. */
+export function creerCommande(changer) {
+  const b = el('button', 'barre__commande', `<i>${SAC}</i><span>Commander</span>`); b.type = 'button'; b.setAttribute('role', 'switch'); b.onclick = () => changer(b.getAttribute('aria-checked') !== 'true');
+  return { el: b, peindre: (oui) => b.setAttribute('aria-checked', String(oui)) };
+}
 /** page : la collection ouverte ; base : le chemin de la racine du site ; changer(oui) : l'interrupteur vient d'être touché. Rend { el, peindre(oui) }. */
 export function creerBarre({ page, base, changer }) {
   const barre = el('header', 'barre'), nav = el('nav', 'barre__collections'), i = COLLECTIONS.findIndex((c) => c.id === page); nav.setAttribute('aria-label', 'Les collections'); nav.style.setProperty('--i', i); nav.append(el('span', 'barre__ici'));
   const liens = COLLECTIONS.map((c) => { const a = el('a', '', `<svg viewBox="0 0 24 24" aria-hidden="true">${c.icone}</svg><span>${c.nom}</span>`); a.href = `${base}${c.href}` || './'; if (c.id === page) a.setAttribute('aria-current', 'true'); nav.append(a); return a; });
-  const b = el('button', 'barre__commande', `<i>${SAC}</i><span>Commander</span>`); b.type = 'button'; b.setAttribute('role', 'switch'); b.onclick = () => changer(b.getAttribute('aria-checked') !== 'true');
-  barre.append(creerCuisines({ base, ici: 'italien' }), nav, b); return { el: barre, peindre(oui) { b.setAttribute('aria-checked', String(oui)); for (const a of liens) a.hash = oui ? '#commande' : '#carte'; } };
+  const b = creerCommande(changer);
+  barre.append(creerCuisines({ base, ici: 'italien' }), nav, b.el); return { el: barre, peindre(oui) { b.peindre(oui); for (const a of liens) a.hash = oui ? '#commande' : '#carte'; } };
 }
 
 /** Le champ flottant : on y tape le nom de son restaurant, et tous les styles le prennent aussitôt. peindre() : redessine les noms de la page. */

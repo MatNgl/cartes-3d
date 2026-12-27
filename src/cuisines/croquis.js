@@ -19,9 +19,20 @@ const ETAGES = {
   sauce_burger: [4, '<path fill="#ee9b63" d="M-86-4H86c4 4 0 7-6 6-4 10-12 9-16 0H-20c-4 8-12 8-14 0h-46c-6 1-10-2-6-6z"/>'], sauce_bbq: [4, '<path fill="#5a1d10" d="M-86-4H86c4 4 0 7-6 6-4 12-14 10-16 0H10c-4 9-14 9-16 0h-74c-6 1-10-2-6-6z"/>'], sauce_mayo: [4, '<path fill="#fdf3d8" d="M-86-4H86c4 4 0 7-6 6-6 9-14 8-18 0h-60c-4 9-12 8-14 0h-68c-6 1-10-2-6-6z"/>'],
 };
 const cadre = (L, H, dedans, cls = '') => `<svg class="croquis ${cls}" viewBox="0 0 ${L} ${H}" aria-hidden="true"><g stroke="var(--trait, #2a1710)" stroke-width="2.500" stroke-linejoin="round">${dedans}</g></svg>`;
-function burger({ etages }) {
-  const [pain, ...reste] = etages, P = ETAGES[pain], pile = [P.bas, ...reste.map((i) => ETAGES[i]), P.haut], H = pile.reduce((n, [h]) => n + h, 0), n = pile.length; let y = 150 + H / 2; const ecart = Math.min(26, 190 / n);
-  return cadre(260, 300, pile.map(([h, d], i) => { const g = `<g transform="translate(130 ${y.toFixed(1)})"><g class="etage" style="--e:${(-(i - (n - 1) / 2) * ecart).toFixed(1)}px">${d}</g></g>`; y -= h; return g; }).join(''), 'burger');
+/** Les étages d'un burger, de bas en haut : { ing, h, d }. Le pain est coupé en deux. */
+const pile = ({ etages: [pain, ...reste] }) => [{ ing: pain, h: ETAGES[pain].bas[0], d: ETAGES[pain].bas[1] }, ...reste.map((i) => ({ ing: i, h: ETAGES[i][0], d: ETAGES[i][1] })), { ing: pain, h: ETAGES[pain].haut[0], d: ETAGES[pain].haut[1] }];
+/** Où est chaque étage : --y, sa place dans la pile ; --e, ce dont il s'écarte quand on ouvre. Un étage retiré s'en va, ceux du dessus descendent. */
+function ranger(P, sans) {
+  const la = P.filter((x) => !sans.includes(x.ing)), H = la.reduce((n, x) => n + x.h, 0), ecart = Math.min(26, 190 / la.length); let y = 150 + H / 2, k = 0;
+  return P.map((x) => { if (sans.includes(x.ing)) return { y, e: 0, parti: true }; const r = { y, e: -(k - (la.length - 1) / 2) * ecart }; y -= x.h; k++; return r; });
+}
+function burger(p, sans = []) {
+  const P = pile(p), R = ranger(P, sans);
+  return cadre(260, 300, `<g transform="translate(130 0)">${P.map((x, i) => `<g class="etage${R[i].parti ? ' parti' : ''}" style="--y:${R[i].y.toFixed(1)}px;--e:${R[i].e.toFixed(1)}px">${x.d}</g>`).join('')}</g>`, 'burger');
+}
+/** Retire ou remet des ingrédients sur un croquis déjà dessiné. */
+export function retirer(svg, p, sans) {
+  if (p.type === 'burger') { const P = pile(p), R = ranger(P, sans); svg.querySelectorAll('.etage').forEach((g, i) => { g.classList.toggle('parti', !!R[i].parti); if (!R[i].parti) { g.style.setProperty('--y', `${R[i].y.toFixed(1)}px`); g.style.setProperty('--e', `${R[i].e.toFixed(1)}px`); } }); } else svg.querySelectorAll('[data-ing]').forEach((g) => g.classList.toggle('parti', sans.includes(g.dataset.ing)));
 }
 /* ---------- galettes et crêpes, vues de haut ---------- */
 const semer = (n, r0, r1, f, dep = 0.4) => suite(n, (i) => { const a = dep + i * 2.4, r = r0 + (r1 - r0) * Math.sqrt((i + 0.5) / n); return `<g transform="translate(${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}) rotate(${(i * 67) % 360})">${f}</g>`; });
@@ -32,13 +43,15 @@ const DEDANS = {
   lemon: () => '<g transform="translate(40 -34)"><circle r="17" fill="#f8d93a"/><path d="M0-12V12M-10-6 10 6M10-6-10 6" stroke="#fff8c8" stroke-width="2.500"/></g>', butter: () => '<rect x="-16" y="-14" width="30" height="26" rx="4" fill="#fbe08a" transform="rotate(12)"/>', sugar: () => semer(26, 6, 74, '<rect x="-2" y="-2" width="4" height="4" fill="#fff" stroke="none"/>'), caramel: () => '<path fill="none" stroke="#a2541a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M-60-34 50-46-48-8 62-14-40 22 48 20"/>', chocolate: () => '<path fill="none" stroke="#452012" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M-56-38 52-40-50-4 60-8-34 28 40 26"/>', banana: () => semer(6, 20, 56, '<circle r="13" fill="#fbeab0"/><circle r="4" fill="none" stroke="#d6b45a"/>', 0.9),
 };
 const taches = (r, c) => semer(16, 20, r, `<ellipse rx="7" ry="4" fill="${c}" stroke="none" opacity=".55"/>`, 0.9);
-function galette({ dedans }) {
-  const S = '#8a5f3a', D = '#6d4526', plein = dedans.map((i) => DEDANS[i]()).join('');
+const SOUS = ['emmental', 'ham', 'cream', 'spinach']; // ce qui se glisse sous le reste
+const garnir = (dedans, sans) => [...dedans].sort((a, b) => (SOUS.includes(b) ? SOUS.length - SOUS.indexOf(b) : 0) - (SOUS.includes(a) ? SOUS.length - SOUS.indexOf(a) : 0)).map((i) => `<g class="ing${sans.includes(i) ? ' parti' : ''}" data-ing="${i}">${DEDANS[i]()}</g>`).join('');
+function galette({ dedans }, sans = []) {
+  const S = '#8a5f3a', D = '#6d4526', plein = garnir(dedans, sans);
   const ouverte = `<g class="ouverte"><circle r="122" fill="${S}"/>${taches(114, D)}<g transform="scale(1.250)">${plein}</g></g>`; // quatre bords rabattus sur la garniture
   const pliee = `<g class="pliee"><rect x="-92" y="-92" width="184" height="184" rx="10" fill="${S}"/><g>${plein}</g>${[0, 90, 180, 270].map((a) => `<path transform="rotate(${a})" fill="#9b6d45" d="M-92-92H92c-8 26-22 46-44 52C20-46-20-46-48-40-70-46-84-66-92-92z"/>`).join('')}</g>`;
   return cadre(260, 260, `<g transform="translate(130 130)">${ouverte}${pliee}</g>`, 'galette');
 }
-const crepe = ({ dedans }) => cadre(260, 260, `<g transform="translate(130 124)"><g class="ouverte"><circle r="118" fill="#eec07a"/>${taches(110, '#c98a3c')}<g transform="scale(1.200)">${dedans.map((i) => DEDANS[i]()).join('')}</g></g><g class="pliee"><path fill="#eec07a" d="M-104-66C-40-104 40-104 104-66 70 0 36 60 0 112-36 60-70 0-104-66z"/><path fill="none" stroke="#c98a3c" d="M-60-82C-40-20-18 50 0 112M30-92C24-20 12 50 0 112"/><g transform="translate(0 -26) scale(.74)">${dedans.map((i) => DEDANS[i]()).join('')}</g></g></g>`, 'galette');
+const crepe = ({ dedans }, sans = []) => cadre(260, 260, `<g transform="translate(130 124)"><g class="ouverte"><circle r="118" fill="#eec07a"/>${taches(110, '#c98a3c')}<g transform="scale(1.200)">${garnir(dedans, sans)}</g></g><g class="pliee"><path fill="#eec07a" d="M-104-66C-40-104 40-104 104-66 70 0 36 60 0 112-36 60-70 0-104-66z"/><path fill="none" stroke="#c98a3c" d="M-60-82C-40-20-18 50 0 112M30-92C24-20 12 50 0 112"/><g transform="translate(0 -26) scale(.74)">${garnir(dedans, sans)}</g></g></g>`, 'galette');
 const SIMPLES = {
   frites: () => cadre(260, 300, `<g fill="#f3c04b">${suite(11, (i) => `<rect x="${70 + i * 11}" y="${72 + ((i * 37) % 34)}" width="13" height="130" rx="2" transform="rotate(${(i - 5) * 2.6} ${76 + i * 11} 230)"/>`)}</g><path fill="var(--accent, #c8321f)" d="M62 150c44 22 92 22 136 0l-16 112H78z"/>`),
   rings: () => cadre(260, 260, [[84, 176, 0], [176, 178, 0], [130, 160, 0], [98, 112, 1], [164, 110, 1], [130, 66, 2]].map(([x, y]) => `<g fill="none"><ellipse cx="${x}" cy="${y}" rx="38" ry="24" stroke="var(--trait, #2a1710)" stroke-width="22"/><ellipse cx="${x}" cy="${y}" rx="38" ry="24" stroke="#d99236" stroke-width="17"/></g>`).join('')),
@@ -47,4 +60,5 @@ const SIMPLES = {
   bolee: () => cadre(260, 260, '<path fill="var(--faience, #fff)" d="M46 118h168c0 58-32 94-84 94s-84-36-84-94z"/><ellipse cx="130" cy="118" rx="84" ry="26" fill="var(--faience, #fff)"/><ellipse cx="130" cy="120" rx="74" ry="20" fill="#e0962a"/><path fill="none" d="M214 126c26-6 34 34-8 40"/><path fill="none" stroke="#1d4f9c" stroke-width="4" d="M54 146c42 22 110 22 152 0"/><g fill="#fff" stroke="none" opacity=".8"><circle cx="112" cy="116" r="4"/><circle cx="146" cy="124" r="3"/><circle cx="160" cy="114" r="4"/></g>'),
   bol: () => cadre(260, 260, `<g transform="translate(130 130)"><circle r="118" fill="#f1ece2"/><circle r="100" fill="#fffdf6"/><path fill="#f4794f" d="M0-96A96 96 0 0 1 83-48L0 0z"/><path fill="#9cc45a" d="M83-48a96 96 0 0 1 0 96L0 0z"/><path fill="#f7b733" d="M83 48A96 96 0 0 1 0 96V0z"/><path fill="#b9548f" d="M0 96a96 96 0 0 1-83-48L0 0z"/><path fill="#7fb77a" d="M-83 48a96 96 0 0 1 0-96L0 0z"/><circle r="30" fill="#fffdf6"/>${semer(14, 6, 88, '<rect x="-3" y="-1.500" width="6" height="3" rx="1.500" fill="#2a1710" stroke="none"/>')}</g>`),
 };
-export const dessiner = (p) => (p.type === 'burger' ? burger(p) : p.type === 'galette' ? galette(p) : p.type === 'crepe' ? crepe(p) : SIMPLES[p.dessin]());
+/** sans : les ingrédients retirés. */
+export const dessiner = (p, sans) => (p.type === 'burger' ? burger(p, sans) : p.type === 'galette' ? galette(p, sans) : p.type === 'crepe' ? crepe(p, sans) : SIMPLES[p.dessin]());

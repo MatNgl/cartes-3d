@@ -2,8 +2,8 @@
 // Les identifiants des produits et des pièces sont ceux demandés à la banque de modèles : le jour où elle les livre, la 3D prend la place des croquis (croquis.js).
 export const CUISINES = [
   { id: 'italien', nom: 'Italienne', etat: 'Onze styles', href: '' },
-  { id: 'burger', nom: 'Burgers', etat: 'En préparation', href: 'cuisine.html#burger' },
-  { id: 'galette', nom: 'Galettes et crêpes', etat: 'En préparation', href: 'cuisine.html#galette' },
+  { id: 'burger', nom: 'Burgers', etat: 'Quatre styles, croquis en attendant la 3D', href: 'cuisine.html#burger' },
+  { id: 'galette', nom: 'Galettes et crêpes', etat: 'Six styles, croquis en attendant la 3D', href: 'cuisine.html#galette' },
   { id: 'poke', nom: 'Poké', etat: 'Bientôt', href: 'cuisine.html#poke' },
 ];
 export const PIECES = { // identifiant dans la banque : nom sur la carte
@@ -25,3 +25,8 @@ export const CARTES = {
 };
 export const texte = (p) => { const l = (p.etages ?? p.dedans)?.map((i) => PIECES[i]); if (!l) return p.texte; const t = [...new Set(l)].join(', '); return t[0].toUpperCase() + t.slice(1); };
 export const prix = (n) => `${Number.isInteger(n) ? n : n.toFixed(2).replace('.', ',')}\u00a0€`;
+/** Ce qu'on peut retirer d'un produit : tout, sauf le pain et ce qui fait le burger. */
+const FIXES = ['bun_sesame', 'bun_potato', 'beef_patty', 'smash_patty', 'fried_chicken', 'veggie_patty'];
+export const retirables = (p) => [...new Set(p.etages ?? p.dedans ?? [])].filter((i) => !FIXES.includes(i));
+export const produits = (c) => CARTES[c].flatMap((f) => f.produits);
+export const trouver = (c, id) => produits(c).find((p) => p.id === id);

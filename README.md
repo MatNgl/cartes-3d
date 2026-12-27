@@ -18,13 +18,19 @@ Une seule barre sur les trois accueils (`src/commun/accueil.js`) : les collectio
 
 ## Les cuisines
 
-Un bouton en haut des accueils (`src/commun/cuisines.js`) choisit la cuisine : italienne, burgers, galettes et crêpes, poké. L'italienne a les onze styles ci-dessus. Les autres sont dans `cuisine.html`, code dans `src/cuisines/` :
+Un bouton en haut des accueils (`src/commun/cuisines.js`) choisit la cuisine : italienne, burgers, galettes et crêpes, poké. L'italienne a les onze styles ci-dessus. Les autres sont dans `cuisine.html`, code dans `src/cuisines/`.
 
-- `donnees.js` : les produits, leurs prix et leurs pièces. Les identifiants sont ceux demandés à la banque.
-- `themes.js` et `themes.css` : huit ambiances proposées par cuisine, dans l'ordre de préférence. Cinq seront gardées, chacune avec sa scène 3D.
-- `croquis.js` : les dessins qui tiennent la place des plats tant que la banque ne les a pas livrés.
+| Cuisine | Styles (`cuisine.html#<cuisine>/<style>`) |
+|---|---|
+| Burgers | Flipper (`diner`), Ketchup, Motel, Fumoir |
+| Galettes et crêpes | Phare, Faïence, Marinière, Dinard, Le Port, Gwenn ha Du |
+| Poké | page d'attente |
 
-`cuisine.html?choisir#burger` ajoute de quoi retenir cinq ambiances et envoyer son choix. Le poké n'est qu'une page d'attente. Ni la commande ni la 3D n'existent encore pour ces cuisines.
+- `donnees.js` : les produits, leurs prix, leurs pièces, et ce qu'on peut retirer. Les identifiants sont ceux de la banque.
+- `themes.js`, `themes.css` : le décor, les couleurs, les lettres et la fiche de chaque style. `passages.js` : sa façon de changer de plat.
+- `style.js` : la page d'un style, la carte (`#burger/motel/<plat>`) et la commande (`#burger/motel/commande`). `panier.js` : un panier par cuisine, partagé par ses styles.
+- `croquis.js` : les dessins qui tiennent la place des plats que la banque n'a pas encore livrés.
+- `scene3d.js` : la 3D. Elle s'allume **toute seule** pour un plat dès que `prendre.mjs` a mis sa recette dans `aliments.json` avec `dish` égal à son identifiant. Il faut `models/plats/<id>.glb`, et la photo dans `img/face` (burgers, accompagnements, boissons) ou `img/dessus` (galettes, crêpes). Les nœuds d'un burger s'appellent `00_bun_bas`, `02_lettuce`… : leur rang sert à « Voir les couches », leur nom à retirer un ingrédient.
 
 ## Lancer le site
 
