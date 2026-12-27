@@ -12,8 +12,11 @@ import { calme, gsap, passer } from './passages.js';
 const el = (nom, cls = '', dedans = '') => { const e = document.createElement(nom); if (cls) e.className = cls; e.innerHTML = dedans; return e; }, trait = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, bouton = (cls, dedans, fait, dit) => { const b = el('button', cls, dedans); b.type = 'button'; b.onclick = fait; if (dit) b.setAttribute('aria-label', dit); return b; };
 /** La banque a livré ce plat : sa recette est dans aliments.json, avec son modèle et ses photos. */
 export const livre = (p) => recettes[p.id]?.dish === p.id;
-export const vignette = (p, sans) => (livre(p) && !sans?.length ? `<img src="${fileUrl(`img/${p.type === 'burger' || p.type === 'simple' ? 'face' : 'dessus'}/${p.id}.webp`)}" alt="" loading="lazy">` : dessiner(p, sans));
+export const vignette = (p, sans) => (livre(p) ? `<img src="${fileUrl(`img/${p.type === 'burger' || p.type === 'simple' ? 'face' : 'dessus'}/${p.id}.webp`)}" alt="" loading="lazy">` : dessiner(p, sans));
 const G = trait('M15 5l-7 7 7 7'), D = trait('M9 5l7 7-7 7');
+
+/** La photo qui attend la 3D : prise sous le même angle qu'elle. */
+const photo = (p) => `<img class="photo" src="${fileUrl(`img/${p.type === 'burger' || p.type === 'simple' ? 'face/' : ''}${p.id}.webp`)}" alt="">`;
 
 export function creerStyle(c, t) {
   const carte = CARTES[c], page = el('div', `theme t-${t.id}`, `<span class="decor">${t.decor()}</span>`), panier = creerPanier(c, vignette); let f = 0, k = 0, mode = '', ouvert = false, sans = [], n = 1, ligne = null, vivant = true, moteur = null, sansModele = false;
@@ -34,8 +37,8 @@ export function creerStyle(c, t) {
     ing.replaceChildren(...retirables(x).map((i) => { const b = bouton('', PIECES[i][0].toUpperCase() + PIECES[i].slice(1), () => { sans = sans.includes(i) ? sans.filter((y) => y !== i) : [...sans, i]; b.setAttribute('aria-pressed', String(!sans.includes(i))); if (x.type !== 'burger' && !ouvert) { ouvert = true; ouvrir(); } const s = plat.querySelector('svg.croquis'); if (s) retirer(s, x, sans); if (moteur && plat.contains(moteur.canvas)) moteur.retirer(sans); }); b.setAttribute('aria-pressed', String(!sans.includes(i))); return b; })); acheter(); ouvrir();
   }
   function garnir(boite, x) { // le croquis tout de suite ; la 3D prend sa place si la banque a livré le plat
-    if (!livre(x) || sansModele) { boite.innerHTML = dessiner(x, sans); return; } boite.innerHTML = vignette(x); boite.firstChild.className = 'photo';
-    (async () => { try { moteur ??= await (await import('./scene3d.js')).creerScene3D({ perdu: () => { moteur = null; if (vivant && plat) { plat.innerHTML = vignette(ici()); plat.firstChild.className = 'photo'; } } }); if (!vivant) { moteur?.jeter(); return; } await moteur.lire(x.id); if (boite !== plat || ici() !== x) return; boite.append(moteur.canvas); await moteur.montrer(x, sans); boite.classList.add('a3d'); if (ouvert) moteur.ecarter(true); } catch (e) { console.warn('3D indisponible :', e.message); } })();
+    if (!livre(x) || sansModele) { boite.innerHTML = dessiner(x, sans); return; } boite.innerHTML = photo(x);
+    (async () => { try { moteur ??= await (await import('./scene3d.js')).creerScene3D({ perdu: () => { moteur = null; if (vivant && plat) { plat.innerHTML = photo(ici()); plat.classList.remove('a3d'); } } }); if (!vivant) { moteur?.jeter(); return; } await moteur.lire(x.id); while (ligne) await new Promise((f) => { setTimeout(f, 50); }); /* rien de lourd pendant un passage */ if (!vivant || boite !== plat) return; boite.append(moteur.canvas); if (!await moteur.montrer(x, sans, boite.querySelector('.photo')) || boite !== plat) return; moteur.retirer(sans); boite.classList.add('a3d'); if (ouvert) moteur.ecarter(true); } catch (e) { console.warn('3D indisponible :', e.message); } })();
   }
   function changer(nf, nk, d) {
     ligne?.progress(1); const sort = plat; if (sort && moteur && sort.contains(moteur.canvas)) { const im = moteur.figer(); sort.replaceChildren(im); } f = nf; k = nk; ouvert = false; sans = []; n = 1; plat = el('div', 'plat'); garnir(plat, ici()); scene.insertBefore(plat, voile); ecrire(); if (mode === 'carte' || mode === 'fiche') history.replaceState(null, '', mode === 'carte' ? adresse(ici().id) : adresse('commande', ici().id));

@@ -1,5 +1,5 @@
 {
- "version": "2.11.1",
+ "version": "2.12.1",
  "anciens": {
   "pizza:margherita_design": "pizza:margherita",
   "pizza:quattro_design": "pizza:quattro",
@@ -1264,6 +1264,148 @@
    }
   },
   {
+   "id": "classic_cheese",
+   "cle": "plat:classic_cheese",
+   "type": "plat",
+   "nom": "Classic Cheese",
+   "fichiers": {
+    "models/plats/classic_cheese.glb": "bc1daadb"
+   },
+   "poids": 1472196,
+   "triangles": 59945,
+   "formes": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "pizzas": [],
+   "recette": {
+    "name": "Classic Cheese",
+    "dish": "classic_cheese",
+    "cuisine": "burger",
+    "type": "burger",
+    "ing": [
+     {
+      "id": "bun_sesame",
+      "label": "Pain brioché au sésame",
+      "model": null
+     },
+     {
+      "id": "sauce_burger",
+      "label": "Sauce burger",
+      "model": null
+     },
+     {
+      "id": "lettuce",
+      "label": "Salade",
+      "model": null
+     },
+     {
+      "id": "beef_patty",
+      "label": "Steak haché",
+      "model": null
+     },
+     {
+      "id": "cheddar",
+      "label": "Cheddar fondu",
+      "model": null
+     },
+     {
+      "id": "tomato_slice",
+      "label": "Tomate",
+      "model": null
+     },
+     {
+      "id": "red_onion",
+      "label": "Oignon rouge",
+      "model": null
+     },
+     {
+      "id": "pickle",
+      "label": "Cornichon",
+      "model": null
+     }
+    ],
+    "etages": [
+     {
+      "noeud": "00_bun_bas",
+      "id": "bun_bas",
+      "bas": 0,
+      "haut": 0.1265,
+      "epaisseur": 0.123
+     },
+     {
+      "noeud": "01_sauce_burger",
+      "id": "sauce_burger",
+      "bas": 0.0076,
+      "haut": 0.1633,
+      "epaisseur": 0.013
+     },
+     {
+      "noeud": "02_lettuce",
+      "id": "lettuce",
+      "bas": 0.0816,
+      "haut": 0.2173,
+      "epaisseur": 0.009
+     },
+     {
+      "noeud": "03_beef_patty",
+      "id": "beef_patty",
+      "bas": 0.1558,
+      "haut": 0.2952,
+      "epaisseur": 0.15
+     },
+     {
+      "noeud": "04_cheddar",
+      "id": "cheddar",
+      "bas": 0.1427,
+      "haut": 0.3139,
+      "epaisseur": 0.017
+     },
+     {
+      "noeud": "05_tomato_slice",
+      "id": "tomato_slice",
+      "bas": 0.2781,
+      "haut": 0.3954,
+      "epaisseur": 0.06
+     },
+     {
+      "noeud": "06_red_onion",
+      "id": "red_onion",
+      "bas": 0.3166,
+      "haut": 0.4319,
+      "epaisseur": 0.015
+     },
+     {
+      "noeud": "07_pickle",
+      "id": "pickle",
+      "bas": 0.3526,
+      "haut": 0.433,
+      "epaisseur": 0.031
+     },
+     {
+      "noeud": "08_bun_haut",
+      "id": "bun_haut",
+      "bas": 0.3765,
+      "haut": 0.6551,
+      "epaisseur": 0.278
+     }
+    ]
+   },
+   "photos": {
+    "img/classic_cheese.webp": "ddf191fd",
+    "img/dessus/classic_cheese.webp": "8deebfd2",
+    "img/dessus/classic_cheese-s.webp": "bd7985c8",
+    "img/face/classic_cheese.webp": "4ab6dc30"
+   }
+  },
+  {
    "id": "coca_cola",
    "cle": "plat:coca_cola",
    "type": "plat",
@@ -1299,6 +1441,135 @@
     "img/coca_cola.webp": "3dd40aa5",
     "img/dessus/coca_cola.webp": "384da489",
     "img/dessus/coca_cola-s.webp": "ef1bf59c"
+   }
+  },
+  {
+   "id": "double_smash",
+   "cle": "plat:double_smash",
+   "type": "plat",
+   "nom": "Double Smash",
+   "fichiers": {
+    "models/plats/double_smash.glb": "9b0e490d"
+   },
+   "poids": 1383540,
+   "triangles": 38483,
+   "formes": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "pizzas": [],
+   "recette": {
+    "name": "Double Smash",
+    "dish": "double_smash",
+    "cuisine": "burger",
+    "type": "burger",
+    "ing": [
+     {
+      "id": "bun_potato",
+      "label": "Pain à la pomme de terre",
+      "model": null
+     },
+     {
+      "id": "sauce_burger",
+      "label": "Sauce burger",
+      "model": null
+     },
+     {
+      "id": "smash_patty",
+      "label": "Steak smashé",
+      "model": null
+     },
+     {
+      "id": "cheddar",
+      "label": "Cheddar fondu",
+      "model": null
+     },
+     {
+      "id": "smash_patty",
+      "label": "Steak smashé",
+      "model": null
+     },
+     {
+      "id": "cheddar",
+      "label": "Cheddar fondu",
+      "model": null
+     },
+     {
+      "id": "pickle",
+      "label": "Cornichon",
+      "model": null
+     }
+    ],
+    "etages": [
+     {
+      "noeud": "00_bun_bas",
+      "id": "bun_bas",
+      "bas": 0,
+      "haut": 0.1261,
+      "epaisseur": 0.123
+     },
+     {
+      "noeud": "01_sauce_burger",
+      "id": "sauce_burger",
+      "bas": 0.0065,
+      "haut": 0.1633,
+      "epaisseur": 0.013
+     },
+     {
+      "noeud": "02_smash_patty",
+      "id": "smash_patty",
+      "bas": 0.1338,
+      "haut": 0.2118,
+      "epaisseur": 0.067
+     },
+     {
+      "noeud": "03_cheddar",
+      "id": "cheddar",
+      "bas": 0.1206,
+      "haut": 0.2204,
+      "epaisseur": 0.013
+     },
+     {
+      "noeud": "04_smash_patty",
+      "id": "smash_patty",
+      "bas": 0.2088,
+      "haut": 0.2888,
+      "epaisseur": 0.069
+     },
+     {
+      "noeud": "05_cheddar",
+      "id": "cheddar",
+      "bas": 0.1958,
+      "haut": 0.2993,
+      "epaisseur": 0.014
+     },
+     {
+      "noeud": "06_pickle",
+      "id": "pickle",
+      "bas": 0.2551,
+      "haut": 0.327,
+      "epaisseur": 0.03
+     },
+     {
+      "noeud": "07_bun_haut",
+      "id": "bun_haut",
+      "bas": 0.2807,
+      "haut": 0.5567,
+      "epaisseur": 0.261
+     }
+    ]
+   },
+   "photos": {
+    "img/double_smash.webp": "63c2128f",
+    "img/dessus/double_smash.webp": "19f3bbad",
+    "img/dessus/double_smash-s.webp": "527e4f5e",
+    "img/face/double_smash.webp": "5140481c"
    }
   },
   {
