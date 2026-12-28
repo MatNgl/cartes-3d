@@ -318,7 +318,8 @@ async function venir(r, rect) {
   roue.p = roue.cible = avantP = k; roue.v = vp = 0; vue.versZoom = 1; vue.va = 0; absent = moteur && !secours ? k : null; peindre(); reveiller(); approcher(); if (reduit) { absent = null; return peindre(); }
   const { rayon, cx, cy } = g.repos, vol = envoler(site, rect, { rayon, cx, cy }, style, r.id); await Promise.all([vol.fini, moteur && !secours ? moteur.charger(r).catch(() => {}) : null]); if (moi === saut) { absent = null; if (style && g) peindre(); } vol.retirer();
 }
-const menu = creerMenu({ hote: site, reduit, familles: FAMILLES, vignette: (plat, r, s) => garnir(plat, s, r.id, true), texte: listeEcrite, prix: (r) => prixEcrit(r.prix), choisir: venir, brancher: (rangee, r, depart) => panier.brancher(rangee, r, depart) }); menu.bouton.onclick = () => { if (pret && style && !compo.cible) menu.ouvrir(style); };
+const menu = creerMenu({ hote: site, reduit, familles: FAMILLES, vignette: (plat, r, s) => garnir(plat, s, r.id, true), texte: listeEcrite, prix: (r) => prixEcrit(r.prix), choisir: venir,
+  socle: () => g && !g.large && !zoom.z ? { haut: poignee.getBoundingClientRect().top, marge: g.carte ? (g.W - g.carte[0]) / 2 : 0, bouger(dy, p) { mer.style.translate = p ? `0 ${dy.toFixed(1)}px` : ''; mer.style.opacity = p > 0.06 ? Math.max(0, 1 - (p - 0.06) / 0.1) : ''; } } : null, brancher: (rangee, r, depart) => panier.brancher(rangee, r, depart) }); menu.bouton.onclick = () => { if (pret && style && !compo.cible) menu.ouvrir(style); };
 /** Le plat de l'accueil qu'on vient de toucher : il ne quitte pas l'écran, le décor du style s'ouvre autour de lui. */
 let depuis = null; sommaire.addEventListener('click', (e) => { const a = e.target.closest('.choix a'), plat = a?.querySelector('.plat'); depuis = plat && !reduit ? { plat: plat.getBoundingClientRect(), bande: a.getBoundingClientRect() } : null; });
 function ouvrirRideau(s, o) {

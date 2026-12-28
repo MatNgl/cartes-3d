@@ -200,18 +200,19 @@ function remplir(r) {
   ecrireFiche(r); atelier.recevoir(r); atelier.activer(panier.actif); panier.brancher($('#detail .rangee'), r, () => depuisPlat(grand)(), composee); panier.repeindre($('#detail .rangee')); fiche.scrollTop = 0; for (const e of detail.querySelectorAll('.duo, .carte-libre')) e.inert = versQ > 0;
 }
 
+let decolle = null; // ce qu'il reste à remettre en place si on quitte pendant que le plat s'envole
 async function ouvrir(id, depuis) {
+  decolle?.();
   const moi = ++tour; const r = CARTE.find((x) => x.id === id); ouverte = id; vive = false; rabattre(); arreter(); roue.p = roue.cible = CARTE.indexOf(r); roue.v = 0;
   teindre(detail, style, id); garnir(grand, style, id); grand.dataset.id = id; remplir(r); habillerCaisse(id); caisse.classList.add('grand'); $('.coin').classList.remove('efface');
   detail.hidden = false; ecrireFiche(r); detail.classList.remove('vive'); $('#detail .fiche').scrollTop = 0; catalogue.inert = true; egaliser(r); mesurer(); peindreHaut(style.haut(id)); document.title = `${r.nom}, ${nomDe(style.nom)}`;
-  let pose = Promise.resolve();
-  if (!reduit) {
-    const but = grand.getBoundingClientRect(); const d = depuis?.getBoundingClientRect();
-    if (d?.width) { // la pizza de l'étal grandit jusqu'à sa place
-      pose = grand.animate([{ transform: `translate(${d.left + d.width / 2 - but.left - but.width / 2}px, ${d.top + d.height / 2 - but.top - but.height / 2}px) scale(${d.width / but.width})` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2, .9, .25, 1)' }).finished;
-    }
-    $('#detail .fiche').animate([{ transform: 'translateY(60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: d?.width ? 120 : 0, easing: 'cubic-bezier(.2, .9, .25, 1)', fill: 'backwards' });
-  }
+  let pose = Promise.resolve(); const d = reduit ? null : depuis?.getBoundingClientRect(), F = $('#detail .fiche');
+  if (d?.width) { // il décolle de sa place : la liste s'efface autour de lui, il grandit jusqu'au centre, la fiche monte ensuite
+    const b = grand.getBoundingClientRect(), monte = { duration: 440, delay: 260, easing: 'cubic-bezier(.2, .9, .25, 1)', fill: 'backwards' }; grand.style.opacity = 0; depuis.style.visibility = 'hidden';
+    const vol = envoler(document.body, d, { cx: b.left + b.width / 2, cy: b.top + b.height / 2, rayon: b.width / 2 }, style, id, { duration: 640, easing: 'cubic-bezier(.5, .05, .15, 1)' });
+    detail.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 340, easing: 'ease-out' }); F.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], monte);
+    decolle = () => { decolle = null; grand.style.opacity = ''; depuis.style.visibility = ''; vol.retirer(false); }; const moi2 = decolle; pose = vol.fini.then(() => { if (decolle === moi2) decolle(); });
+  } else if (!reduit) F.animate([{ transform: 'translateY(60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2, .9, .25, 1)', fill: 'backwards' });
   $('.retour').focus({ preventScroll: true });
   await montrer(r, moi, pose);
 }
@@ -231,13 +232,16 @@ async function montrer(r, moi, pose = Promise.resolve()) {
   reveiller(); // elle se penche et tourne un peu : on comprend qu'on peut la prendre
 }
 function fermer() {
-  const d = !reduit && ouverte ? grand.getBoundingClientRect() : null; tour++; vive = false; arreter(); geste = null; doigts.clear(); rabattre(); const id = ouverte; ouverte = null; detail.hidden = true; catalogue.inert = false; dedans = false; caisse.classList.remove('grand');
+  const vol = document.querySelector('body > .envol .pizza'), d = !reduit && ouverte ? (decolle && vol ? vol.parentElement : grand).getBoundingClientRect() : null; decolle?.(); tour++; vive = false; arreter(); geste = null; doigts.clear(); rabattre(); const id = ouverte; ouverte = null; detail.hidden = true; catalogue.inert = false; dedans = false; caisse.classList.remove('grand');
   if (style) { habillerCaisse(style.vitrine); peindreHaut(style.haut(style.vitrine)); document.title = nomDe(style.nom); }
-  const a = id && etal.querySelector(`[data-id=${id}]`); if (a) { a.scrollIntoView({ block: 'nearest' }); a.querySelector('a').focus({ preventScroll: true }); if (d?.width) ranger(a, d, id); }
+  const a = id && etal.querySelector(`[data-id=${id}]`); if (a) { a.scrollIntoView({ block: 'nearest' }); a.querySelector('a').focus({ preventScroll: true }); if (d?.width) ranger(a, d); }
 }
 
-/** La photo d'un plat glisse jusqu'à sa place sur l'étal : depuis la vue détaillée, ou depuis l'accueil. */
-async function ranger(article, de, id) { const plat = article.querySelector('.plat'), q = plat.getBoundingClientRect(); if (q.bottom < 0 || q.top > innerHeight) return; plat.style.visibility = 'hidden'; const vol = envoler(document.body, de, { cx: q.left + q.width / 2, cy: q.top + q.height / 2, rayon: q.width / 2 }, style, id); await vol.fini; plat.style.visibility = ''; vol.retirer(false); }
+/** Un plat revient se poser à sa place sur l'étal, depuis la vue détaillée ou l'accueil. C'est lui-même qui bouge, dans la liste : si on défile pendant ce temps, il part avec elle. */
+function ranger(article, de) {
+  const plat = article.querySelector('.plat'), q = plat.getBoundingClientRect(); if (!q.width) return; const rayon = article.closest('.rayon'); for (const e of [article, rayon]) e.classList.add('dessus');
+  plat.animate([{ transform: `translate(${de.left + de.width / 2 - q.left - q.width / 2}px, ${de.top + de.height / 2 - q.top - q.height / 2}px) scale(${de.width / q.width})` }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.22, .9, .24, 1)' }).finished.catch(() => {}).then(() => { for (const e of [article, rayon]) e.classList.remove('dessus'); });
+}
 let depuisAccueil = null; sommaire.addEventListener('click', (e) => { const p = e.target.closest('.choix a')?.querySelector('.plat'); depuisAccueil = p && !reduit ? p.getBoundingClientRect() : null; });
 
 /** Le bouton « 3D ». Éteinte, la pizza se couche à plat et ne se manipule plus ; elle garde ce qu'on a composé. */
@@ -317,7 +321,7 @@ async function router() {
   const [s, id] = location.hash.slice(1).split('/'); const voulu = STYLES.find((x) => x.id === s);
   panier.fermer();
   if (!voulu) { if (ouverte) fermer(); style = null; caisse.hidden = true; catalogue.hidden = true; sommaire.hidden = false; document.title = PAGE.titre; peindreHaut('#0b0a09'); accueillir(); return; }
-  sommaire.hidden = true; catalogue.hidden = false; const de = depuisAccueil; depuisAccueil = null; if (style !== voulu) { etaler(voulu); habillerCaisse(voulu.vitrine); if (de && !id) { const a = etal.querySelector(`[data-id=${voulu.vitrine}]`); catalogue.scrollTop = Math.max(0, a.offsetTop + a.offsetHeight / 2 - catalogue.clientHeight / 2 - 30); setTimeout(() => { haut = catalogue.scrollTop; $('.coin').classList.remove('efface'); }, 120); etal.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380 }); ranger(a, de, voulu.vitrine); } }
+  sommaire.hidden = true; catalogue.hidden = false; const de = depuisAccueil; depuisAccueil = null; if (style !== voulu) { etaler(voulu); habillerCaisse(voulu.vitrine); if (de && !id) { const a = etal.querySelector(`[data-id=${voulu.vitrine}]`); catalogue.scrollTop = Math.max(0, a.offsetTop + a.offsetHeight / 2 - catalogue.clientHeight / 2 - 30); setTimeout(() => { haut = catalogue.scrollTop; $('.coin').classList.remove('efface'); }, 120); etal.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380 }); ranger(a, de); } }
   if (CARTE.some((r) => r.id === id)) return ouvrir(id, dedans ? etal.querySelector(`[data-id=${id}] .plat`) : null);
   if (ouverte) fermer(); else { peindreHaut(voulu.haut(voulu.vitrine)); document.title = nomDe(voulu.nom); }
 }

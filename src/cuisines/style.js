@@ -1,12 +1,12 @@
 // Un style de burger. La même scène du début à la fin : le décor, le burger et son support, la fiche. En mode commande, la fiche gagne « Personnaliser » et « Ajouter ».
-// Glisser sur la fiche change de burger ; glisser vers le haut fait monter toute la carte ; en 3D, le doigt sur le burger le tourne.
+// Glisser sur la fiche change de burger ; glisser vers le haut fait monter toute la carte ; en 3D, le doigt sur le burger le tourne, même s'il s'est posé avant qu'elle soit prête.
 import { SAC } from '../commun/accueil.js';
 import { creerMenu } from '../commun/menu.js';
 import { ajuster, nomDe } from '../commun/resto.js';
 import { fileUrl } from '../data/files.js';
 import { regler3D, trois } from '../../roue/src/trois.js';
 import { ajouts, CARTES, MAX_PLUS, PIECES, prix, PRIX_PLUS, prixDe, retirables, texte, trouver } from './donnees.js';
-import { cadrer, entre, poserDecor, poserPhoto } from './monde.js';
+import { cadrer, cadrerCouches, entre, poserDecor, poserPhoto } from './monde.js';
 import { creerPanier, nombre } from './panier.js';
 import { calme, gsap, passer } from './passages.js';
 
@@ -14,18 +14,19 @@ const el = (nom, cls = '', dedans = '') => { const e = document.createElement(no
 const image = (src, cls) => { const i = new Image(); i.src = src; i.alt = ''; i.className = cls; i.draggable = false; i.decoding = 'async'; return i; }, majuscule = (t) => t[0].toUpperCase() + t.slice(1);
 export const photoDe = (t, id) => fileUrl(`img/scene/${t.id}-${id}.webp`), vignette = (p) => `<img src="${fileUrl(`img/face/${p.id}.webp`)}" alt="" loading="lazy">`;
 /** Le décor d'un style, à poser dans une boîte : { el, placer(m) }. */
-export function creerLieu(t) { const e = el('span', 'decor', t.decor?.() ?? ''), l = t.lieu ? image(fileUrl(`img/lieux/${t.id}.webp`), 'lieu') : null; if (l) e.append(l); return { el: e, placer(m) { if (l) poserDecor(l, m); } }; }
-/** Un burger en photo, avec son support s'il part avec lui. */
-export function creerPlat(t, id, support = true) { const e = el('div', 'plat'), I = [...(t.support && support ? [image(photoDe(t, 'support'), 'photo')] : []), image(photoDe(t, id), 'photo')]; e.append(...I); return { el: e, placer(m) { for (const i of I) poserPhoto(i, m); }, pret: Promise.all(I.map((i) => i.decode().catch(() => {}))) }; }
+export function creerLieu(t) { const e = el('span', 'decor', t.decor?.() ?? ''), l = t.lieu ? image(fileUrl(`img/lieux/${t.id}.webp`), 'lieu') : null; if (l) e.append(l); return { el: e, placer(m, plein) { if (l) poserDecor(l, m, plein); } }; }
+/** Un burger en photo, sur son support. */
+export function creerPlat(t, id) { const e = el('div', 'plat'), I = [...(t.support ? [image(photoDe(t, 'support'), 'photo')] : []), image(photoDe(t, id), 'photo')]; e.append(...I); return { el: e, placer(m) { for (const i of I) poserPhoto(i, m); }, pret: Promise.all(I.map((i) => i.decode().catch(() => {}))) }; }
 const G = trait('<path d="M15 5l-7 7 7 7"/>'), D = trait('<path d="M9 5l7 7-7 7"/>'), OUI = trait('<path d="m5 12.500 4.500 4.500L19 7.500"/>'), PLUS = trait('<path d="M6 12h12M12 6v12"/>'), CUBE = trait('<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>');
 
 export function creerStyle(c, t) {
-  const TOUS = CARTES[c].flatMap((f) => f.produits), N = TOUS.length, fixe = t.passage === 'toupie'; // fixe : le support reste en place quand on change de burger
-  const page = el('div', 'theme'), panier = creerPanier(c, vignette); page.dataset.style = t.id; let k = 0, vente = false, compose = false, ouvert = false, sans = [], plus = [], ligne = null, moteur = null, attente = null, vivant = true, place = { S: 300, cx: 195, cy: 260 }, vol = null, enVol = false;
+  const TOUS = CARTES[c].flatMap((f) => f.produits), N = TOUS.length;
+  const page = el('div', 'theme'), panier = creerPanier(c, vignette); page.dataset.style = t.id; let k = 0, vente = false, compose = false, ouvert = false, sans = [], plus = [], ligne = null, moteur = null, attente = null, vivant = true, place = { S: 300, cx: 195, cy: 260 }, vol = null, enVol = false, prise = null, retard = 0; // prise : le doigt qui tourne le burger ; retard : ce qu'il a glissé avant que la 3D soit là
+ 
   const ici = () => TOUS[k], adresse = (id = ici().id) => `#${[c, t.id, ...(vente ? ['commande'] : []), id].join('/')}`;
   /* ---------- les calques ---------- */
-  const lieu = creerLieu(t), support = fixe && t.support ? image(photoDe(t, 'support'), 'photo support') : null, plats = el('div', 'plats'), canvas = el('canvas', 'en3d'), voile = el('div', `voile v-${t.passage}`); let plat = null; canvas.setAttribute('aria-label', 'Burger en 3D : glisser dessus le fait tourner'); if (support) plats.append(support);
-  const poser = (m) => { place = m; lieu.placer(m); if (support) poserPhoto(support, m); plat?.placer(m); moteur?.placer(m); page.style.setProperty('--cy', `${m.cy}px`); };
+  const lieu = creerLieu(t), plats = el('div', 'plats'), canvas = el('canvas', 'en3d'), voile = el('div', `voile v-${t.passage}`); let plat = null; canvas.setAttribute('aria-label', 'Burger en 3D : glisser dessus le fait tourner');
+  const poser = (m) => { place = m; lieu.placer(m, !enVol); plat?.placer(m); moteur?.placer(m); page.style.setProperty('--cy', `${m.cy}px`); };
   /* ---------- l'en-tête et les outils ---------- */
   const tete = el('header'), retour = el('a', 'rond', trait('<path d="M20 12H4.500M11 5l-7 7 7 7"/>')), enseigne = el('h1', 'enseigne'), inter = bouton('inter', `<i>${SAC}</i>`, () => { vente = !vente; if (!vente) finir(); location.replace(adresse()); }, 'Commander'); inter.setAttribute('role', 'switch'); retour.setAttribute('aria-label', 'Tous les styles'); enseigne.textContent = nomDe(t.nom); tete.append(retour, enseigne, inter); ajuster(enseigne, () => Math.min(innerWidth, 900) - 166, { mini: 10 });
   const outils = el('div', 'outils'), en3D = bouton('trois', `${CUBE}<b>3D</b>`, () => { regler3D(!trois.actif); basculer(); }, 'Vue 3D'), caddie = bouton('caddie', `${SAC}<b></b><span></span>`, () => panier.ouvrir());
@@ -46,37 +47,53 @@ export function creerStyle(c, t) {
   const finir = () => composer(false);
   /* ---------- la place du burger ---------- */
   const large = () => page.clientWidth >= 900;
-  function cible() { const L = page.clientWidth, H = page.clientHeight, g = large(); if (g) return cadrer(L * 0.6, 84, H - 18, 700); const bas = H - (compose ? perso : fiche).offsetHeight, haut = compose ? 58 : t.id === 'motel' ? 92 : 76; page.style.setProperty('--bas', `${H - bas}px`); return cadrer(L, haut, bas); }
-  function mesurer(duree = 0.5) { if (!page.isConnected) return; moteur?.taille(page.clientWidth, page.clientHeight); vol?.kill(); vol = null; const a = place, b = cible(); if (!duree || calme()) return poser(b); const q = { t: 0 }; vol = gsap.to(q, { t: 1, duration: duree, ease: 'power3.out', onUpdate: () => poser(entre(a, b, q.t)), onComplete: () => { vol = null; } }); }
+  function cible() { const L = page.clientWidth, H = page.clientHeight, g = large();
+    if (ouvert && visible()) { const { h, n } = moteur.couches(), reste = titre.offsetTop + titre.offsetHeight + 12, bas = g ? H - 20 : H - reste; if (!g) { page.style.setProperty('--bas', `${reste}px`); page.style.setProperty('--descend', `${fiche.offsetHeight - reste}px`); } const m = cadrerCouches(g ? L * 0.6 : L, g ? 112 : 100, bas - 6, h, n, 700); moteur.ecarter(true, m.ecart); return m; }
+    if (g) return cadrer(L * 0.6, 84, H - 18, 700); const bas = H - (compose ? perso : fiche).offsetHeight, haut = compose ? 58 : t.id === 'motel' ? 92 : 76; page.style.setProperty('--bas', `${H - bas}px`); return cadrer(L, haut, bas); }
+  /** La même hauteur de description pour tous : rien ne saute d'un burger à l'autre. */
+  let egale = ''; function egaliser() { const cle = `${page.clientWidth}/${document.fonts.status}`; if (cle === egale) return; egale = cle; const ici = avec.textContent; avec.style.minHeight = '0'; let h = 0; for (const x of TOUS) { avec.textContent = texte(x); h = Math.max(h, avec.offsetHeight); } avec.textContent = ici; avec.style.minHeight = `${h}px`; }
+  function mesurer(duree = 0.5) { if (!page.isConnected) return; egaliser(); moteur?.taille(page.clientWidth, page.clientHeight); vol?.kill(); vol = null; const a = place, b = cible(); if (!duree || calme()) return poser(b); const q = { t: 0 }; vol = gsap.to(q, { t: 1, duration: duree, ease: 'power3.out', onUpdate: () => poser(entre(a, b, q.t)), onComplete: () => { vol = null; } }); }
   /* ---------- le texte ---------- */
   function ecrire(d = 0) { const x = ici(); titre.textContent = x.nom; avec.textContent = texte(x); [...points.children].forEach((i, n) => i.classList.toggle('ici', n === k)); chiffrer(); etager(); dire.textContent = `${x.nom}, ${prix(x.prix)}`; if (d && !calme()) gsap.fromTo([titre, cout, avec], { x: 34 * d, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42, stagger: 0.05, delay: 0.16, ease: 'power3.out', clearProps: 'transform,opacity' }); history.replaceState(null, '', adresse()); if (page.isConnected) cible(); }
-  function etager() { couches.hidden = ici().type !== 'burger'; couches.textContent = ouvert ? 'Refermer' : 'Voir les couches'; if (visible()) moteur.ecarter(ouvert); }
+  function etager() { couches.hidden = ici().type !== 'burger'; couches.textContent = ouvert ? 'Refermer' : 'Voir les couches'; const change = page.classList.contains('eclate') !== ouvert; page.classList.toggle('eclate', ouvert); if (visible()) moteur.ecarter(ouvert); if (change && page.isConnected && plat) mesurer(); }
   /* ---------- la 3D : elle prend la place de la photo, au pixel près ---------- */
   const visible = () => page.classList.contains('en-3d') && !!moteur && !moteur.mort, montrerPhoto = () => page.classList.remove('en-3d');
   async function basculer() {
-    en3D.setAttribute('aria-pressed', String(trois.actif)); if (!trois.actif) { ouvert = false; etager(); if (compose) finir(); ligne?.progress(1); return montrerPhoto(); } const x = ici();
-    try { attente ??= import('./scene3d.js').then((m) => m.creerScene3D({ canvas, style: t, perdu: () => { moteur = attente = null; montrerPhoto(); const n = canvas.cloneNode(); canvas.replaceWith(n); page.classList.add('sans-3d'); } })); const m = await attente; if (!vivant) return m.jeter(); moteur = m; moteur.taille(page.clientWidth, page.clientHeight); await moteur.lire(x.id); while (ligne || vol || enVol) await new Promise((f) => { setTimeout(f, 40); }); /* rien de lourd pendant un passage */ if (!vivant || ici() !== x || !trois.actif || visible()) return; moteur.placer(place); if (!await moteur.montrer(x.id) || ici() !== x) return; moteur.composer(sans, plus); page.classList.add('en-3d'); if (ouvert) moteur.ecarter(true); voisins(); } catch (e) { console.warn('3D indisponible :', e.message); page.classList.add('sans-3d'); }
+    en3D.setAttribute('aria-pressed', String(trois.actif)); if (!trois.actif) { ouvert = false; etager(); if (compose) finir(); ligne?.progress(1); page.classList.remove('charge'); return montrerPhoto(); } const x = ici(); page.classList.add('charge');
+    try { attente ??= import('./scene3d.js').then((m) => m.creerScene3D({ canvas, style: t, perdu: () => { moteur = attente = null; montrerPhoto(); const n = canvas.cloneNode(); canvas.replaceWith(n); page.classList.add('sans-3d'); } })); const m = await attente; if (!vivant) return m.jeter(); moteur = m; moteur.taille(page.clientWidth, page.clientHeight); await moteur.lire(x.id); while (ligne || vol || enVol) await new Promise((f) => { setTimeout(f, 40); }); /* rien de lourd pendant un passage */ if (!vivant || ici() !== x || !trois.actif || visible()) return; moteur.placer(place); if (!await moteur.montrer(x.id) || ici() !== x) return; moteur.composer(sans, plus); page.classList.add('en-3d'); page.classList.remove('charge'); if (retard) { moteur.prendre(); moteur.tourner(Math.max(-220, Math.min(220, retard)), 0); if (!prise) moteur.lacher(false); retard = 0; } if (ouvert) mesurer(); voisins(); } catch (e) { console.warn('3D indisponible :', e.message); page.classList.add('sans-3d'); }
   }
   async function voisins() { const x = ici(); for (const d of [1, -1]) { await new Promise((f) => { setTimeout(f, 500); }); if (!vivant || !moteur || ici() !== x) return; const v = TOUS[(k + d + N) % N]; new Image().src = photoDe(t, v.id); await moteur.lire(v.id).catch(() => {}); } }
   /* ---------- d'un burger à l'autre ---------- */
   function changer(n, d, photoEnVol = false) {
-    if (n === k && plat) return; ligne?.progress(1); if (compose) finir(); vol?.progress(1); const avant = plat, vu3D = visible(); k = n; ouvert = false; sans = []; plus = []; const x = ici(), suivant = creerPlat(t, x.id, !fixe); suivant.placer(place);
-    if (d && vu3D && fixe && moteur.charge(x.id) && !calme()) { plats.append(suivant.el); suivant.el.style.visibility = 'hidden'; plat = suivant; ecrire(d); moteur.devenir(x.id, d, () => {}, () => { avant.el.remove(); suivant.el.style.visibility = ''; mesurer(); voisins(); }); return; }
-    if (vu3D && !fixe && avant) { const im = moteur.figer(); im.className = 'fige'; avant.el.replaceChildren(im); } montrerPhoto(); plats.append(suivant.el); plat = suivant; ecrire(d); if (!avant) return basculer();
-    if (photoEnVol) { avant.el.remove(); return; } ligne = passer(d ? t.passage : t.passage, { page, sort: avant.el, entre: suivant.el, voile, d: d || 1, m: place }, () => { avant.el.remove(); ligne = null; mesurer(); basculer(); });
+    if (n === k && plat) return; ligne?.progress(1); if (compose) finir(); vol?.progress(1); const avant = plat, vu3D = visible(); k = n; ouvert = false; sans = []; plus = []; const x = ici(), suivant = creerPlat(t, x.id); suivant.placer(place);
+    if (vu3D && avant) { const im = moteur.figer(); im.className = 'fige'; avant.el.replaceChildren(im); } montrerPhoto(); plats.append(suivant.el); plat = suivant; ecrire(d); if (!avant) return basculer();
+    if (photoEnVol) { avant.el.remove(); return; } ligne = passer(t.passage, { page, sort: avant.el, entre: suivant.el, voile, d: d || 1, m: place }, () => { avant.el.remove(); ligne = null; mesurer(); basculer(); });
   }
-  const suivre = (d) => { if (enVol || compose || moteur?.occupee) return; changer((k + d + N) % N, d); };
+  const suivre = (d) => { if (enVol || compose) return; changer((k + d + N) % N, d); };
   /** Depuis la carte : la photo touchée grandit jusqu'à la scène. */
-  function venir(x, rect) { const n = TOUS.indexOf(x); if (n === k || enVol) return; if (calme()) return changer(n, 1); changer(n, 0, true); enVol = true; const b = cible(), S0 = rect.width / 0.8, a = { S: S0, cx: rect.left + rect.width / 2, cy: rect.top + rect.height / 2 + 0.03 * S0 }; plat.el.classList.add('devant'); if (support) support.style.opacity = 0; lieu.placer(b); const q = { t: 0 }; plat.placer(a); page.style.setProperty('--cy', `${b.cy}px`);
-    gsap.to(q, { t: 1, duration: 0.62, ease: 'power3.inOut', onUpdate: () => plat.placer(entre(a, b, q.t)), onComplete: () => { plat.el.classList.remove('devant'); enVol = false; poser(b); if (support) gsap.to(support, { opacity: 1, duration: 0.2 }); basculer(); } }); }
-  const menu = creerMenu({ hote: page, reduit: calme(), familles: CARTES[c], vignette: (e, r) => { e.innerHTML = vignette(r); }, texte, prix: (r) => prix(r.prix), choisir: venir, brancher: (rangee, r) => { rangee.append(bouton('bouton', '', (e) => { panier.ajouter(r.id); if (!calme()) gsap.fromTo(e.currentTarget, { scale: 0.8 }, { scale: 1, duration: 0.45, ease: 'back.out(3)' }); }, `Ajouter ${r.nom}`)); } }); menu.bouton.onclick = () => menu.ouvrir(t.id); outils.append(en3D, caddie, menu.bouton);
+  function venir(x, rect) { const n = TOUS.indexOf(x); if (n === k || enVol) return; if (calme()) return changer(n, 1); changer(n, 0, true); enVol = true; const b = cible(), S0 = rect.width / 0.8, a = { S: S0, cx: rect.left + rect.width / 2, cy: rect.top + rect.height / 2 + 0.03 * S0 }; plat.el.classList.add('devant'); lieu.placer(b); const q = { t: 0 }; plat.placer(a); page.style.setProperty('--cy', `${b.cy}px`);
+    gsap.to(q, { t: 1, duration: 0.62, ease: 'power3.inOut', onUpdate: () => plat.placer(entre(a, b, q.t)), onComplete: () => { plat.el.classList.remove('devant'); enVol = false; poser(b); basculer(); } }); }
+  const menu = creerMenu({ hote: page, reduit: calme(), familles: CARTES[c], vignette: (e, r) => { e.innerHTML = vignette(r); }, texte, prix: (r) => prix(r.prix), choisir: venir, brancher: (rangee, r) => { rangee.append(bouton('bouton', '', (e) => { panier.ajouter(r.id); if (!calme()) gsap.fromTo(e.currentTarget, { scale: 0.8 }, { scale: 1, duration: 0.45, ease: 'back.out(3)' }); }, `Ajouter ${r.nom}`)); },
+    socle: () => (large() || compose || ouvert ? null : { haut: fiche.getBoundingClientRect().top - page.getBoundingClientRect().top, marge: 0, bouger(dy, p) { fiche.style.translate = p ? `0 ${dy.toFixed(1)}px` : ''; fiche.style.opacity = p > 0.06 ? 0 : ''; } }) }); menu.bouton.onclick = () => menu.ouvrir(t.id); outils.append(en3D, caddie, menu.bouton);
   /* ---------- le panier ---------- */
   let dernier = panier.compte(); const compter = () => { const m = panier.compte(); caddie.hidden = !m; caddie.querySelector('b').textContent = m; caddie.querySelector('span').textContent = prix(panier.sous()); caddie.setAttribute('aria-label', `Voir le panier, ${nombre(m)}, ${prix(panier.sous())}`); if (m > dernier && !calme()) gsap.fromTo(caddie, { scale: 1.18 }, { scale: 1, duration: 0.5, ease: 'back.out(3)', clearProps: 'transform' }); dernier = m; }, oublier = panier.suivre(compter);
   page.append(lieu.el, plats, canvas, voile, tete, outils, prec, suiv, couches, fiche, perso, menu.el, dire, panier.el); compter(); en3D.setAttribute('aria-pressed', String(trois.actif));
   /* ---------- les gestes ---------- */
-  let geste = null; page.addEventListener('pointerdown', (e) => { geste = e.button > 0 || compose || enVol || e.target.closest('button:not(.poignee), a, dialog, .menu, .perso') || (visible() && e.target.closest('canvas')) ? null : { x: e.clientX, y: e.clientY, id: e.pointerId }; });
-  page.addEventListener('pointermove', (e) => { if (!geste || e.pointerId !== geste.id) return; if (geste.menu) return menu.suivre(e); const dx = e.clientX - geste.x, dy = e.clientY - geste.y; if (dy < -9 && -dy > Math.abs(dx)) { geste.menu = true; try { page.setPointerCapture(e.pointerId); } catch { /* déjà parti */ } menu.saisir(e, t.id); } });
-  for (const f of ['pointerup', 'pointercancel']) page.addEventListener(f, (e) => { if (!geste || e.pointerId !== geste.id) return; const g = geste; geste = null; if (g.menu) return menu.lacher(e); const dx = e.clientX - g.x; if (f === 'pointerup' && Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(e.clientY - g.y)) suivre(dx < 0 ? 1 : -1); });
+  // En 3D, tout ce qui est au-dessus de la fiche fait tourner le burger. S'il n'est pas encore prêt, le geste est retenu et lui est donné dès qu'il l'est : il ne passe jamais au suivant par erreur.
+  const manipulable = () => trois.actif && !page.classList.contains('sans-3d'), surScene = (e) => { const r = (compose ? perso : fiche).getBoundingClientRect(); return large() ? e.clientX < r.left : e.clientY < r.top; };
+  let geste = null; const tenir = (e) => { try { page.setPointerCapture(e.pointerId); } catch { /* déjà parti */ } };
+  page.addEventListener('pointerdown', (e) => {
+    if (e.button > 0 || enVol || prise || geste || e.target.closest('button:not(.poignee), a, dialog, .menu, .perso')) return; if (surScene(e) && manipulable()) { prise = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp }; retard = 0; tenir(e); if (visible()) moteur.prendre(); return; }
+    if (!compose) geste = { x: e.clientX, y: e.clientY, id: e.pointerId };
+  });
+  page.addEventListener('pointermove', (e) => {
+    if (prise && e.pointerId === prise.id) { const dx = e.clientX - prise.x, dy = e.clientY - prise.y, dt = Math.max(1, e.timeStamp - prise.t); prise = { id: prise.id, x: e.clientX, y: e.clientY, t: e.timeStamp }; if (visible()) moteur.tourner(dx, dy, dt); else retard += dx; return; }
+    if (!geste || e.pointerId !== geste.id) return; if (geste.menu) return menu.suivre(e); const dx = e.clientX - geste.x, dy = e.clientY - geste.y; if (dy < -9 && -dy > Math.abs(dx) && !ouvert) { geste.menu = true; tenir(e); menu.saisir(e, t.id); }
+  });
+  for (const f of ['pointerup', 'pointercancel']) page.addEventListener(f, (e) => {
+    if (prise && e.pointerId === prise.id) { const vif = e.timeStamp - prise.t < 80; prise = null; if (visible()) moteur.lacher(vif); return; }
+    if (!geste || e.pointerId !== geste.id) return; const g = geste; geste = null; if (g.menu) return menu.lacher(e); const dx = e.clientX - g.x; if (f === 'pointerup' && Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(e.clientY - g.y)) suivre(dx < 0 ? 1 : -1);
+  });
   page.addEventListener('wheel', (e) => { if (!menu.ouvert && !compose && !panier.el.open && !e.target.closest('.menu, .defile') && e.deltaY > 24) menu.ouvrir(t.id); }, { passive: true }); const surTaille = () => mesurer(0); addEventListener('resize', surTaille);
 
   return {

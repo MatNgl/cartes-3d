@@ -33,3 +33,11 @@
 
 /* un nom long et son prix tiennent côte à côte quand on personnalise */
 [data-cuisine=galette] #detail .fiche { grid-template-columns: minmax(0, 1fr) auto; } [data-cuisine=galette] #site #detail .titre { font-size: calc(27px * var(--t)); } [data-cuisine=galette] #site #detail .cout { font-size: calc(25px * var(--t)); }
+
+/* ---------- Vue de haut : Phare et Dinard rangent leurs plats deux par deux ; Le Port quitte le rouge pour le bleu nuit d'une coque ---------- */
+[data-page=catalogue] [data-style=port], [data-page=catalogue] [data-style=port] :is(.rayon, .article) { --rouge: 17 48 64 !important; }
+@media (max-aspect-ratio: 1149/1000) {
+  [data-page=catalogue] :is([data-style=phare], [data-style=dinard]) .grille { grid-template-columns: 1fr 1fr; gap: 0 2px; padding: 0 8px; } [data-page=catalogue] :is([data-style=phare], [data-style=dinard]) .article { padding-top: 34px; } [data-page=catalogue] :is([data-style=phare], [data-style=dinard]) .article .plat { --d: min(29.5vw, 240px); }
+  [data-page=catalogue] :is([data-style=phare], [data-style=dinard]) .article .fiche { flex: 1; width: calc(100% - 10px); margin: 30px 5px 6px; padding: 14px 14px 15px; grid-template-columns: minmax(0, 1fr); gap: 4px; border-radius: 18px; } [data-page=catalogue] :is([data-style=phare], [data-style=dinard]) .article .titre { font-size: calc(21px * var(--t)); line-height: 1.12; } [data-page=catalogue] :is([data-style=phare], [data-style=dinard]) .article .avec { font-size: 14px; line-height: 1.3; margin: 0; }
+  [data-page=catalogue] :is([data-style=phare], [data-style=dinard]) .article:last-child:nth-child(odd) { grid-column: 1 / -1; width: 50%; justify-self: center; }
+}

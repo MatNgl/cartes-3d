@@ -1,10 +1,10 @@
 // Comment on change de burger, dans chaque style, quand c'est la photo qu'on voit. sort, entre : les deux burgers, chacun dans un calque de la taille de l'écran ; d : 1 vers le suivant, -1 vers le précédent ;
-// page : le style, pour son décor ; voile : un calque vide au-dessus ; m : { S, cx, cy }, où est le burger (monde.js). t : la ligne de temps gsap à remplir. En 3D, « toupie » se joue dans scene3d.js.
+// page : le style, pour son décor ; voile : un calque vide au-dessus ; m : { S, cx, cy }, où est le burger (monde.js). t : la ligne de temps gsap à remplir.
 import { gsap } from 'gsap';
 const fuite = (m) => `${m.cx}px ${m.cy - 0.18 * m.S}px`; // le point de fuite de la route, sur l'horizon du décor
 const PASSAGES = {
-  toupie(t, { sort, entre, d, m }) { // Flipper : il tourne sur lui-même et c'est le suivant qui apparaît ; l'assiette ne bouge pas
-    const o = `${m.cx}px ${m.cy}px`; gsap.set([sort, entre], { transformOrigin: o }); t.to(sort, { scaleX: 0.02, skewY: -3 * d, duration: 0.26, ease: 'power2.in' }, 0).set(sort, { opacity: 0 }, 0.26).set(entre, { opacity: 0 }, 0).set(entre, { opacity: 1 }, 0.26).fromTo(entre, { scaleX: 0.02, skewY: 3 * d }, { scaleX: 1, skewY: 0, duration: 0.42, ease: 'back.out(1.400)' }, 0.26);
+  glisse(t, { sort, entre, d, m, page }) { // Flipper : comme sur un comptoir de diner, l'assiette file d'un côté et la suivante arrive de l'autre
+    const L = page.clientWidth, dehors = m.cx + 0.66 * m.S, dedans = L - m.cx + 0.66 * m.S; t.to(sort, { x: -d * (d > 0 ? dehors : dedans), duration: 0.5, ease: 'power2.in' }, 0).fromTo(entre, { x: d * (d > 0 ? dedans : dehors) }, { x: 0, duration: 0.72, ease: 'back.out(1.150)' }, 0.26);
   },
   explose(t, { sort, entre, voile, page, d, m }) { // Ketchup : écrasé, éclaboussé, remplacé
     voile.innerHTML = '<svg viewBox="-100 -100 200 200" aria-hidden="true"><path fill="#d6211b" stroke="#2b0503" stroke-width="4" d="M0-92 18-52 56-78 50-34 94-30 60 0 92 34 48 34 52 80 16 54 0 94-18 54-56 78-50 34-94 30-60 0-90-36-46-34-52-80-16-52z"/></svg>'; const s = voile.firstChild, c = 1.35 * m.S; Object.assign(s.style, { position: 'absolute', left: `${m.cx - c / 2}px`, top: `${m.cy - c / 2}px`, width: `${c}px`, height: `${c}px` }); gsap.set([sort, entre], { transformOrigin: `${m.cx}px ${m.cy + 0.2 * m.S}px` });
