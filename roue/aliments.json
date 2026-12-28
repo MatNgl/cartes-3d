@@ -1104,8 +1104,8 @@
     {
      "noeud": "01_chocolate",
      "id": "chocolate",
-     "bas": 0.0293,
-     "haut": 0.0659,
+     "bas": 0.027,
+     "haut": 0.059,
      "epaisseur": 0.013
     }
    ]
@@ -1150,15 +1150,15 @@
     {
      "noeud": "02_banana",
      "id": "banana",
-     "bas": 0.0343,
-     "haut": 0.2063,
+     "bas": 0.0237,
+     "haut": 0.1213,
      "epaisseur": 0
     },
     {
      "noeud": "03_chocolate",
      "id": "chocolate",
-     "bas": 0.031,
-     "haut": 0.2084,
+     "bas": 0.0312,
+     "haut": 0.1284,
      "epaisseur": 0.008
     }
    ]
@@ -1402,7 +1402,7 @@
    }
   ]
  },
- "version": "2.18.0",
+ "version": "2.19.0",
  "prend": [
   "pizza:margherita",
   "pizza:quattro",
@@ -1668,8 +1668,8 @@
   "models/plats/oceane.glb": "b59a3284",
   "models/plats/guemene.glb": "6c84672a",
   "models/plats/caramel.glb": "f8f087a0",
-  "models/plats/choco_noisette.glb": "05a7b8fa",
-  "models/plats/choco_banane.glb": "6d2d85b4",
+  "models/plats/choco_noisette.glb": "c0ff9000",
+  "models/plats/choco_banane.glb": "ab1d1885",
   "models/plats/beurre_sucre.glb": "9a66d514",
   "models/plats/cidre.glb": "916c0dfb"
  },
@@ -1906,8 +1906,8 @@
   "models/plats/oceane.glb": "cdfafb24",
   "models/plats/guemene.glb": "42d3a037",
   "models/plats/caramel.glb": "6a66b0c4",
-  "models/plats/choco_noisette.glb": "65514141",
-  "models/plats/choco_banane.glb": "f41a0d1a",
+  "models/plats/choco_noisette.glb": "6fe7b539",
+  "models/plats/choco_banane.glb": "1d19101a",
   "models/plats/beurre_sucre.glb": "75679dac",
   "models/plats/cidre.glb": "ab117f62"
  }

@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import { createHash } from 'node:crypto';
 import { variantes } from '../scripts/variantes.js';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { PLATS_SITE, SITE, SUPPLEMENTS } from './src/carte.js';
 
@@ -27,8 +27,11 @@ const banque = {
   },
 };
 
+// l'empreinte de chaque photo : son adresse change avec elle (src/images.js)
+const photos = Object.fromEntries(readdirSync(pub('img')).filter((f) => f.endsWith('.webp')).map((f) => [f.slice(0, -5), createHash('sha1').update(readFileSync(pub(`img/${f}`))).digest('hex').slice(0, 8)]));
+
 // L'image d'aperçu d'un lien partagé : son adresse change avec elle, car les messageries gardent longtemps l'ancienne. La construction échoue si elle manque.
 const partage = { name: 'partage', transformIndexHtml: (html) => html.replace(/(img\/partage-\w+\.jpg)/g, (f) => `${f}?v=${createHash('sha1').update(readFileSync(pub(f))).digest('hex').slice(0, 8)}`) };
 
 // Chemins relatifs : le site vit sous https://<compte>.github.io/cartes-3d/roue/. Deux pages, la roue et le catalogue ; commande.html renvoie vers la roue.
-export default defineConfig({ base: './', server: { fs: { allow: ['..'] } }, plugins: [banque, partage, variantes({ noms: ['roue', 'haut', 'galettes', 'galettesHaut'], pub, base: 'https://matngl.github.io/cartes-3d/roue/' })], build: { target: 'es2022', chunkSizeWarningLimit: 900, rollupOptions: { input: ['index.html', 'catalogue.html', 'commande.html', 'galettes.html', 'galettes-haut.html'].map(ici) } } });
+export default defineConfig({ base: './', cacheDir: ici('../node_modules/.vite-roue'), define: { __PHOTOS__: JSON.stringify(photos) }, server: { fs: { allow: ['..'] } }, plugins: [banque, partage, variantes({ noms: ['roue', 'haut', 'galettes', 'galettesHaut'], pub, base: 'https://matngl.github.io/cartes-3d/roue/' })], build: { target: 'es2022', chunkSizeWarningLimit: 900, rollupOptions: { input: ['index.html', 'catalogue.html', 'commande.html', 'galettes.html', 'galettes-haut.html'].map(ici) } } });

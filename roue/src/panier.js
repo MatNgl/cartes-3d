@@ -3,6 +3,7 @@
 import './boutique.css';
 import { CUISINE } from './cuisine.js';
 import { CARTE } from './carte.js';
+import { photo } from './images.js';
 import { prixEcrit } from './texte.js';
 import { changements, enCle, enLigne, enToutes, lire, prixDe, ranger } from './choix.js';
 import { garderPanier, lirePanier, suivrePanier } from '../../src/commun/panier.js';
@@ -10,7 +11,6 @@ import { EMPORTER, fraisDe, MAX } from '../../src/commun/prix.js';
 
 export const RANGEE = { large: 58, haute: 74 }; // hauteur prise au bas de la fiche, en px ; sur téléphone, le repère passe au-dessus des boutons
 const DELAI = 30 * 60000, CLE = `pizza-carte/roue${CUISINE === 'italien' ? '' : `/${CUISINE}`}`;
-const IMG = `${import.meta.env.BASE_URL}img/`;
 const trait = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const PICTO = {
   sac: trait('<path d="M5 8.5h14l-1 12H6zM8.5 8.5V7a3.5 3.5 0 0 1 7 0v1.5"/>'), moins: trait('<path d="M6 12h12"/>'), plus: trait('<path d="M6 12h12M12 6v12"/>'), fleche: trait('<path d="M20 12H4.5M11 5l-7 7 7 7"/>'), croix: trait('<path d="m6 6 12 12M18 6 6 18"/>'),
@@ -55,7 +55,7 @@ export function creerPanier({ hote, reduit, changer, derriere = () => [] }) {
     const { actif, table, nom, adresse, commande } = etat, photos = Object.fromEntries(Object.entries(etat.photos).filter(([cle]) => commande?.lignes[cle])); try { localStorage.setItem(CLE, JSON.stringify({ actif, table, nom, adresse, commande, photos })); } catch { /* navigation privée */ } };
   const compte = (l = etat.lignes) => Object.values(l).reduce((a, n) => a + n, 0);
   const sousTotal = (l, mode) => Object.entries(l).reduce((a, [cle, n]) => a + prixDe(cle, mode) * n, 0);
-  const imageDe = (cle) => etat.photos[cle] ?? `${IMG}ronde-${lire(cle).r.id}.webp`; // la vraie photo d'une pizza composée
+  const imageDe = (cle) => etat.photos[cle] ?? photo(`ronde-${lire(cle).r.id}`); // la vraie photo d'une pizza composée
   const melange = (l) => Object.keys(l).some((cle) => lire(cle).r.plat); // autre chose que des pizzas : on parle alors de la commande
   const pluriel = (l) => (compte(l) > 1 && !melange(l) ? 's' : '');
 

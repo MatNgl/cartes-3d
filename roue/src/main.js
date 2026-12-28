@@ -18,6 +18,7 @@ import { DESCEND, debout, estVerre, pentes } from './debout.js';
 import { assiette } from './assiettes.js';
 import { envoler, garnir } from './envol.js';
 import { creerMenu } from '../../src/commun/menu.js';
+import { photo } from './images.js';
 import { CUISINE } from './cuisine.js';
 import { adresser, ecouter, entrer } from '../../src/commun/apercus.js';
 import './galettes.css';
@@ -77,7 +78,7 @@ function cadrer() {
     moteur.cadrer({ ...g, rayon, pente: vue.pente }); extra?.cadrer(g);
     fond.cadrer(g, { rayon, sol: Math.cos(vue.pente) / Math.cos(A_PLAT), bas: part * DESCEND * debout(vue.pente) * Math.sin(vue.pente) * rayon });
   }
-  if (style.vaisselle && !fixes.hidden) { const d = 2.4 * g.rayon; fixes.style.background = `url("${IMG}vaisselle-${style.id}.webp") ${g.cx - d / 2}px ${g.cy - d / 2}px / ${d}px no-repeat, url("${IMG}fond-${style.id}.webp") 50% 30% / cover`; } else fixes.style.background = '';
+  if (style.vaisselle && !fixes.hidden) { const d = 2.4 * g.rayon; fixes.style.background = `url("${photo(`vaisselle-${style.id}`)}") ${g.cx - d / 2}px ${g.cy - d / 2}px / ${d}px no-repeat, url("${photo(`fond-${style.id}`)}") 50% 30% / cover`; } else fixes.style.background = '';
   for (const im of fixes.children) Object.assign(im.style, { left: `${g.cx}px`, top: `${g.cy}px`, width: `${g.rayon * 2.2}px`, height: `${g.rayon * 2.2}px` });
 }
 
@@ -307,7 +308,6 @@ addEventListener('contextmenu', (e) => tactile && e.preventDefault());
 addEventListener('dragstart', (e) => e.preventDefault());
 
 /* ---------- ouvrir un style, revenir au choix ---------- */
-const IMG = `${import.meta.env.BASE_URL}img/`;
 const accueillir = () => {
   if (location.hash === '#commande' || location.hash === '#carte') panier.regler(location.hash === '#commande'); // l'accueil d'une autre collection a déjà choisi
   peindreAccueil(panier.actif);
@@ -369,7 +369,7 @@ async function preparer() {
   approcher();
 }
 const montrerImages = () => {
-  if (!fixes.children.length) for (const r of CARTE) { const im = new Image(); im.alt = ''; im.dataset.src = `${IMG}${r.id}.webp`; fixes.append(im); }
+  if (!fixes.children.length) for (const r of CARTE) { const im = new Image(); im.alt = ''; im.dataset.src = photo(r.id); fixes.append(im); }
   canvas.hidden = true; fixes.hidden = false; if (g) cadrer();
 };
 

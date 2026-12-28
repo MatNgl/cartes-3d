@@ -13,7 +13,7 @@ import { assiette } from './assiettes.js';
 import { CUISINE } from './cuisine.js';
 import { adresser, ecouter, entrer } from '../../src/commun/apercus.js';
 import { envoler, garnir } from './envol.js';
-import { creerSommaire, teindre, PAGE, IMG } from './sommaire.js';
+import { creerSommaire, teindre, PAGE } from './sommaire.js';
 import { creerPanier } from './panier.js';
 import { creerAtelier } from './atelier.js';
 import { tirer } from './versions.js';
