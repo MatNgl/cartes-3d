@@ -13,11 +13,12 @@ import { envoler, rebondir } from './vol.js';
 
 const el = (nom, cls = '', dedans = '') => { const e = document.createElement(nom); if (cls) e.className = cls; e.innerHTML = dedans; return e; }, trait = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, bouton = (cls, dedans, fait, dit) => { const b = el('button', cls, dedans); b.type = 'button'; b.onclick = fait; if (dit) b.setAttribute('aria-label', dit); return b; };
 const image = (src, cls) => { const i = new Image(); i.src = src; i.alt = ''; i.className = cls; i.draggable = false; i.decoding = 'async'; return i; }, majuscule = (t) => t[0].toUpperCase() + t.slice(1);
+const TROUVES = new Map(Object.values(CARTES).flat().flatMap((f) => f.produits).map((p) => [p.id, p])); // sous un accompagnement, le support porte son ombre à lui
 export const photoDe = (t, id) => fileUrl(`img/scene/${t.id}-${id}.webp`), vignette = (p) => `<img src="${fileUrl(`img/face/${p.id}.webp`)}" alt="" loading="lazy">`;
 /** Le décor d'un style, à poser dans une boîte : { el, placer(m) }. */
 export function creerLieu(t) { const e = el('span', 'decor', t.decor?.() ?? ''), l = t.lieu ? image(fileUrl(`img/lieux/${t.id}.webp`), 'lieu') : null; if (l) e.append(l); return { el: e, placer(m, plein) { if (l) poserDecor(l, m, plein); } }; }
 /** Un burger en photo, sur son support. */
-export function creerPlat(t, id) { const e = el('div', 'plat'), I = [...(t.support ? [image(photoDe(t, 'support'), 'photo')] : []), image(photoDe(t, id), 'photo')]; e.append(...I); return { el: e, placer(m) { for (const i of I) poserPhoto(i, m); }, pret: Promise.all(I.map((i) => i.decode().catch(() => {}))) }; }
+export function creerPlat(t, id) { const e = el('div', 'plat'), I = [...(t.support ? [image(photoDe(t, TROUVES.get(id)?.type === 'simple' ? `support-${id}` : 'support'), 'photo')] : []), image(photoDe(t, id), 'photo')]; e.append(...I); return { el: e, placer(m) { for (const i of I) poserPhoto(i, m); }, pret: Promise.all(I.map((i) => i.decode().catch(() => {}))) }; }
 const G = trait('<path d="M15 5l-7 7 7 7"/>'), D = trait('<path d="M9 5l7 7-7 7"/>'), OUI = trait('<path d="m5 12.500 4.500 4.500L19 7.500"/>'), PLUS = trait('<path d="M6 12h12M12 6v12"/>'), CUBE = trait('<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>');
 
 export function creerStyle(c, t) {

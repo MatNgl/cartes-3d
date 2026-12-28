@@ -1,5 +1,5 @@
 {
- "version": "2.17.0",
+ "version": "2.18.0",
  "anciens": {
   "pizza:margherita_design": "pizza:margherita",
   "pizza:quattro_design": "pizza:quattro",
@@ -1159,10 +1159,10 @@
    "type": "plat",
    "nom": "Bacon BBQ",
    "fichiers": {
-    "models/plats/bacon_bbq.glb": "6468d3dc"
+    "models/plats/bacon_bbq.glb": "845057c4"
    },
-   "poids": 1452580,
-   "triangles": 55460,
+   "poids": 1473976,
+   "triangles": 57435,
    "formes": [
     null,
     null,
@@ -1227,59 +1227,59 @@
      {
       "noeud": "01_lettuce",
       "id": "lettuce",
-      "bas": 0.0768,
+      "bas": 0.0767,
       "haut": 0.1953,
-      "epaisseur": 0.015
+      "epaisseur": 0.021
      },
      {
       "noeud": "02_beef_patty",
       "id": "beef_patty",
       "bas": 0.1434,
       "haut": 0.2828,
-      "epaisseur": 0.145
+      "epaisseur": 0.141
      },
      {
       "noeud": "03_cheddar",
       "id": "cheddar",
       "bas": 0.1335,
       "haut": 0.3016,
-      "epaisseur": 0.025
+      "epaisseur": 0.012
      },
      {
       "noeud": "04_bacon",
       "id": "bacon",
-      "bas": 0.1828,
-      "haut": 0.4378,
-      "epaisseur": 0.09
+      "bas": 0.0996,
+      "haut": 0.335,
+      "epaisseur": 0.035
      },
      {
       "noeud": "05_fried_onion",
       "id": "fried_onion",
-      "bas": 0.334,
-      "haut": 0.499,
-      "epaisseur": 0.05
+      "bas": 0.2898,
+      "haut": 0.4328,
+      "epaisseur": 0.057
      },
      {
       "noeud": "06_sauce_bbq",
       "id": "sauce_bbq",
-      "bas": 0.2962,
-      "haut": 0.5016,
+      "bas": 0.289,
+      "haut": 0.4459,
       "epaisseur": 0.015
      },
      {
       "noeud": "07_bun_haut",
       "id": "bun_haut",
-      "bas": 0.4256,
-      "haut": 0.7033,
+      "bas": 0.3664,
+      "haut": 0.6441,
       "epaisseur": 0.288
      }
     ]
    },
    "photos": {
-    "img/bacon_bbq.webp": "62275cb0",
-    "img/dessus/bacon_bbq.webp": "5202f5f3",
-    "img/dessus/bacon_bbq-s.webp": "e948b1f5",
-    "img/face/bacon_bbq.webp": "7509926e"
+    "img/bacon_bbq.webp": "c8e6b651",
+    "img/dessus/bacon_bbq.webp": "e60ac588",
+    "img/dessus/bacon_bbq-s.webp": "171129bb",
+    "img/face/bacon_bbq.webp": "440efd77"
    },
    "perso": {
     "supplements": [
@@ -1287,64 +1287,64 @@
       "id": "egg",
       "label": "Œuf miroir",
       "model": "bacon_bbq/egg",
-      "epaisseur": 0.062,
-      "bas": -0.0905
+      "epaisseur": 0.042,
+      "bas": -0.2309
      },
      {
       "id": "raclette",
       "label": "Raclette",
       "model": "bacon_bbq/raclette",
       "epaisseur": 0.026,
-      "bas": -0.1811
+      "bas": -0.1623
      },
      {
       "id": "avocado",
       "label": "Avocat",
       "model": "bacon_bbq/avocado",
       "epaisseur": 0.036,
-      "bas": -0.0782
+      "bas": -0.0881
      },
      {
       "id": "mushroom",
       "label": "Champignons",
       "model": "bacon_bbq/mushroom",
       "epaisseur": 0.03,
-      "bas": -0.1033
+      "bas": -0.1166
      },
      {
       "id": "onion_confit",
       "label": "Oignons confits",
       "model": "bacon_bbq/onion_confit",
       "epaisseur": 0.032,
-      "bas": -0.1072
+      "bas": -0.1031
      },
      {
       "id": "tomato_slice",
       "label": "Tomate",
       "model": "bacon_bbq/tomato_slice",
       "epaisseur": 0.04,
-      "bas": -0.0511
+      "bas": -0.0415
      },
      {
       "id": "red_onion",
       "label": "Oignon rouge",
       "model": "bacon_bbq/red_onion",
       "epaisseur": 0.02,
-      "bas": -0.0659
+      "bas": -0.0588
      },
      {
       "id": "pickle",
       "label": "Cornichon",
       "model": "bacon_bbq/pickle",
       "epaisseur": 0.026,
-      "bas": -0.0645
+      "bas": -0.0843
      },
      {
       "id": "jalapeno",
       "label": "Piment jalapeño",
       "model": "bacon_bbq/jalapeno",
       "epaisseur": 0.021,
-      "bas": -0.0654
+      "bas": -0.075
      },
      {
       "id": "smash_patty",
@@ -1355,17 +1355,81 @@
      }
     ],
     "fichiers": {
-     "models/supplements/bacon_bbq/egg.glb": "f109b6bc",
-     "models/supplements/bacon_bbq/raclette.glb": "9e365623",
-     "models/supplements/bacon_bbq/avocado.glb": "ff855fc4",
-     "models/supplements/bacon_bbq/mushroom.glb": "14a7b695",
-     "models/supplements/bacon_bbq/onion_confit.glb": "7bdbd5e8",
-     "models/supplements/bacon_bbq/tomato_slice.glb": "0d7714ba",
-     "models/supplements/bacon_bbq/red_onion.glb": "dcb8ff04",
-     "models/supplements/bacon_bbq/pickle.glb": "bf4a64dd",
-     "models/supplements/bacon_bbq/jalapeno.glb": "4456eada",
-     "models/supplements/bacon_bbq/smash_patty.glb": "9fa42452"
+     "models/supplements/bacon_bbq/egg.glb": "7400f578",
+     "models/supplements/bacon_bbq/raclette.glb": "0ea25719",
+     "models/supplements/bacon_bbq/avocado.glb": "61e27bed",
+     "models/supplements/bacon_bbq/mushroom.glb": "0acba02c",
+     "models/supplements/bacon_bbq/onion_confit.glb": "5f9d31e4",
+     "models/supplements/bacon_bbq/tomato_slice.glb": "095f0744",
+     "models/supplements/bacon_bbq/red_onion.glb": "ba6810ab",
+     "models/supplements/bacon_bbq/pickle.glb": "4d7c822c",
+     "models/supplements/bacon_bbq/jalapeno.glb": "fb6a9800",
+     "models/supplements/bacon_bbq/smash_patty.glb": "60ce0460"
     }
+   }
+  },
+  {
+   "id": "beurre_sucre",
+   "cle": "plat:beurre_sucre",
+   "type": "plat",
+   "nom": "Beurre sucre",
+   "fichiers": {
+    "models/plats/beurre_sucre.glb": "9a66d514"
+   },
+   "poids": 1262132,
+   "triangles": 46576,
+   "formes": [
+    null,
+    null,
+    null
+   ],
+   "pizzas": [],
+   "recette": {
+    "name": "Beurre sucre",
+    "dish": "beurre_sucre",
+    "cuisine": "galette",
+    "type": "crepe",
+    "ing": [
+     {
+      "id": "butter",
+      "label": "Beurre demi-sel",
+      "model": null
+     },
+     {
+      "id": "sugar",
+      "label": "Sucre",
+      "model": null
+     }
+    ],
+    "etages": [
+     {
+      "noeud": "00_crepe",
+      "id": "crepe",
+      "bas": 0,
+      "haut": 0.0804,
+      "epaisseur": 0.08
+     },
+     {
+      "noeud": "01_butter",
+      "id": "butter",
+      "bas": 0.0307,
+      "haut": 0.0898,
+      "epaisseur": 0
+     },
+     {
+      "noeud": "02_sugar",
+      "id": "sugar",
+      "bas": 0.0278,
+      "haut": 0.0545,
+      "epaisseur": 0
+     }
+    ]
+   },
+   "photos": {
+    "img/beurre_sucre.webp": "79814f04",
+    "img/dessus/beurre_sucre.webp": "eb18cb3f",
+    "img/dessus/beurre_sucre-s.webp": "4fdc1203",
+    "img/face/beurre_sucre.webp": "0d8be228"
    }
   },
   {
@@ -1484,10 +1548,10 @@
    "type": "plat",
    "nom": "Caramel beurre salé",
    "fichiers": {
-    "models/plats/caramel.glb": "177e17af"
+    "models/plats/caramel.glb": "f8f087a0"
    },
-   "poids": 986568,
-   "triangles": 37346,
+   "poids": 1097948,
+   "triangles": 39640,
    "formes": [
     null,
     null
@@ -1510,22 +1574,22 @@
       "noeud": "00_crepe",
       "id": "crepe",
       "bas": 0,
-      "haut": 0.1049,
+      "haut": 0.0578,
       "epaisseur": 0.08
      },
      {
       "noeud": "01_caramel",
       "id": "caramel",
-      "bas": 0.0485,
-      "haut": 0.1071,
+      "bas": 0.0294,
+      "haut": 0.0655,
       "epaisseur": 0.015
      }
     ]
    },
    "photos": {
-    "img/caramel.webp": "36a5b90e",
-    "img/dessus/caramel.webp": "47885970",
-    "img/dessus/caramel-s.webp": "96b99e41"
+    "img/caramel.webp": "f826a759",
+    "img/dessus/caramel.webp": "d7eb2da2",
+    "img/dessus/caramel-s.webp": "ca7efb99"
    }
   },
   {
@@ -1623,10 +1687,10 @@
    "type": "plat",
    "nom": "Chocolat banane",
    "fichiers": {
-    "models/plats/choco_banane.glb": "e1b7e417"
+    "models/plats/choco_banane.glb": "6d2d85b4"
    },
-   "poids": 1135408,
-   "triangles": 42664,
+   "poids": 1173232,
+   "triangles": 44932,
    "formes": [
     null,
     null,
@@ -1661,36 +1725,36 @@
       "noeud": "00_crepe",
       "id": "crepe",
       "bas": 0,
-      "haut": 0.1078,
+      "haut": 0.0632,
       "epaisseur": 0.08
      },
      {
       "noeud": "01_chocolate",
       "id": "chocolate",
-      "bas": 0.0513,
-      "haut": 0.1026,
+      "bas": 0.0292,
+      "haut": 0.0578,
       "epaisseur": 0.01
      },
      {
       "noeud": "02_banana",
       "id": "banana",
-      "bas": 0.0576,
-      "haut": 0.2274,
+      "bas": 0.0343,
+      "haut": 0.2063,
       "epaisseur": 0
      },
      {
       "noeud": "03_chocolate",
       "id": "chocolate",
-      "bas": 0.0525,
-      "haut": 0.2293,
+      "bas": 0.031,
+      "haut": 0.2084,
       "epaisseur": 0.008
      }
     ]
    },
    "photos": {
-    "img/choco_banane.webp": "fb6c3403",
-    "img/dessus/choco_banane.webp": "eba22dd4",
-    "img/dessus/choco_banane-s.webp": "a6908fa1"
+    "img/choco_banane.webp": "cdda04f6",
+    "img/dessus/choco_banane.webp": "c45e62d5",
+    "img/dessus/choco_banane-s.webp": "45126325"
    }
   },
   {
@@ -1699,10 +1763,10 @@
    "type": "plat",
    "nom": "Chocolat noisette",
    "fichiers": {
-    "models/plats/choco_noisette.glb": "c058c067"
+    "models/plats/choco_noisette.glb": "05a7b8fa"
    },
-   "poids": 931392,
-   "triangles": 32768,
+   "poids": 1005220,
+   "triangles": 35068,
    "formes": [
     null,
     null
@@ -1725,22 +1789,63 @@
       "noeud": "00_crepe",
       "id": "crepe",
       "bas": 0,
-      "haut": 0.1179,
+      "haut": 0.063,
       "epaisseur": 0.08
      },
      {
       "noeud": "01_chocolate",
       "id": "chocolate",
-      "bas": 0.0519,
-      "haut": 0.114,
+      "bas": 0.0293,
+      "haut": 0.0659,
       "epaisseur": 0.013
      }
     ]
    },
    "photos": {
-    "img/choco_noisette.webp": "1a0abfc4",
-    "img/dessus/choco_noisette.webp": "ee3df78e",
-    "img/dessus/choco_noisette-s.webp": "f2c589ee"
+    "img/choco_noisette.webp": "c0bfd060",
+    "img/dessus/choco_noisette.webp": "28505808",
+    "img/dessus/choco_noisette-s.webp": "37efd680"
+   }
+  },
+  {
+   "id": "cidre",
+   "cle": "plat:cidre",
+   "type": "plat",
+   "nom": "Bolée de cidre",
+   "fichiers": {
+    "models/plats/cidre.glb": "916c0dfb"
+   },
+   "poids": 589700,
+   "triangles": 35764,
+   "formes": [
+    null,
+    null
+   ],
+   "pizzas": [],
+   "recette": {
+    "name": "Bolée de cidre",
+    "dish": "cidre",
+    "cold": true,
+    "ing": [
+     {
+      "id": "i0",
+      "label": "Cidre fermier",
+      "model": null
+     },
+     {
+      "id": "i1",
+      "label": "Servi frais",
+      "model": null
+     }
+    ],
+    "cuisine": "galette",
+    "type": "boisson"
+   },
+   "photos": {
+    "img/cidre.webp": "824f6382",
+    "img/dessus/cidre.webp": "f794768d",
+    "img/dessus/cidre-s.webp": "3edd7fcc",
+    "img/face/cidre.webp": "d8eeeacb"
    }
   },
   {
@@ -1749,10 +1854,10 @@
    "type": "plat",
    "nom": "Classic Cheese",
    "fichiers": {
-    "models/plats/classic_cheese.glb": "f3fa8d48"
+    "models/plats/classic_cheese.glb": "8e2beca3"
    },
-   "poids": 1438748,
-   "triangles": 59073,
+   "poids": 1433952,
+   "triangles": 59094,
    "formes": [
     null,
     null,
@@ -1879,10 +1984,10 @@
     ]
    },
    "photos": {
-    "img/classic_cheese.webp": "1c18e8c7",
-    "img/dessus/classic_cheese.webp": "2b0e8245",
-    "img/dessus/classic_cheese-s.webp": "9605aad0",
-    "img/face/classic_cheese.webp": "f975a66a"
+    "img/classic_cheese.webp": "090becf2",
+    "img/dessus/classic_cheese.webp": "c25c7df6",
+    "img/dessus/classic_cheese-s.webp": "512e74fc",
+    "img/face/classic_cheese.webp": "7f432f2b"
    },
    "perso": {
     "supplements": [
@@ -1890,15 +1995,15 @@
       "id": "bacon",
       "label": "Bacon grillé",
       "model": "classic_cheese/bacon",
-      "epaisseur": 0.056,
-      "bas": -0.0376
+      "epaisseur": 0.034,
+      "bas": -0.1864
      },
      {
       "id": "egg",
       "label": "Œuf miroir",
       "model": "classic_cheese/egg",
-      "epaisseur": 0.062,
-      "bas": -0.0793
+      "epaisseur": 0.042,
+      "bas": -0.2148
      },
      {
       "id": "raclette",
@@ -1951,8 +2056,8 @@
      }
     ],
     "fichiers": {
-     "models/supplements/classic_cheese/bacon.glb": "3091b169",
-     "models/supplements/classic_cheese/egg.glb": "cc6948d7",
+     "models/supplements/classic_cheese/bacon.glb": "86de0457",
+     "models/supplements/classic_cheese/egg.glb": "7c7c6c1d",
      "models/supplements/classic_cheese/raclette.glb": "263f97ce",
      "models/supplements/classic_cheese/avocado.glb": "5713d238",
      "models/supplements/classic_cheese/mushroom.glb": "536cb932",
@@ -2007,10 +2112,10 @@
    "type": "plat",
    "nom": "La Complète",
    "fichiers": {
-    "models/plats/complete.glb": "4fb66130"
+    "models/plats/complete.glb": "858e5ae0"
    },
-   "poids": 1297116,
-   "triangles": 31226,
+   "poids": 1455068,
+   "triangles": 32426,
    "formes": [
     null,
     null,
@@ -2065,16 +2170,77 @@
      {
       "noeud": "03_egg",
       "id": "egg",
-      "bas": 0.0108,
-      "haut": 0.1221,
+      "bas": 0.0109,
+      "haut": 0.0648,
       "epaisseur": 0.057
      }
     ]
    },
    "photos": {
-    "img/complete.webp": "17baa2f3",
-    "img/dessus/complete.webp": "bfb436fc",
-    "img/dessus/complete-s.webp": "506c2758"
+    "img/complete.webp": "332895e9",
+    "img/dessus/complete.webp": "bb7f1dcd",
+    "img/dessus/complete-s.webp": "632c87a9"
+   }
+  },
+  {
+   "id": "cookie",
+   "cle": "plat:cookie",
+   "type": "plat",
+   "nom": "Cookie",
+   "fichiers": {
+    "models/plats/cookie.glb": "18d24b17"
+   },
+   "poids": 997672,
+   "triangles": 41440,
+   "formes": [
+    null,
+    null
+   ],
+   "pizzas": [],
+   "recette": {
+    "name": "Cookie",
+    "dish": "cookie",
+    "cold": true,
+    "ing": [
+     {
+      "id": "i0",
+      "label": "Beurre",
+      "model": null
+     },
+     {
+      "id": "i1",
+      "label": "Sucre roux",
+      "model": null
+     },
+     {
+      "id": "i2",
+      "label": "Farine",
+      "model": null
+     },
+     {
+      "id": "i3",
+      "label": "Œuf",
+      "model": null
+     },
+     {
+      "id": "i4",
+      "label": "Pépites de chocolat",
+      "model": null
+     },
+     {
+      "id": "i5",
+      "label": "Fleur de sel",
+      "model": null
+     }
+    ],
+    "cuisine": "burger",
+    "type": "dessert"
+   },
+   "photos": {
+    "img/cookie.webp": "bd41aafc",
+    "img/dessus/cookie.webp": "a4ff1405",
+    "img/dessus/cookie-s.webp": "cec0562a",
+    "img/face/cookie.webp": "f48801c2"
    }
   },
   {
@@ -2083,10 +2249,10 @@
    "type": "plat",
    "nom": "Crispy Chicken",
    "fichiers": {
-    "models/plats/crispy_chicken.glb": "8282fa10"
+    "models/plats/crispy_chicken.glb": "12548162"
    },
-   "poids": 1314008,
-   "triangles": 44092,
+   "poids": 1315808,
+   "triangles": 44113,
    "formes": [
     null,
     null,
@@ -2187,10 +2353,10 @@
     ]
    },
    "photos": {
-    "img/crispy_chicken.webp": "1e3325da",
-    "img/dessus/crispy_chicken.webp": "082c09fd",
-    "img/dessus/crispy_chicken-s.webp": "33bb7e50",
-    "img/face/crispy_chicken.webp": "20c748a3"
+    "img/crispy_chicken.webp": "d5d25e62",
+    "img/dessus/crispy_chicken.webp": "5e33318b",
+    "img/dessus/crispy_chicken-s.webp": "b0f3d085",
+    "img/face/crispy_chicken.webp": "25201681"
    },
    "perso": {
     "supplements": [
@@ -2198,15 +2364,15 @@
       "id": "bacon",
       "label": "Bacon grillé",
       "model": "crispy_chicken/bacon",
-      "epaisseur": 0.056,
-      "bas": -0.0658
+      "epaisseur": 0.034,
+      "bas": -0.185
      },
      {
       "id": "egg",
       "label": "Œuf miroir",
       "model": "crispy_chicken/egg",
-      "epaisseur": 0.062,
-      "bas": -0.0936
+      "epaisseur": 0.042,
+      "bas": -0.2631
      },
      {
       "id": "cheddar",
@@ -2280,8 +2446,8 @@
      }
     ],
     "fichiers": {
-     "models/supplements/crispy_chicken/bacon.glb": "c09f43ad",
-     "models/supplements/crispy_chicken/egg.glb": "2f12f9be",
+     "models/supplements/crispy_chicken/bacon.glb": "5289e8c7",
+     "models/supplements/crispy_chicken/egg.glb": "d3f00a7d",
      "models/supplements/crispy_chicken/cheddar.glb": "2b6c9347",
      "models/supplements/crispy_chicken/raclette.glb": "ffd03dbf",
      "models/supplements/crispy_chicken/avocado.glb": "c6c06f9b",
@@ -2429,15 +2595,15 @@
       "id": "bacon",
       "label": "Bacon grillé",
       "model": "double_smash/bacon",
-      "epaisseur": 0.056,
-      "bas": -0.0175
+      "epaisseur": 0.034,
+      "bas": -0.1707
      },
      {
       "id": "egg",
       "label": "Œuf miroir",
       "model": "double_smash/egg",
-      "epaisseur": 0.062,
-      "bas": -0.0528
+      "epaisseur": 0.042,
+      "bas": -0.2273
      },
      {
       "id": "raclette",
@@ -2504,8 +2670,8 @@
      }
     ],
     "fichiers": {
-     "models/supplements/double_smash/bacon.glb": "617e22de",
-     "models/supplements/double_smash/egg.glb": "04fb10cb",
+     "models/supplements/double_smash/bacon.glb": "623b4235",
+     "models/supplements/double_smash/egg.glb": "06f8d0f1",
      "models/supplements/double_smash/raclette.glb": "58218962",
      "models/supplements/double_smash/avocado.glb": "65557704",
      "models/supplements/double_smash/mushroom.glb": "5a2b80bc",
@@ -2605,6 +2771,52 @@
     "img/forestiere.webp": "3bea1189",
     "img/dessus/forestiere.webp": "9a4405d4",
     "img/dessus/forestiere-s.webp": "c9f6216c"
+   }
+  },
+  {
+   "id": "fries",
+   "cle": "plat:fries",
+   "type": "plat",
+   "nom": "Frites maison",
+   "fichiers": {
+    "models/plats/fries.glb": "ce69f267"
+   },
+   "poids": 1272432,
+   "triangles": 45226,
+   "formes": [
+    null,
+    null,
+    null
+   ],
+   "pizzas": [],
+   "recette": {
+    "name": "Frites maison",
+    "dish": "fries",
+    "ing": [
+     {
+      "id": "i0",
+      "label": "Pommes de terre",
+      "model": null
+     },
+     {
+      "id": "i1",
+      "label": "Huile de friture",
+      "model": null
+     },
+     {
+      "id": "i2",
+      "label": "Sel",
+      "model": null
+     }
+    ],
+    "cuisine": "burger",
+    "type": "accompagnement"
+   },
+   "photos": {
+    "img/fries.webp": "32996137",
+    "img/dessus/fries.webp": "3b1d562d",
+    "img/dessus/fries-s.webp": "57a8a43f",
+    "img/face/fries.webp": "9ab28c62"
    }
   },
   {
@@ -2731,15 +2943,68 @@
    }
   },
   {
+   "id": "milkshake",
+   "cle": "plat:milkshake",
+   "type": "plat",
+   "nom": "Milkshake vanille",
+   "fichiers": {
+    "models/plats/milkshake.glb": "e6a0df38"
+   },
+   "poids": 958592,
+   "triangles": 47689,
+   "formes": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "pizzas": [],
+   "recette": {
+    "name": "Milkshake vanille",
+    "dish": "milkshake",
+    "cold": true,
+    "ing": [
+     {
+      "id": "i0",
+      "label": "Glace vanille",
+      "model": null
+     },
+     {
+      "id": "i1",
+      "label": "Lait entier",
+      "model": null
+     },
+     {
+      "id": "i2",
+      "label": "Chantilly",
+      "model": null
+     },
+     {
+      "id": "i3",
+      "label": "Cerise",
+      "model": null
+     }
+    ],
+    "cuisine": "burger",
+    "type": "boisson"
+   },
+   "photos": {
+    "img/milkshake.webp": "f564a536",
+    "img/dessus/milkshake.webp": "51e011c1",
+    "img/dessus/milkshake-s.webp": "d8efef5f",
+    "img/face/milkshake.webp": "190203d8"
+   }
+  },
+  {
    "id": "montagnard",
    "cle": "plat:montagnard",
    "type": "plat",
    "nom": "Montagnard",
    "fichiers": {
-    "models/plats/montagnard.glb": "fb8e9368"
+    "models/plats/montagnard.glb": "28e43d8b"
    },
-   "poids": 1393156,
-   "triangles": 51880,
+   "poids": 1458428,
+   "triangles": 54141,
    "formes": [
     null,
     null,
@@ -2798,52 +3063,52 @@
      {
       "noeud": "01_lettuce",
       "id": "lettuce",
-      "bas": 0.0737,
-      "haut": 0.1997,
-      "epaisseur": 0.015
+      "bas": 0.0732,
+      "haut": 0.2014,
+      "epaisseur": 0.021
      },
      {
       "noeud": "02_beef_patty",
       "id": "beef_patty",
       "bas": 0.1432,
       "haut": 0.2826,
-      "epaisseur": 0.145
+      "epaisseur": 0.14
      },
      {
       "noeud": "03_raclette",
       "id": "raclette",
       "bas": 0.1319,
       "haut": 0.303,
-      "epaisseur": 0.03
+      "epaisseur": 0.012
      },
      {
       "noeud": "04_bacon",
       "id": "bacon",
-      "bas": 0.1794,
-      "haut": 0.5006,
-      "epaisseur": 0.09
+      "bas": 0.1011,
+      "haut": 0.33,
+      "epaisseur": 0.036
      },
      {
       "noeud": "05_fried_onion",
       "id": "fried_onion",
-      "bas": 0.2729,
-      "haut": 0.499,
-      "epaisseur": 0.023
+      "bas": 0.285,
+      "haut": 0.4309,
+      "epaisseur": 0.04
      },
      {
       "noeud": "06_bun_haut",
       "id": "bun_haut",
-      "bas": 0.3837,
-      "haut": 0.6636,
+      "bas": 0.3046,
+      "haut": 0.582,
       "epaisseur": 0.288
      }
     ]
    },
    "photos": {
-    "img/montagnard.webp": "5542f9e8",
-    "img/dessus/montagnard.webp": "e014d17f",
-    "img/dessus/montagnard-s.webp": "60fa48df",
-    "img/face/montagnard.webp": "9e3e6b29"
+    "img/montagnard.webp": "1b339637",
+    "img/dessus/montagnard.webp": "0ceebcd7",
+    "img/dessus/montagnard-s.webp": "9487738e",
+    "img/face/montagnard.webp": "6b512133"
    },
    "perso": {
     "supplements": [
@@ -2851,84 +3116,84 @@
       "id": "egg",
       "label": "Œuf miroir",
       "model": "montagnard/egg",
-      "epaisseur": 0.062,
-      "bas": -0.052
+      "epaisseur": 0.042,
+      "bas": -0.2263
      },
      {
       "id": "cheddar",
       "label": "Cheddar fondu",
       "model": "montagnard/cheddar",
       "epaisseur": 0.026,
-      "bas": -0.1369
+      "bas": -0.1015
      },
      {
       "id": "avocado",
       "label": "Avocat",
       "model": "montagnard/avocado",
       "epaisseur": 0.036,
-      "bas": -0.0857
+      "bas": -0.0136
      },
      {
       "id": "mushroom",
       "label": "Champignons",
       "model": "montagnard/mushroom",
       "epaisseur": 0.03,
-      "bas": -0.0397
+      "bas": -0.0452
      },
      {
       "id": "onion_confit",
       "label": "Oignons confits",
       "model": "montagnard/onion_confit",
       "epaisseur": 0.032,
-      "bas": -0.0534
+      "bas": -0.034
      },
      {
       "id": "tomato_slice",
       "label": "Tomate",
       "model": "montagnard/tomato_slice",
       "epaisseur": 0.04,
-      "bas": 0.0046
+      "bas": 0.0104
      },
      {
       "id": "red_onion",
       "label": "Oignon rouge",
       "model": "montagnard/red_onion",
       "epaisseur": 0.02,
-      "bas": -0.0103
+      "bas": -0.0073
      },
      {
       "id": "pickle",
       "label": "Cornichon",
       "model": "montagnard/pickle",
       "epaisseur": 0.026,
-      "bas": -0.0048
+      "bas": -0.0089
      },
      {
       "id": "jalapeno",
       "label": "Piment jalapeño",
       "model": "montagnard/jalapeno",
       "epaisseur": 0.021,
-      "bas": -0.0717
+      "bas": -0.0201
      },
      {
       "id": "smash_patty",
       "label": "Steak smashé",
       "model": "montagnard/smash_patty",
       "epaisseur": 0.068,
-      "bas": -0.0272
+      "bas": -0.0236
      }
     ],
     "fichiers": {
-     "models/supplements/montagnard/egg.glb": "59552437",
-     "models/supplements/montagnard/cheddar.glb": "b7b893ee",
-     "models/supplements/montagnard/avocado.glb": "fb049974",
-     "models/supplements/montagnard/mushroom.glb": "3a9f7439",
-     "models/supplements/montagnard/onion_confit.glb": "92bc7c1a",
-     "models/supplements/montagnard/tomato_slice.glb": "992cbbb3",
-     "models/supplements/montagnard/red_onion.glb": "996acad2",
-     "models/supplements/montagnard/pickle.glb": "60cebe8e",
-     "models/supplements/montagnard/jalapeno.glb": "ac937751",
-     "models/supplements/montagnard/smash_patty.glb": "bcdcf966"
+     "models/supplements/montagnard/egg.glb": "30ea769a",
+     "models/supplements/montagnard/cheddar.glb": "6a4c87d0",
+     "models/supplements/montagnard/avocado.glb": "ed0b2872",
+     "models/supplements/montagnard/mushroom.glb": "10e040a2",
+     "models/supplements/montagnard/onion_confit.glb": "5164a153",
+     "models/supplements/montagnard/tomato_slice.glb": "41a1cba8",
+     "models/supplements/montagnard/red_onion.glb": "dce66df5",
+     "models/supplements/montagnard/pickle.glb": "df6cd1b2",
+     "models/supplements/montagnard/jalapeno.glb": "7e58b287",
+     "models/supplements/montagnard/smash_patty.glb": "991d0c9e"
     }
    }
   },
@@ -3022,6 +3287,60 @@
    }
   },
   {
+   "id": "onion_rings",
+   "cle": "plat:onion_rings",
+   "type": "plat",
+   "nom": "Onion rings",
+   "fichiers": {
+    "models/plats/onion_rings.glb": "a825df9b"
+   },
+   "poids": 1411900,
+   "triangles": 51600,
+   "formes": [
+    null
+   ],
+   "pizzas": [],
+   "recette": {
+    "name": "Onion rings",
+    "dish": "onion_rings",
+    "ing": [
+     {
+      "id": "i0",
+      "label": "Oignons",
+      "model": null
+     },
+     {
+      "id": "i1",
+      "label": "Chapelure",
+      "model": null
+     },
+     {
+      "id": "i2",
+      "label": "Farine",
+      "model": null
+     },
+     {
+      "id": "i3",
+      "label": "Œuf",
+      "model": null
+     },
+     {
+      "id": "i4",
+      "label": "Sel",
+      "model": null
+     }
+    ],
+    "cuisine": "burger",
+    "type": "accompagnement"
+   },
+   "photos": {
+    "img/onion_rings.webp": "86874d06",
+    "img/dessus/onion_rings.webp": "7852429d",
+    "img/dessus/onion_rings-s.webp": "9f5b0242",
+    "img/face/onion_rings.webp": "f8747f79"
+   }
+  },
+  {
    "id": "panna_cotta",
    "cle": "plat:panna_cotta",
    "type": "plat",
@@ -3090,10 +3409,10 @@
    "type": "plat",
    "nom": "La Paysanne",
    "fichiers": {
-    "models/plats/paysanne.glb": "1586b3b4"
+    "models/plats/paysanne.glb": "2993ff7e"
    },
-   "poids": 1470396,
-   "triangles": 54009,
+   "poids": 1471764,
+   "triangles": 54866,
    "formes": [
     null,
     null,
@@ -3140,37 +3459,37 @@
      {
       "noeud": "01_onion_confit",
       "id": "onion_confit",
-      "bas": 0.0083,
-      "haut": 0.1088,
+      "bas": 0.0133,
+      "haut": 0.089,
       "epaisseur": 0
      },
      {
       "noeud": "02_lardons",
       "id": "lardons",
-      "bas": 0.0071,
-      "haut": 0.128,
+      "bas": 0.0079,
+      "haut": 0.1518,
       "epaisseur": 0
      },
      {
       "noeud": "03_emmental",
       "id": "emmental",
       "bas": 0.0092,
-      "haut": 0.0932,
+      "haut": 0.0737,
       "epaisseur": 0
      },
      {
       "noeud": "04_egg",
       "id": "egg",
-      "bas": 0.0549,
-      "haut": 0.1228,
+      "bas": 0.027,
+      "haut": 0.0727,
       "epaisseur": 0
      }
     ]
    },
    "photos": {
-    "img/paysanne.webp": "797247a1",
-    "img/dessus/paysanne.webp": "b3ee9f8c",
-    "img/dessus/paysanne-s.webp": "42f4b7e3"
+    "img/paysanne.webp": "92f5d59e",
+    "img/dessus/paysanne.webp": "90d84723",
+    "img/dessus/paysanne-s.webp": "1015accc"
    }
   },
   {
@@ -3179,12 +3498,11 @@
    "type": "plat",
    "nom": "Poulet champignons",
    "fichiers": {
-    "models/plats/poulet_champignons.glb": "cc5f159d"
+    "models/plats/poulet_champignons.glb": "2510569e"
    },
-   "poids": 1449468,
-   "triangles": 55048,
+   "poids": 1477196,
+   "triangles": 52059,
    "formes": [
-    null,
     null,
     null,
     null,
@@ -3214,11 +3532,6 @@
       "model": null
      },
      {
-      "id": "egg",
-      "label": "Œuf miroir",
-      "model": null
-     },
-     {
       "id": "cream",
       "label": "Crème fraîche",
       "model": null
@@ -3235,44 +3548,37 @@
      {
       "noeud": "01_chicken",
       "id": "chicken",
-      "bas": 0.0052,
-      "haut": 0.1502,
+      "bas": 0.0064,
+      "haut": 0.121,
       "epaisseur": 0
      },
      {
       "noeud": "02_mushroom",
       "id": "mushroom",
-      "bas": 0.0085,
-      "haut": 0.1126,
+      "bas": 0.0297,
+      "haut": 0.0961,
       "epaisseur": 0
      },
      {
       "noeud": "03_emmental",
       "id": "emmental",
       "bas": 0.0094,
-      "haut": 0.1444,
+      "haut": 0.0858,
       "epaisseur": 0
      },
      {
-      "noeud": "04_egg",
-      "id": "egg",
-      "bas": 0.0529,
-      "haut": 0.1208,
-      "epaisseur": 0
-     },
-     {
-      "noeud": "05_cream",
+      "noeud": "04_cream",
       "id": "cream",
-      "bas": 0.0311,
-      "haut": 0.1465,
+      "bas": 0.0115,
+      "haut": 0.1134,
       "epaisseur": 0
      }
     ]
    },
    "photos": {
-    "img/poulet_champignons.webp": "b1b87dbf",
-    "img/dessus/poulet_champignons.webp": "680d46a8",
-    "img/dessus/poulet_champignons-s.webp": "5efb1883"
+    "img/poulet_champignons.webp": "d22b22f5",
+    "img/dessus/poulet_champignons.webp": "0cc2413c",
+    "img/dessus/poulet_champignons-s.webp": "bddcd50a"
    }
   },
   {
@@ -3281,12 +3587,11 @@
    "type": "plat",
    "nom": "La Savoyarde",
    "fichiers": {
-    "models/plats/savoyarde.glb": "40852414"
+    "models/plats/savoyarde.glb": "1423756f"
    },
-   "poids": 1450980,
-   "triangles": 47310,
+   "poids": 1477612,
+   "triangles": 41145,
    "formes": [
-    null,
     null,
     null,
     null,
@@ -3319,11 +3624,6 @@
       "id": "raclette",
       "label": "Raclette",
       "model": null
-     },
-     {
-      "id": "egg",
-      "label": "Œuf miroir",
-      "model": null
      }
     ],
     "etages": [
@@ -3338,43 +3638,36 @@
       "noeud": "01_potato",
       "id": "potato",
       "bas": 0.009,
-      "haut": 0.1113,
+      "haut": 0.1323,
       "epaisseur": 0
      },
      {
       "noeud": "02_mushroom",
       "id": "mushroom",
-      "bas": 0.0154,
-      "haut": 0.1322,
+      "bas": 0.0088,
+      "haut": 0.0737,
       "epaisseur": 0
      },
      {
       "noeud": "03_lardons",
       "id": "lardons",
-      "bas": 0.0083,
-      "haut": 0.174,
+      "bas": 0.0453,
+      "haut": 0.198,
       "epaisseur": 0
      },
      {
       "noeud": "04_raclette",
       "id": "raclette",
       "bas": 0.0087,
-      "haut": 0.1158,
-      "epaisseur": 0
-     },
-     {
-      "noeud": "05_egg",
-      "id": "egg",
-      "bas": 0.067,
-      "haut": 0.1357,
+      "haut": 0.1361,
       "epaisseur": 0
      }
     ]
    },
    "photos": {
-    "img/savoyarde.webp": "43749a18",
-    "img/dessus/savoyarde.webp": "7ef4357c",
-    "img/dessus/savoyarde-s.webp": "425894d4"
+    "img/savoyarde.webp": "5ac8a340",
+    "img/dessus/savoyarde.webp": "bdcffb36",
+    "img/dessus/savoyarde-s.webp": "55026159"
    }
   },
   {
@@ -3599,10 +3892,10 @@
    "type": "plat",
    "nom": "Veggie",
    "fichiers": {
-    "models/plats/veggie.glb": "c7365bdc"
+    "models/plats/veggie.glb": "abaa31ed"
    },
-   "poids": 1389400,
-   "triangles": 49886,
+   "poids": 1391632,
+   "triangles": 49907,
    "formes": [
     null,
     null,
@@ -3716,10 +4009,10 @@
     ]
    },
    "photos": {
-    "img/veggie.webp": "6fea7444",
-    "img/dessus/veggie.webp": "d2e5e861",
-    "img/dessus/veggie-s.webp": "ea20047b",
-    "img/face/veggie.webp": "ef821413"
+    "img/veggie.webp": "2217ae8b",
+    "img/dessus/veggie.webp": "932c8cb7",
+    "img/dessus/veggie-s.webp": "18498e2f",
+    "img/face/veggie.webp": "6b18b589"
    },
    "perso": {
     "supplements": [
@@ -3727,15 +4020,15 @@
       "id": "bacon",
       "label": "Bacon grillé",
       "model": "veggie/bacon",
-      "epaisseur": 0.056,
-      "bas": -0.0546
+      "epaisseur": 0.034,
+      "bas": -0.1486
      },
      {
       "id": "egg",
       "label": "Œuf miroir",
       "model": "veggie/egg",
-      "epaisseur": 0.062,
-      "bas": -0.0619
+      "epaisseur": 0.042,
+      "bas": -0.1832
      },
      {
       "id": "raclette",
@@ -3802,8 +4095,8 @@
      }
     ],
     "fichiers": {
-     "models/supplements/veggie/bacon.glb": "804f456d",
-     "models/supplements/veggie/egg.glb": "37e803a5",
+     "models/supplements/veggie/bacon.glb": "5034425a",
+     "models/supplements/veggie/egg.glb": "263e5012",
      "models/supplements/veggie/raclette.glb": "50322214",
      "models/supplements/veggie/avocado.glb": "15dfc76d",
      "models/supplements/veggie/mushroom.glb": "74562b81",
@@ -4341,9 +4634,9 @@
    "cuisine": "burger",
    "epaisseur": 0.08,
    "fichiers": {
-    "models/supplements/bacon.glb": "6cac554d"
+    "models/supplements/bacon.glb": "cf2ba13d"
    },
-   "poids": 366872,
+   "poids": 368300,
    "triangles": 4980,
    "formes": [
     null
@@ -4392,10 +4685,10 @@
    "cuisine": "burger",
    "epaisseur": 0.066,
    "fichiers": {
-    "models/supplements/egg.glb": "08a2e328"
+    "models/supplements/egg.glb": "4ca0307d"
    },
-   "poids": 140488,
-   "triangles": 3996,
+   "poids": 165140,
+   "triangles": 5196,
    "formes": [
     null
    ],

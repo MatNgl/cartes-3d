@@ -78,7 +78,7 @@ Un modèle ou une image remplacés changent d'adresse tout seuls. La constructio
 
 Chaque pizza a une référence et cinq alternatives. Le visiteur en voit une, tirée à son arrivée (`src/data/versions.js`) ; les images fixes et la commande montrent la référence.
 
- La page `banque/` est une copie en ligne de celle de la banque, pour consulter tous les modèles. La refaire après une mise à jour : dans la banque, `npx vite build --outDir <dossier>` ; copier ici `index.html`, `catalogue.json` et `assets`, ajouter `data-base="../"` à la balise `html`, et copier `public/img/vignettes`. Les modèles et les photos, eux, sont déjà dans le site.
+La page `banque/` est une copie en ligne de celle de la banque, pour consulter tous les modèles. La refaire après chaque mise à jour : `scripts/banque.sh`. La construction échoue si un modèle qu'elle montre manque.
 
 ## En scène
 

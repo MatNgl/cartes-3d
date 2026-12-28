@@ -11,7 +11,7 @@ import { Lighting } from '../stage/light.js';
 import { fileUrl } from '../data/files.js';
 import { CHAMP, DISTANCE, POSE, VISE } from './monde.js';
 import { creerSupport } from './support.js';
-const GARDES = 3 /* burgers en mémoire : celui qu'on voit et ses voisins */, LOIN = 1.1 /* d'où arrive et où part une pièce */, HAUT = 0.74 /* au-delà, on recule pour tout voir */, PENTES = [0.02, 1.2], ZOOMS = [0.9, 2.2];
+const TIENT = 0.5 /* le rayon utile de l'assiette */, GARDES = 3 /* burgers en mémoire : celui qu'on voit et ses voisins */, LOIN = 1.1 /* d'où arrive et où part une pièce */, HAUT = 0.74 /* au-delà, on recule pour tout voir */, PENTES = [0.02, 1.2], ZOOMS = [0.9, 2.2];
 
 export async function creerScene3D({ canvas, style, perdu }) {
   const deg = Math.PI / 180, vers = (a, b, dt, v = 9) => a + (b - a) * (1 - Math.exp(-v * dt)), r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -27,7 +27,8 @@ export async function creerScene3D({ canvas, style, perdu }) {
   const lire = (id) => { if (!modeles.has(id)) modeles.set(id, lecteur.loadAsync(fileUrl(`models/plats/${id}.glb`)).then(async ({ scene: g }) => {
     const groupe = new THREE.Group(), etages = []; groupe.add(g); groupe.position.y = pose; g.updateMatrixWorld(true); habiller(g);
     for (const e of recettes[id]?.etages ?? []) { const o = g.getObjectByName(e.noeud); if (o) etages.push({ o, ing: e.id, y: o.position.y, h: e.epaisseur, la: 1, laVoulu: 1 }); else console.warn(`${id} : pas de nœud ${e.noeud}`); }
-    await chauffer(groupe, () => mort); faits.add(id); return { id, groupe, etages, haut: new THREE.Box3().setFromObject(g).max.y };
+    if (!etages.length) { const b = new THREE.Box3().setFromObject(g), large = Math.max(-b.min.x, b.max.x, -b.min.z, b.max.z); if (large > TIENT) groupe.scale.setScalar(TIENT / large); } // un accompagnement tient dans l'assiette
+    await chauffer(groupe, () => mort); faits.add(id); return { id, groupe, etages, haut: new THREE.Box3().setFromObject(g).max.y * groupe.scale.y };
   }).catch((e) => { modeles.delete(id); throw e; })); return modeles.get(id); };
   const piece = (nom) => { if (!pieces.has(nom)) pieces.set(nom, lecteur.loadAsync(fileUrl(`models/supplements/${nom}.glb`)).then(async ({ scene: g }) => { const groupe = new THREE.Group(); groupe.add(g); habiller(g); await chauffer(groupe, () => mort); return { groupe }; }).catch((e) => { pieces.delete(nom); throw e; })); return pieces.get(nom); };
   const rendre = ({ groupe }) => groupe.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); for (const v of Object.values(o.material)) if (v?.isTexture) v.dispose(); o.material.dispose(); } });
@@ -56,7 +57,7 @@ export async function creerScene3D({ canvas, style, perdu }) {
     /** Une image fixe de ce qui est affiché, pour le burger qui s'en va. */
     figer() { const c = document.createElement('canvas'); if (ici) r.render(scene, cam); c.width = canvas.width; c.height = canvas.height; c.getContext('2d').drawImage(canvas, 0, 0); return c; },
     /** Pose un burger, vu comme sur sa photo ; vrai quand il est dessiné, faux si un autre a été demandé entre-temps. */
-    async montrer(id) { const moi = ++demandes, m = await lire(id); if (mort || moi !== demandes) return false; installer(m); elan = tour = tourVoulu = 0; pente = penteVoulue = repos; recul = zoom = zoomVoulu = 1; toutDeSuite(); return true; },
+    async montrer(id) { const moi = ++demandes, m = await lire(id); if (mort || moi !== demandes) return false; installer(m); elan = tour = tourVoulu = 0; pente = penteVoulue = repos; zoom = zoomVoulu = 1; recul = Math.max(1, (m.haut + pose) / HAUT); toutDeSuite(); return true; },
     /** Le doigt le prend, le tourne et le penche, puis le lâche : il finit son tour tout seul. dx, dy en px, dt en ms. */
     prendre() { tenu = true; elan = 0; reveiller(); },
     tourner(dx, dy, dt = 0) { tourVoulu += dx * 0.011; elan = dt ? dx * 0.011 / dt * 1000 * 0.6 : 0; penteVoulue = Math.min(PENTES[1], Math.max(PENTES[0], penteVoulue + dy * 0.006)); reveiller(); },

@@ -20,6 +20,7 @@ const banque = {
     const attendus = Object.entries(recettes).flatMap(([id, r]) => [`img/${id}.webp`, `img/dessus/${id}.webp`, `img/dessus/${id}-s.webp`,
       ...(r.dish ? [`models/plats/${r.dish}.glb`] : [`models/base/${r.base}.glb`, `models/layouts/${id}.json`, ...r.ing.filter((i) => i.model).map((i) => `models/toppings/${i.model}.glb`)])]);
     const manque = [...new Set(attendus)].filter((f) => !existsSync(pub(f)));
+    const montres = JSON.parse(readFileSync(page('public/banque/catalogue.json'))).modeles.flatMap((m) => Object.keys(m.fichiers ?? {})).filter((f) => !existsSync(pub(f))); if (montres.length) this.error(`la page banque/ montre des fichiers absents (scripts/banque.sh la refait) : ${montres.join(', ')}`);
     if (manque.length) this.error(`aliments.json attend des fichiers absents de public : ${manque.join(', ')}`);
   },
   // une image d’aperçu qui change prend une nouvelle adresse : les messageries gardent l’ancienne en mémoire
