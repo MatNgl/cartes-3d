@@ -29,6 +29,7 @@ Un bouton en haut des accueils (`src/commun/cuisines.js`) choisit la cuisine : i
 - `donnees.js` : les produits, leurs prix, leurs pièces, et ce qu'on peut retirer. Les identifiants sont ceux de la banque.
 - `themes.js`, `themes.css` : le décor, les couleurs, les lettres et la fiche de chaque style. `passages.js` : sa façon de changer de plat.
 - `style.js` : la page d'un style, la carte (`#burger/motel/<plat>`) et la commande (`#burger/motel/commande`). `panier.js` : un panier par cuisine, partagé par ses styles.
+- Les ingrédients d'un plat livré viennent de sa recette (`aliments.json`). Ce qu'on peut ajouter à un burger vient de `supplements`, dans le même fichier : seuls ceux qui ont un prix dans `PRIX_PLUS` (`donnees.js`) sont proposés, trois au plus par burger. Une pièce se pose à `bas` du pain du dessus + son propre `bas`, et le pain monte de son `epaisseur`.
 - `croquis.js` : les dessins qui tiennent la place des plats que la banque n'a pas encore livrés.
 - `scene3d.js` : la 3D. Elle s'allume **toute seule** pour un plat dès que `prendre.mjs` a mis sa recette dans `aliments.json` avec `dish` égal à son identifiant. Il faut `models/plats/<id>.glb`, et la photo dans `img/face` (burgers, accompagnements, boissons) ou `img/dessus` (galettes, crêpes). Les étages d'un burger viennent de sa recette (`etages`, de bas en haut : `noeud`, `id`, `epaisseur`) : ils servent à « Voir les couches » et à retirer un ingrédient. `epaisseur` est ce dont le dessus descend ; elle ne se mesure pas sur le modèle, où la sauce et le fromage coulent plus bas.
 

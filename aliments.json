@@ -608,8 +608,8 @@
     {
      "noeud": "02_lettuce",
      "id": "lettuce",
-     "bas": 0.0816,
-     "haut": 0.2173,
+     "bas": 0.082,
+     "haut": 0.2194,
      "epaisseur": 0.009
     },
     {
@@ -629,30 +629,30 @@
     {
      "noeud": "05_tomato_slice",
      "id": "tomato_slice",
-     "bas": 0.2781,
-     "haut": 0.3954,
-     "epaisseur": 0.06
+     "bas": 0.2779,
+     "haut": 0.3874,
+     "epaisseur": 0.059
     },
     {
      "noeud": "06_red_onion",
      "id": "red_onion",
-     "bas": 0.3166,
-     "haut": 0.4319,
+     "bas": 0.3151,
+     "haut": 0.4306,
      "epaisseur": 0.015
     },
     {
      "noeud": "07_pickle",
      "id": "pickle",
-     "bas": 0.3526,
-     "haut": 0.433,
-     "epaisseur": 0.031
+     "bas": 0.3565,
+     "haut": 0.4336,
+     "epaisseur": 0.043
     },
     {
      "noeud": "08_bun_haut",
      "id": "bun_haut",
-     "bas": 0.3765,
-     "haut": 0.6551,
-     "epaisseur": 0.278
+     "bas": 0.3884,
+     "haut": 0.6669,
+     "epaisseur": 0.288
     }
    ]
   },
@@ -716,44 +716,742 @@
     {
      "noeud": "02_smash_patty",
      "id": "smash_patty",
-     "bas": 0.1338,
-     "haut": 0.2118,
-     "epaisseur": 0.067
+     "bas": 0.1339,
+     "haut": 0.215,
+     "epaisseur": 0.068
     },
     {
      "noeud": "03_cheddar",
      "id": "cheddar",
-     "bas": 0.1206,
-     "haut": 0.2204,
-     "epaisseur": 0.013
+     "bas": 0.1212,
+     "haut": 0.2284,
+     "epaisseur": 0.015
     },
     {
      "noeud": "04_smash_patty",
      "id": "smash_patty",
-     "bas": 0.2088,
-     "haut": 0.2888,
-     "epaisseur": 0.069
+     "bas": 0.2107,
+     "haut": 0.2899,
+     "epaisseur": 0.07
     },
     {
      "noeud": "05_cheddar",
      "id": "cheddar",
-     "bas": 0.1958,
-     "haut": 0.2993,
-     "epaisseur": 0.014
+     "bas": 0.2029,
+     "haut": 0.2992,
+     "epaisseur": 0.015
     },
     {
      "noeud": "06_pickle",
      "id": "pickle",
-     "bas": 0.2551,
-     "haut": 0.327,
-     "epaisseur": 0.03
+     "bas": 0.2546,
+     "haut": 0.3307,
+     "epaisseur": 0.029
     },
     {
      "noeud": "07_bun_haut",
      "id": "bun_haut",
-     "bas": 0.2807,
-     "haut": 0.5567,
-     "epaisseur": 0.261
+     "bas": 0.284,
+     "haut": 0.5599,
+     "epaisseur": 0.26
+    }
+   ]
+  },
+  "bacon_bbq": {
+   "name": "Bacon BBQ",
+   "dish": "bacon_bbq",
+   "cuisine": "burger",
+   "type": "burger",
+   "ing": [
+    {
+     "id": "bun_sesame",
+     "label": "Pain brioché au sésame",
+     "model": null
+    },
+    {
+     "id": "lettuce",
+     "label": "Salade",
+     "model": null
+    },
+    {
+     "id": "beef_patty",
+     "label": "Steak haché",
+     "model": null
+    },
+    {
+     "id": "cheddar",
+     "label": "Cheddar fondu",
+     "model": null
+    },
+    {
+     "id": "bacon",
+     "label": "Bacon grillé",
+     "model": null
+    },
+    {
+     "id": "fried_onion",
+     "label": "Oignons frits",
+     "model": null
+    },
+    {
+     "id": "sauce_bbq",
+     "label": "Sauce barbecue",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_bun_bas",
+     "id": "bun_bas",
+     "bas": 0,
+     "haut": 0.1268,
+     "epaisseur": 0.123
+    },
+    {
+     "noeud": "01_lettuce",
+     "id": "lettuce",
+     "bas": 0.0768,
+     "haut": 0.1953,
+     "epaisseur": 0.015
+    },
+    {
+     "noeud": "02_beef_patty",
+     "id": "beef_patty",
+     "bas": 0.1434,
+     "haut": 0.2828,
+     "epaisseur": 0.145
+    },
+    {
+     "noeud": "03_cheddar",
+     "id": "cheddar",
+     "bas": 0.1335,
+     "haut": 0.3016,
+     "epaisseur": 0.025
+    },
+    {
+     "noeud": "04_bacon",
+     "id": "bacon",
+     "bas": 0.1828,
+     "haut": 0.4378,
+     "epaisseur": 0.09
+    },
+    {
+     "noeud": "05_fried_onion",
+     "id": "fried_onion",
+     "bas": 0.334,
+     "haut": 0.499,
+     "epaisseur": 0.05
+    },
+    {
+     "noeud": "06_sauce_bbq",
+     "id": "sauce_bbq",
+     "bas": 0.2962,
+     "haut": 0.5016,
+     "epaisseur": 0.015
+    },
+    {
+     "noeud": "07_bun_haut",
+     "id": "bun_haut",
+     "bas": 0.4256,
+     "haut": 0.7033,
+     "epaisseur": 0.288
+    }
+   ]
+  },
+  "crispy_chicken": {
+   "name": "Crispy Chicken",
+   "dish": "crispy_chicken",
+   "cuisine": "burger",
+   "type": "burger",
+   "ing": [
+    {
+     "id": "bun_potato",
+     "label": "Pain à la pomme de terre",
+     "model": null
+    },
+    {
+     "id": "sauce_mayo",
+     "label": "Mayonnaise",
+     "model": null
+    },
+    {
+     "id": "lettuce",
+     "label": "Salade",
+     "model": null
+    },
+    {
+     "id": "fried_chicken",
+     "label": "Poulet pané",
+     "model": null
+    },
+    {
+     "id": "pickle",
+     "label": "Cornichon",
+     "model": null
+    },
+    {
+     "id": "tomato_slice",
+     "label": "Tomate",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_bun_bas",
+     "id": "bun_bas",
+     "bas": 0,
+     "haut": 0.1265,
+     "epaisseur": 0.123
+    },
+    {
+     "noeud": "01_sauce_mayo",
+     "id": "sauce_mayo",
+     "bas": 0.0072,
+     "haut": 0.1634,
+     "epaisseur": 0.013
+    },
+    {
+     "noeud": "02_lettuce",
+     "id": "lettuce",
+     "bas": 0.0799,
+     "haut": 0.2186,
+     "epaisseur": 0.015
+    },
+    {
+     "noeud": "03_fried_chicken",
+     "id": "fried_chicken",
+     "bas": 0.1545,
+     "haut": 0.3387,
+     "epaisseur": 0.148
+    },
+    {
+     "noeud": "04_pickle",
+     "id": "pickle",
+     "bas": 0.2559,
+     "haut": 0.344,
+     "epaisseur": 0.03
+    },
+    {
+     "noeud": "05_tomato_slice",
+     "id": "tomato_slice",
+     "bas": 0.2765,
+     "haut": 0.4049,
+     "epaisseur": 0.046
+    },
+    {
+     "noeud": "06_bun_haut",
+     "id": "bun_haut",
+     "bas": 0.3571,
+     "haut": 0.6322,
+     "epaisseur": 0.26
+    }
+   ]
+  },
+  "montagnard": {
+   "name": "Montagnard",
+   "dish": "montagnard",
+   "cuisine": "burger",
+   "type": "burger",
+   "ing": [
+    {
+     "id": "bun_sesame",
+     "label": "Pain brioché au sésame",
+     "model": null
+    },
+    {
+     "id": "lettuce",
+     "label": "Salade",
+     "model": null
+    },
+    {
+     "id": "beef_patty",
+     "label": "Steak haché",
+     "model": null
+    },
+    {
+     "id": "raclette",
+     "label": "Raclette",
+     "model": null
+    },
+    {
+     "id": "bacon",
+     "label": "Bacon grillé",
+     "model": null
+    },
+    {
+     "id": "fried_onion",
+     "label": "Oignons frits",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_bun_bas",
+     "id": "bun_bas",
+     "bas": 0,
+     "haut": 0.1264,
+     "epaisseur": 0.123
+    },
+    {
+     "noeud": "01_lettuce",
+     "id": "lettuce",
+     "bas": 0.0737,
+     "haut": 0.1997,
+     "epaisseur": 0.015
+    },
+    {
+     "noeud": "02_beef_patty",
+     "id": "beef_patty",
+     "bas": 0.1432,
+     "haut": 0.2826,
+     "epaisseur": 0.145
+    },
+    {
+     "noeud": "03_raclette",
+     "id": "raclette",
+     "bas": 0.1319,
+     "haut": 0.303,
+     "epaisseur": 0.03
+    },
+    {
+     "noeud": "04_bacon",
+     "id": "bacon",
+     "bas": 0.1794,
+     "haut": 0.5006,
+     "epaisseur": 0.09
+    },
+    {
+     "noeud": "05_fried_onion",
+     "id": "fried_onion",
+     "bas": 0.2729,
+     "haut": 0.499,
+     "epaisseur": 0.023
+    },
+    {
+     "noeud": "06_bun_haut",
+     "id": "bun_haut",
+     "bas": 0.3837,
+     "haut": 0.6636,
+     "epaisseur": 0.288
+    }
+   ]
+  },
+  "veggie": {
+   "name": "Veggie",
+   "dish": "veggie",
+   "cuisine": "burger",
+   "type": "burger",
+   "ing": [
+    {
+     "id": "bun_potato",
+     "label": "Pain à la pomme de terre",
+     "model": null
+    },
+    {
+     "id": "sauce_burger",
+     "label": "Sauce burger",
+     "model": null
+    },
+    {
+     "id": "lettuce",
+     "label": "Salade",
+     "model": null
+    },
+    {
+     "id": "veggie_patty",
+     "label": "Galette de légumes",
+     "model": null
+    },
+    {
+     "id": "cheddar",
+     "label": "Cheddar fondu",
+     "model": null
+    },
+    {
+     "id": "tomato_slice",
+     "label": "Tomate",
+     "model": null
+    },
+    {
+     "id": "red_onion",
+     "label": "Oignon rouge",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_bun_bas",
+     "id": "bun_bas",
+     "bas": 0,
+     "haut": 0.1265,
+     "epaisseur": 0.123
+    },
+    {
+     "noeud": "01_sauce_burger",
+     "id": "sauce_burger",
+     "bas": 0.0069,
+     "haut": 0.1633,
+     "epaisseur": 0.013
+    },
+    {
+     "noeud": "02_lettuce",
+     "id": "lettuce",
+     "bas": 0.0792,
+     "haut": 0.2175,
+     "epaisseur": 0.012
+    },
+    {
+     "noeud": "03_veggie_patty",
+     "id": "veggie_patty",
+     "bas": 0.1527,
+     "haut": 0.268,
+     "epaisseur": 0.111
+    },
+    {
+     "noeud": "04_cheddar",
+     "id": "cheddar",
+     "bas": 0.1423,
+     "haut": 0.2795,
+     "epaisseur": 0.018
+    },
+    {
+     "noeud": "05_tomato_slice",
+     "id": "tomato_slice",
+     "bas": 0.2434,
+     "haut": 0.356,
+     "epaisseur": 0.055
+    },
+    {
+     "noeud": "06_red_onion",
+     "id": "red_onion",
+     "bas": 0.2929,
+     "haut": 0.4023,
+     "epaisseur": 0.013
+    },
+    {
+     "noeud": "07_bun_haut",
+     "id": "bun_haut",
+     "bas": 0.3164,
+     "haut": 0.5917,
+     "epaisseur": 0.26
+    }
+   ]
+  },
+  "complete": {
+   "name": "La Complète",
+   "dish": "complete",
+   "cuisine": "galette",
+   "type": "galette",
+   "ing": [
+    {
+     "id": "ham",
+     "label": "Jambon blanc",
+     "model": null
+    },
+    {
+     "id": "emmental",
+     "label": "Emmental",
+     "model": null
+    },
+    {
+     "id": "egg",
+     "label": "Œuf miroir",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_galette",
+     "id": "galette",
+     "bas": 0,
+     "haut": 0.1073,
+     "epaisseur": 0.009
+    },
+    {
+     "noeud": "01_ham",
+     "id": "ham",
+     "bas": 0.0122,
+     "haut": 0.0574,
+     "epaisseur": 0.008
+    },
+    {
+     "noeud": "02_emmental",
+     "id": "emmental",
+     "bas": 0.0108,
+     "haut": 0.0659,
+     "epaisseur": 0.019
+    },
+    {
+     "noeud": "03_egg",
+     "id": "egg",
+     "bas": 0.0108,
+     "haut": 0.1221,
+     "epaisseur": 0.057
+    }
+   ]
+  },
+  "savoyarde": {
+   "name": "La Savoyarde",
+   "dish": "savoyarde",
+   "cuisine": "galette",
+   "type": "galette",
+   "ing": [
+    {
+     "id": "potato",
+     "label": "Pommes de terre",
+     "model": null
+    },
+    {
+     "id": "mushroom",
+     "label": "Champignons",
+     "model": null
+    },
+    {
+     "id": "lardons",
+     "label": "Lardons",
+     "model": null
+    },
+    {
+     "id": "raclette",
+     "label": "Raclette",
+     "model": null
+    },
+    {
+     "id": "egg",
+     "label": "Œuf miroir",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_galette",
+     "id": "galette",
+     "bas": 0,
+     "haut": 0.1051,
+     "epaisseur": 0.009
+    },
+    {
+     "noeud": "01_potato",
+     "id": "potato",
+     "bas": 0.009,
+     "haut": 0.1113,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "02_mushroom",
+     "id": "mushroom",
+     "bas": 0.0154,
+     "haut": 0.1322,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "03_lardons",
+     "id": "lardons",
+     "bas": 0.0083,
+     "haut": 0.174,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "04_raclette",
+     "id": "raclette",
+     "bas": 0.0095,
+     "haut": 0.1157,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "05_egg",
+     "id": "egg",
+     "bas": 0.067,
+     "haut": 0.1357,
+     "epaisseur": 0
+    }
+   ]
+  },
+  "poulet_champignons": {
+   "name": "Poulet champignons",
+   "dish": "poulet_champignons",
+   "cuisine": "galette",
+   "type": "galette",
+   "ing": [
+    {
+     "id": "chicken",
+     "label": "Poulet effiloché",
+     "model": null
+    },
+    {
+     "id": "mushroom",
+     "label": "Champignons",
+     "model": null
+    },
+    {
+     "id": "emmental",
+     "label": "Emmental",
+     "model": null
+    },
+    {
+     "id": "egg",
+     "label": "Œuf miroir",
+     "model": null
+    },
+    {
+     "id": "cream",
+     "label": "Crème fraîche",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_galette",
+     "id": "galette",
+     "bas": 0,
+     "haut": 0.112,
+     "epaisseur": 0.009
+    },
+    {
+     "noeud": "01_chicken",
+     "id": "chicken",
+     "bas": 0.0052,
+     "haut": 0.1502,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "02_mushroom",
+     "id": "mushroom",
+     "bas": 0.0085,
+     "haut": 0.1126,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "03_emmental",
+     "id": "emmental",
+     "bas": 0.0103,
+     "haut": 0.1444,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "04_egg",
+     "id": "egg",
+     "bas": 0.0529,
+     "haut": 0.1208,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "05_cream",
+     "id": "cream",
+     "bas": 0.0311,
+     "haut": 0.1465,
+     "epaisseur": 0
+    }
+   ]
+  },
+  "choco_noisette": {
+   "name": "Chocolat noisette",
+   "dish": "choco_noisette",
+   "cuisine": "galette",
+   "type": "crepe",
+   "ing": [
+    {
+     "id": "chocolate",
+     "label": "Chocolat noisette",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_crepe",
+     "id": "crepe",
+     "bas": 0,
+     "haut": 0.1179,
+     "epaisseur": 0.08
+    },
+    {
+     "noeud": "01_chocolate",
+     "id": "chocolate",
+     "bas": 0.0519,
+     "haut": 0.114,
+     "epaisseur": 0.013
+    }
+   ]
+  },
+  "choco_banane": {
+   "name": "Chocolat banane",
+   "dish": "choco_banane",
+   "cuisine": "galette",
+   "type": "crepe",
+   "ing": [
+    {
+     "id": "chocolate",
+     "label": "Chocolat noisette",
+     "model": null
+    },
+    {
+     "id": "banana",
+     "label": "Banane",
+     "model": null
+    },
+    {
+     "id": "chocolate",
+     "label": "Chocolat noisette",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_crepe",
+     "id": "crepe",
+     "bas": 0,
+     "haut": 0.1078,
+     "epaisseur": 0.08
+    },
+    {
+     "noeud": "01_chocolate",
+     "id": "chocolate",
+     "bas": 0.0513,
+     "haut": 0.1026,
+     "epaisseur": 0.01
+    },
+    {
+     "noeud": "02_banana",
+     "id": "banana",
+     "bas": 0.0576,
+     "haut": 0.2274,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "03_chocolate",
+     "id": "chocolate",
+     "bas": 0.0525,
+     "haut": 0.2293,
+     "epaisseur": 0.008
+    }
+   ]
+  },
+  "caramel": {
+   "name": "Caramel beurre salé",
+   "dish": "caramel",
+   "cuisine": "galette",
+   "type": "crepe",
+   "ing": [
+    {
+     "id": "caramel",
+     "label": "Caramel au beurre salé",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_crepe",
+     "id": "crepe",
+     "bas": 0,
+     "haut": 0.1049,
+     "epaisseur": 0.08
+    },
+    {
+     "noeud": "01_caramel",
+     "id": "caramel",
+     "bas": 0.0485,
+     "haut": 0.1071,
+     "epaisseur": 0.015
     }
    ]
   }
@@ -934,9 +1632,462 @@
     "label": "Basilic frais",
     "model": "basil"
    }
+  ],
+  "classic_cheese": [
+   {
+    "id": "bacon",
+    "label": "Bacon grillé",
+    "model": "bacon",
+    "epaisseur": 0.08,
+    "bas": -0.008
+   },
+   {
+    "id": "egg",
+    "label": "Œuf miroir",
+    "model": "egg",
+    "epaisseur": 0.066,
+    "bas": -0.054
+   },
+   {
+    "id": "raclette",
+    "label": "Raclette",
+    "model": "raclette",
+    "epaisseur": 0.034,
+    "bas": -0.12
+   },
+   {
+    "id": "avocado",
+    "label": "Avocat",
+    "model": "avocado",
+    "epaisseur": 0.043,
+    "bas": 0
+   },
+   {
+    "id": "mushroom",
+    "label": "Champignons",
+    "model": "mushroom",
+    "epaisseur": 0.026,
+    "bas": -0.005
+   },
+   {
+    "id": "onion_confit",
+    "label": "Oignons confits",
+    "model": "onion_confit",
+    "epaisseur": 0.029,
+    "bas": -0.008
+   },
+   {
+    "id": "fried_onion",
+    "label": "Oignons frits",
+    "model": "fried_onion",
+    "epaisseur": 0.058,
+    "bas": -0.004
+   },
+   {
+    "id": "jalapeno",
+    "label": "Piment jalapeño",
+    "model": "jalapeno",
+    "epaisseur": 0.016,
+    "bas": -0.004
+   },
+   {
+    "id": "smash_patty",
+    "label": "Steak smashé",
+    "model": "smash_patty",
+    "epaisseur": 0.068,
+    "bas": 0
+   }
+  ],
+  "double_smash": [
+   {
+    "id": "bacon",
+    "label": "Bacon grillé",
+    "model": "bacon",
+    "epaisseur": 0.08,
+    "bas": -0.008
+   },
+   {
+    "id": "egg",
+    "label": "Œuf miroir",
+    "model": "egg",
+    "epaisseur": 0.066,
+    "bas": -0.054
+   },
+   {
+    "id": "raclette",
+    "label": "Raclette",
+    "model": "raclette",
+    "epaisseur": 0.034,
+    "bas": -0.12
+   },
+   {
+    "id": "avocado",
+    "label": "Avocat",
+    "model": "avocado",
+    "epaisseur": 0.043,
+    "bas": 0
+   },
+   {
+    "id": "mushroom",
+    "label": "Champignons",
+    "model": "mushroom",
+    "epaisseur": 0.026,
+    "bas": -0.005
+   },
+   {
+    "id": "onion_confit",
+    "label": "Oignons confits",
+    "model": "onion_confit",
+    "epaisseur": 0.029,
+    "bas": -0.008
+   },
+   {
+    "id": "fried_onion",
+    "label": "Oignons frits",
+    "model": "fried_onion",
+    "epaisseur": 0.058,
+    "bas": -0.004
+   },
+   {
+    "id": "tomato_slice",
+    "label": "Tomate",
+    "model": "tomato_slice",
+    "epaisseur": 0.049,
+    "bas": -0.001
+   },
+   {
+    "id": "red_onion",
+    "label": "Oignon rouge",
+    "model": "red_onion",
+    "epaisseur": 0.016,
+    "bas": 0
+   },
+   {
+    "id": "jalapeno",
+    "label": "Piment jalapeño",
+    "model": "jalapeno",
+    "epaisseur": 0.016,
+    "bas": -0.004
+   },
+   {
+    "id": "beef_patty",
+    "label": "Steak haché",
+    "model": "beef_patty",
+    "epaisseur": 0.136,
+    "bas": 0
+   }
+  ],
+  "bacon_bbq": [
+   {
+    "id": "egg",
+    "label": "Œuf miroir",
+    "model": "egg",
+    "epaisseur": 0.066,
+    "bas": -0.054
+   },
+   {
+    "id": "raclette",
+    "label": "Raclette",
+    "model": "raclette",
+    "epaisseur": 0.034,
+    "bas": -0.12
+   },
+   {
+    "id": "avocado",
+    "label": "Avocat",
+    "model": "avocado",
+    "epaisseur": 0.043,
+    "bas": 0
+   },
+   {
+    "id": "mushroom",
+    "label": "Champignons",
+    "model": "mushroom",
+    "epaisseur": 0.026,
+    "bas": -0.005
+   },
+   {
+    "id": "onion_confit",
+    "label": "Oignons confits",
+    "model": "onion_confit",
+    "epaisseur": 0.029,
+    "bas": -0.008
+   },
+   {
+    "id": "tomato_slice",
+    "label": "Tomate",
+    "model": "tomato_slice",
+    "epaisseur": 0.049,
+    "bas": -0.001
+   },
+   {
+    "id": "red_onion",
+    "label": "Oignon rouge",
+    "model": "red_onion",
+    "epaisseur": 0.016,
+    "bas": 0
+   },
+   {
+    "id": "pickle",
+    "label": "Cornichon",
+    "model": "pickle",
+    "epaisseur": 0.028,
+    "bas": -0.001
+   },
+   {
+    "id": "jalapeno",
+    "label": "Piment jalapeño",
+    "model": "jalapeno",
+    "epaisseur": 0.016,
+    "bas": -0.004
+   },
+   {
+    "id": "smash_patty",
+    "label": "Steak smashé",
+    "model": "smash_patty",
+    "epaisseur": 0.068,
+    "bas": 0
+   }
+  ],
+  "crispy_chicken": [
+   {
+    "id": "bacon",
+    "label": "Bacon grillé",
+    "model": "bacon",
+    "epaisseur": 0.08,
+    "bas": -0.008
+   },
+   {
+    "id": "egg",
+    "label": "Œuf miroir",
+    "model": "egg",
+    "epaisseur": 0.066,
+    "bas": -0.054
+   },
+   {
+    "id": "cheddar",
+    "label": "Cheddar fondu",
+    "model": "cheddar",
+    "epaisseur": 0.034,
+    "bas": -0.12
+   },
+   {
+    "id": "raclette",
+    "label": "Raclette",
+    "model": "raclette",
+    "epaisseur": 0.034,
+    "bas": -0.12
+   },
+   {
+    "id": "avocado",
+    "label": "Avocat",
+    "model": "avocado",
+    "epaisseur": 0.043,
+    "bas": 0
+   },
+   {
+    "id": "mushroom",
+    "label": "Champignons",
+    "model": "mushroom",
+    "epaisseur": 0.026,
+    "bas": -0.005
+   },
+   {
+    "id": "onion_confit",
+    "label": "Oignons confits",
+    "model": "onion_confit",
+    "epaisseur": 0.029,
+    "bas": -0.008
+   },
+   {
+    "id": "fried_onion",
+    "label": "Oignons frits",
+    "model": "fried_onion",
+    "epaisseur": 0.058,
+    "bas": -0.004
+   },
+   {
+    "id": "red_onion",
+    "label": "Oignon rouge",
+    "model": "red_onion",
+    "epaisseur": 0.016,
+    "bas": 0
+   },
+   {
+    "id": "jalapeno",
+    "label": "Piment jalapeño",
+    "model": "jalapeno",
+    "epaisseur": 0.016,
+    "bas": -0.004
+   },
+   {
+    "id": "beef_patty",
+    "label": "Steak haché",
+    "model": "beef_patty",
+    "epaisseur": 0.136,
+    "bas": 0
+   },
+   {
+    "id": "smash_patty",
+    "label": "Steak smashé",
+    "model": "smash_patty",
+    "epaisseur": 0.068,
+    "bas": 0
+   }
+  ],
+  "montagnard": [
+   {
+    "id": "egg",
+    "label": "Œuf miroir",
+    "model": "egg",
+    "epaisseur": 0.066,
+    "bas": -0.054
+   },
+   {
+    "id": "cheddar",
+    "label": "Cheddar fondu",
+    "model": "cheddar",
+    "epaisseur": 0.034,
+    "bas": -0.12
+   },
+   {
+    "id": "avocado",
+    "label": "Avocat",
+    "model": "avocado",
+    "epaisseur": 0.043,
+    "bas": 0
+   },
+   {
+    "id": "mushroom",
+    "label": "Champignons",
+    "model": "mushroom",
+    "epaisseur": 0.026,
+    "bas": -0.005
+   },
+   {
+    "id": "onion_confit",
+    "label": "Oignons confits",
+    "model": "onion_confit",
+    "epaisseur": 0.029,
+    "bas": -0.008
+   },
+   {
+    "id": "tomato_slice",
+    "label": "Tomate",
+    "model": "tomato_slice",
+    "epaisseur": 0.049,
+    "bas": -0.001
+   },
+   {
+    "id": "red_onion",
+    "label": "Oignon rouge",
+    "model": "red_onion",
+    "epaisseur": 0.016,
+    "bas": 0
+   },
+   {
+    "id": "pickle",
+    "label": "Cornichon",
+    "model": "pickle",
+    "epaisseur": 0.028,
+    "bas": -0.001
+   },
+   {
+    "id": "jalapeno",
+    "label": "Piment jalapeño",
+    "model": "jalapeno",
+    "epaisseur": 0.016,
+    "bas": -0.004
+   },
+   {
+    "id": "smash_patty",
+    "label": "Steak smashé",
+    "model": "smash_patty",
+    "epaisseur": 0.068,
+    "bas": 0
+   }
+  ],
+  "veggie": [
+   {
+    "id": "bacon",
+    "label": "Bacon grillé",
+    "model": "bacon",
+    "epaisseur": 0.08,
+    "bas": -0.008
+   },
+   {
+    "id": "egg",
+    "label": "Œuf miroir",
+    "model": "egg",
+    "epaisseur": 0.066,
+    "bas": -0.054
+   },
+   {
+    "id": "raclette",
+    "label": "Raclette",
+    "model": "raclette",
+    "epaisseur": 0.034,
+    "bas": -0.12
+   },
+   {
+    "id": "avocado",
+    "label": "Avocat",
+    "model": "avocado",
+    "epaisseur": 0.043,
+    "bas": 0
+   },
+   {
+    "id": "mushroom",
+    "label": "Champignons",
+    "model": "mushroom",
+    "epaisseur": 0.026,
+    "bas": -0.005
+   },
+   {
+    "id": "onion_confit",
+    "label": "Oignons confits",
+    "model": "onion_confit",
+    "epaisseur": 0.029,
+    "bas": -0.008
+   },
+   {
+    "id": "fried_onion",
+    "label": "Oignons frits",
+    "model": "fried_onion",
+    "epaisseur": 0.058,
+    "bas": -0.004
+   },
+   {
+    "id": "pickle",
+    "label": "Cornichon",
+    "model": "pickle",
+    "epaisseur": 0.028,
+    "bas": -0.001
+   },
+   {
+    "id": "jalapeno",
+    "label": "Piment jalapeño",
+    "model": "jalapeno",
+    "epaisseur": 0.016,
+    "bas": -0.004
+   },
+   {
+    "id": "beef_patty",
+    "label": "Steak haché",
+    "model": "beef_patty",
+    "epaisseur": 0.136,
+    "bas": 0
+   },
+   {
+    "id": "smash_patty",
+    "label": "Steak smashé",
+    "model": "smash_patty",
+    "epaisseur": 0.068,
+    "bas": 0
+   }
   ]
  },
- "version": "2.12.1",
+ "version": "2.15.0",
  "prend": [
   "pizza:margherita",
   "pizza:tonno",
@@ -987,7 +2138,17 @@
   "plat:bruschette",
   "plat:coca_cola",
   "plat:classic_cheese",
-  "plat:double_smash"
+  "plat:double_smash",
+  "plat:bacon_bbq",
+  "plat:crispy_chicken",
+  "plat:montagnard",
+  "plat:veggie",
+  "plat:complete",
+  "plat:savoyarde",
+  "plat:poulet_champignons",
+  "plat:choco_noisette",
+  "plat:choco_banane",
+  "plat:caramel"
  ],
  "fichiers": {
   "models/layouts/margherita.json": "473fdf15",
@@ -1273,15 +2434,73 @@
   "img/coca_cola.webp": "3dd40aa5",
   "img/dessus/coca_cola.webp": "384da489",
   "img/dessus/coca_cola-s.webp": "ef1bf59c",
-  "models/plats/classic_cheese.glb": "bc1daadb",
-  "img/classic_cheese.webp": "ddf191fd",
-  "img/dessus/classic_cheese.webp": "8deebfd2",
-  "img/dessus/classic_cheese-s.webp": "bd7985c8",
-  "img/face/classic_cheese.webp": "4ab6dc30",
-  "models/plats/double_smash.glb": "9b0e490d",
-  "img/double_smash.webp": "63c2128f",
-  "img/dessus/double_smash.webp": "19f3bbad",
-  "img/dessus/double_smash-s.webp": "527e4f5e",
-  "img/face/double_smash.webp": "5140481c"
+  "models/plats/classic_cheese.glb": "f3fa8d48",
+  "img/classic_cheese.webp": "1c18e8c7",
+  "img/dessus/classic_cheese.webp": "2b0e8245",
+  "img/dessus/classic_cheese-s.webp": "9605aad0",
+  "img/face/classic_cheese.webp": "f975a66a",
+  "models/supplements/bacon.glb": "6cac554d",
+  "models/supplements/egg.glb": "08a2e328",
+  "models/supplements/raclette.glb": "3f393162",
+  "models/supplements/avocado.glb": "b0851640",
+  "models/supplements/mushroom.glb": "16d423c0",
+  "models/supplements/onion_confit.glb": "6f3cf017",
+  "models/supplements/fried_onion.glb": "1d6a985e",
+  "models/supplements/jalapeno.glb": "ec08b14b",
+  "models/supplements/smash_patty.glb": "0bca3fef",
+  "models/plats/double_smash.glb": "76aba3bc",
+  "img/double_smash.webp": "d1bff384",
+  "img/dessus/double_smash.webp": "d58af70f",
+  "img/dessus/double_smash-s.webp": "3fe0568c",
+  "img/face/double_smash.webp": "87c6d2e6",
+  "models/supplements/tomato_slice.glb": "a5ee07f6",
+  "models/supplements/red_onion.glb": "bb5fdbb3",
+  "models/supplements/beef_patty.glb": "92a704a9",
+  "models/plats/bacon_bbq.glb": "6468d3dc",
+  "img/bacon_bbq.webp": "62275cb0",
+  "img/dessus/bacon_bbq.webp": "5202f5f3",
+  "img/dessus/bacon_bbq-s.webp": "e948b1f5",
+  "img/face/bacon_bbq.webp": "7509926e",
+  "models/supplements/pickle.glb": "539a9cf9",
+  "models/plats/crispy_chicken.glb": "8282fa10",
+  "img/crispy_chicken.webp": "1e3325da",
+  "img/dessus/crispy_chicken.webp": "082c09fd",
+  "img/dessus/crispy_chicken-s.webp": "33bb7e50",
+  "img/face/crispy_chicken.webp": "20c748a3",
+  "models/supplements/cheddar.glb": "6382efa3",
+  "models/plats/montagnard.glb": "fb8e9368",
+  "img/montagnard.webp": "5542f9e8",
+  "img/dessus/montagnard.webp": "e014d17f",
+  "img/dessus/montagnard-s.webp": "60fa48df",
+  "img/face/montagnard.webp": "9e3e6b29",
+  "models/plats/veggie.glb": "c7365bdc",
+  "img/veggie.webp": "6fea7444",
+  "img/dessus/veggie.webp": "d2e5e861",
+  "img/dessus/veggie-s.webp": "ea20047b",
+  "img/face/veggie.webp": "ef821413",
+  "models/plats/complete.glb": "4fb66130",
+  "img/complete.webp": "17baa2f3",
+  "img/dessus/complete.webp": "bfb436fc",
+  "img/dessus/complete-s.webp": "506c2758",
+  "models/plats/savoyarde.glb": "d74d2a67",
+  "img/savoyarde.webp": "05af6133",
+  "img/dessus/savoyarde.webp": "159061d3",
+  "img/dessus/savoyarde-s.webp": "decee101",
+  "models/plats/poulet_champignons.glb": "213dcc32",
+  "img/poulet_champignons.webp": "3d2fb386",
+  "img/dessus/poulet_champignons.webp": "08463515",
+  "img/dessus/poulet_champignons-s.webp": "cb05f47f",
+  "models/plats/choco_noisette.glb": "c058c067",
+  "img/choco_noisette.webp": "1a0abfc4",
+  "img/dessus/choco_noisette.webp": "ee3df78e",
+  "img/dessus/choco_noisette-s.webp": "f2c589ee",
+  "models/plats/choco_banane.glb": "e1b7e417",
+  "img/choco_banane.webp": "fb6c3403",
+  "img/dessus/choco_banane.webp": "eba22dd4",
+  "img/dessus/choco_banane-s.webp": "a6908fa1",
+  "models/plats/caramel.glb": "177e17af",
+  "img/caramel.webp": "36a5b90e",
+  "img/dessus/caramel.webp": "47885970",
+  "img/dessus/caramel-s.webp": "96b99e41"
  }
 }

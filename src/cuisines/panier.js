@@ -2,19 +2,20 @@
 // Rien ne quitte l'appareil : c'est un prototype.
 import { fraisDe, LIVRAISON, EMPORTER, MAX } from '../commun/prix.js';
 import { MENTION, RESTO } from '../commun/resto.js';
-import { prix, retirables, trouver, PIECES } from './donnees.js';
+import { ajouts, MAX_PLUS, prix, prixDe, retirables, trouver, PIECES } from './donnees.js';
 const el = (nom, cls = '', dedans = '') => { const e = document.createElement(nom); if (cls) e.className = cls; e.innerHTML = dedans; return e; }, bouton = (cls, mot, fait) => { const b = el('button', cls); b.type = 'button'; b.textContent = mot; b.onclick = fait; return b; };
 export const nombre = (n) => `${n} article${n > 1 ? 's' : ''}`;
-const cle = (l) => [l.id, ...[...l.sans].sort()].join('-');
+const cle = (l) => [l.id, ...[...l.sans].sort(), ...[...l.plus].sort().map((i) => `+${i}`)].join('-');
+const enMots = (L) => L.map((i) => PIECES[i]).join(', ');
 
 export function creerPanier(c, vignette) {
   const CLE = `cartes-3d.panier.${c}`; const lire = () => { let p = null; try { p = JSON.parse(localStorage.getItem(CLE)); } catch { /* illisible : on repart de rien */ }
-    return { service: p?.service === 'emporter' ? 'emporter' : 'livraison', lignes: (Array.isArray(p?.lignes) ? p.lignes : []).filter((l) => l && l.n > 0 && trouver(c, l.id)).map((l) => ({ id: l.id, n: Math.min(MAX, Math.round(l.n)), sans: retirables(trouver(c, l.id)).filter((i) => l.sans?.includes(i)) })) }; };
+    return { service: p?.service === 'emporter' ? 'emporter' : 'livraison', lignes: (Array.isArray(p?.lignes) ? p.lignes : []).filter((l) => l && l.n > 0 && trouver(c, l.id)).map((l) => ({ id: l.id, n: Math.min(MAX, Math.round(l.n)), sans: retirables(trouver(c, l.id)).filter((i) => l.sans?.includes(i)), plus: (Array.isArray(l.plus) ? [...new Set(l.plus)] : []).filter((i) => ajouts(trouver(c, l.id)).some((s) => s.id === i)).slice(0, MAX_PLUS) })) }; };
   let etat = lire(), etape = 'panier', passee = null; const entendre = new Set(), prevenir = () => { entendre.forEach((f) => f()); peindre(); }, change = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch { /* navigation privée */ } prevenir(); };
   addEventListener('storage', (e) => { if (e.key === CLE) { etat = lire(); prevenir(); } }); addEventListener('pageshow', (e) => { if (e.persisted) { etat = lire(); prevenir(); } });
-  const compte = () => etat.lignes.reduce((n, l) => n + l.n, 0), sous = () => etat.lignes.reduce((n, l) => n + trouver(c, l.id).prix * l.n, 0), frais = () => fraisDe(etat.service, sous()), total = () => sous() + frais();
+  const compte = () => etat.lignes.reduce((n, l) => n + l.n, 0), sous = () => etat.lignes.reduce((n, l) => n + prixDe(trouver(c, l.id), l.plus) * l.n, 0), frais = () => fraisDe(etat.service, sous()), total = () => sous() + frais();
   const poser = (k, n) => { etat.lignes = etat.lignes.map((l) => (cle(l) === k ? { ...l, n: Math.min(MAX, n) } : l)).filter((l) => l.n > 0); change(); };
-  function ajouter(id, sans = [], n = 1) { const l = { id, sans: [...sans], n }, deja = etat.lignes.find((x) => cle(x) === cle(l)); if (deja) deja.n = Math.min(MAX, deja.n + n); else etat.lignes.push(l); if (etape === 'confirmee') etape = 'panier'; change(); }
+  function ajouter(id, sans = [], n = 1, plus = []) { const l = { id, sans: [...sans], plus: [...plus], n }, deja = etat.lignes.find((x) => cle(x) === cle(l)); if (deja) deja.n = Math.min(MAX, deja.n + n); else etat.lignes.push(l); if (etape === 'confirmee') etape = 'panier'; change(); }
 
   const d = el('dialog', 'panier'), tete = el('header', '', '<h2></h2>'), corps = el('div', 'panier__corps'), pied = el('footer'); const fermer = () => d.close(), x = bouton('rond', '', fermer); x.setAttribute('aria-label', 'Fermer'); x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   tete.append(x); d.append(tete, corps, pied); d.setAttribute('aria-label', 'Votre panier'); d.onclick = (e) => { if (e.target === d) fermer(); };
@@ -30,7 +31,7 @@ export function creerPanier(c, vignette) {
     if (!n) { h2.textContent = 'Votre panier'; corps.replaceChildren(el('p', 'vide', 'Votre panier est vide. Touchez + à côté d’un plat.')); pied.append(bouton('fort', 'Voir la carte', fermer)); return; }
     if (etape === 'panier') {
       h2.textContent = 'Votre panier'; const L = el('ul', 'lignes');
-      for (const l of etat.lignes) { const p = trouver(c, l.id), k = cle(l), li = el('li', '', `<span class="mini">${vignette(p, l.sans)}</span><div><b></b><small></small><span>${prix(p.prix * l.n)}</span></div>`); li.querySelector('b').textContent = p.nom; const s = li.querySelector('small'); if (l.sans.length) s.textContent = `Sans ${l.sans.map((i) => PIECES[i]).join(', ')}`; else s.remove(); const q = el('div', 'quantite'), m = bouton('', '−', () => poser(k, l.n - 1)), a = bouton('', '+', () => poser(k, l.n + 1)); m.setAttribute('aria-label', l.n > 1 ? `Un ${p.nom} de moins` : `Retirer ${p.nom}`); a.setAttribute('aria-label', `Un ${p.nom} de plus`); a.disabled = l.n >= MAX; q.append(m, el('output', '', String(l.n)), a); li.append(q); L.append(li); }
+      for (const l of etat.lignes) { const p = trouver(c, l.id), k = cle(l), li = el('li', '', `<span class="mini">${vignette(p, l.sans)}</span><div><b></b><small></small><span>${prix(prixDe(p, l.plus) * l.n)}</span></div>`); li.querySelector('b').textContent = p.nom; const s = li.querySelector('small'); const dit = [l.sans.length && `sans ${enMots(l.sans)}`, l.plus.length && `avec ${enMots(l.plus)}`].filter(Boolean).join(', '); if (dit) s.textContent = dit[0].toUpperCase() + dit.slice(1); else s.remove(); const q = el('div', 'quantite'), m = bouton('', '−', () => poser(k, l.n - 1)), a = bouton('', '+', () => poser(k, l.n + 1)); m.setAttribute('aria-label', l.n > 1 ? `Un ${p.nom} de moins` : `Retirer ${p.nom}`); a.setAttribute('aria-label', `Un ${p.nom} de plus`); a.disabled = l.n >= MAX; q.append(m, el('output', '', String(l.n)), a); li.append(q); L.append(li); }
       const reste = LIVRAISON.offerteDes - sous(); corps.replaceChildren(choix(), L); pied.append(...(liv ? [ligne('Livraison', frais() ? prix(frais()) : 'Offerte')] : []), ...(liv && reste > 0 ? [el('p', 'petit', `Encore ${prix(reste)} et la livraison est offerte.`)] : []), ligne('Total', prix(total()), 'total'), bouton('fort', liv ? 'Choisir la livraison' : 'Choisir le retrait', () => { etape = 'coordonnees'; peindre(); })); return;
     }
     h2.textContent = liv ? 'Livraison' : 'À emporter'; const f = el('form'); f.noValidate = true; f.id = 'coordonnees'; const demandes = liv ? ['rue', 'nom', 'tel'] : ['nom', 'tel'];
