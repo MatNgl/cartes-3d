@@ -11,7 +11,7 @@ export const CUISINES = [
 ];
 export const PIECES = { // identifiant dans la banque : nom sur la carte
   bun_sesame: 'pain brioché au sésame', bun_potato: 'pain à la pomme de terre', beef_patty: 'steak haché', smash_patty: 'steak smashé', fried_chicken: 'poulet pané', veggie_patty: 'galette de légumes', cheddar: 'cheddar', raclette: 'raclette', bacon: 'bacon grillé', lettuce: 'salade', tomato_slice: 'tomate', pickle: 'cornichons', red_onion: 'oignon rouge', fried_onion: 'oignons frits', sauce_burger: 'sauce burger', sauce_bbq: 'sauce barbecue', sauce_mayo: 'mayonnaise',
-  egg: 'œuf miroir', ham: 'jambon blanc', emmental: 'emmental', lardons: 'lardons', mushroom: 'champignons', cream: 'crème', goat_cheese: 'chèvre', honey: 'miel', walnut: 'noix', spinach: 'épinards', smoked_salmon: 'saumon fumé', andouille: 'andouille de Guémené', onion_confit: 'oignons confits', butter: 'beurre demi-sel', sugar: 'sucre', caramel: 'caramel au beurre salé', chocolate: 'chocolat noisette', potato: 'pommes de terre', chicken: 'poulet effiloché', avocado: 'avocat', banana: 'banane', lemon: 'citron',
+  egg: 'œuf miroir', ham: 'jambon blanc', emmental: 'emmental', lardons: 'lardons', mushroom: 'champignons', cream: 'crème', goat_cheese: 'chèvre', honey: 'miel', walnut: 'noix', spinach: 'épinards', smoked_salmon: 'saumon fumé', andouille: 'andouille de Guémené', onion_confit: 'oignons confits', butter: 'beurre demi-sel', sugar: 'sucre', caramel: 'caramel au beurre salé', chocolate: 'chocolat noisette', potato: 'pommes de terre', chicken: 'poulet effiloché', avocado: 'avocat', jalapeno: 'piment jalapeño', banana: 'banane', lemon: 'citron',
 };
 /** La banque a livré ce plat : ses ingrédients viennent alors de sa recette. Sinon, ceux écrits plus bas, pour le croquis. */
 export const livre = (p) => recettes[p.id]?.dish === p.id;
@@ -35,7 +35,7 @@ export const prix = (n) => `${Number.isInteger(n) ? n : n.toFixed(2).replace('.'
 const FIXES = ['bun_sesame', 'bun_potato', 'beef_patty', 'smash_patty', 'fried_chicken', 'veggie_patty'];
 export const retirables = (p) => { const L = [...new Set(p.etages ?? p.dedans ?? [])].filter((i) => !FIXES.includes(i)); return p.type === 'crepe' && L.length < 2 ? [] : L; };
 /** Ce qu'on peut ajouter, et à quel prix. La banque en propose d'autres : il suffit de leur donner un prix ici. */
-export const PRIX_PLUS = { bacon: 2, egg: 1.5, cheddar: 1, avocado: 2 };
+export const PRIX_PLUS = { bacon: 2, egg: 1.5, cheddar: 1, raclette: 1.5, avocado: 2, mushroom: 1.5, onion_confit: 1, fried_onion: 1, tomato_slice: 0.5, red_onion: 0.5, pickle: 0.5, jalapeno: 1, smash_patty: 3, beef_patty: 4 };
 export const ajouts = (p) => (p.type === 'burger' && livre(p) ? supplements[p.id] ?? [] : []).filter((s) => PRIX_PLUS[s.id]);
 export const prixDe = (p, plus = []) => p.prix + plus.reduce((n, i) => n + (PRIX_PLUS[i] ?? 0), 0);
 export const produits = (c) => CARTES[c].flatMap((f) => f.produits);

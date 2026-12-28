@@ -673,8 +673,8 @@
     {
      "noeud": "04_raclette",
      "id": "raclette",
-     "bas": 0.0095,
-     "haut": 0.1157,
+     "bas": 0.0087,
+     "haut": 0.1158,
      "epaisseur": 0
     },
     {
@@ -743,7 +743,7 @@
     {
      "noeud": "03_emmental",
      "id": "emmental",
-     "bas": 0.0103,
+     "bas": 0.0094,
      "haut": 0.1444,
      "epaisseur": 0
     },
@@ -801,29 +801,29 @@
     {
      "noeud": "01_mushroom",
      "id": "mushroom",
-     "bas": 0.008,
-     "haut": 0.1229,
+     "bas": 0.0172,
+     "haut": 0.1279,
      "epaisseur": 0
     },
     {
      "noeud": "02_lardons",
      "id": "lardons",
-     "bas": 0.0071,
-     "haut": 0.129,
+     "bas": 0.0155,
+     "haut": 0.1407,
      "epaisseur": 0
     },
     {
      "noeud": "03_emmental",
      "id": "emmental",
      "bas": 0.01,
-     "haut": 0.1147,
+     "haut": 0.1257,
      "epaisseur": 0
     },
     {
      "noeud": "04_cream",
      "id": "cream",
-     "bas": 0.0317,
-     "haut": 0.0778,
+     "bas": 0.0326,
+     "haut": 0.1082,
      "epaisseur": 0
     }
    ]
@@ -866,29 +866,29 @@
     {
      "noeud": "01_onion_confit",
      "id": "onion_confit",
-     "bas": 0.0096,
-     "haut": 0.1076,
+     "bas": 0.0083,
+     "haut": 0.1088,
      "epaisseur": 0
     },
     {
      "noeud": "02_lardons",
      "id": "lardons",
-     "bas": 0.0081,
-     "haut": 0.143,
+     "bas": 0.0071,
+     "haut": 0.128,
      "epaisseur": 0
     },
     {
      "noeud": "03_emmental",
      "id": "emmental",
-     "bas": 0.0087,
-     "haut": 0.1127,
+     "bas": 0.0092,
+     "haut": 0.0932,
      "epaisseur": 0
     },
     {
      "noeud": "04_egg",
      "id": "egg",
-     "bas": 0.0588,
-     "haut": 0.1232,
+     "bas": 0.0549,
+     "haut": 0.1228,
      "epaisseur": 0
     }
    ]
@@ -938,22 +938,22 @@
     {
      "noeud": "02_goat_cheese",
      "id": "goat_cheese",
-     "bas": 0.0099,
-     "haut": 0.1088,
-     "epaisseur": 0
+     "bas": 0.01,
+     "haut": 0.0964,
+     "epaisseur": 0.03
     },
     {
      "noeud": "03_walnut",
      "id": "walnut",
-     "bas": 0.0383,
-     "haut": 0.1379,
+     "bas": 0.0376,
+     "haut": 0.1378,
      "epaisseur": 0
     },
     {
      "noeud": "04_honey",
      "id": "honey",
-     "bas": 0.034,
-     "haut": 0.136,
+     "bas": 0.0328,
+     "haut": 0.1031,
      "epaisseur": 0
     }
    ]
@@ -1056,22 +1056,22 @@
     {
      "noeud": "01_onion_confit",
      "id": "onion_confit",
-     "bas": 0.0181,
-     "haut": 0.101,
+     "bas": 0.0153,
+     "haut": 0.102,
      "epaisseur": 0
     },
     {
      "noeud": "02_andouille",
      "id": "andouille",
-     "bas": 0.005,
-     "haut": 0.0803,
+     "bas": 0.0135,
+     "haut": 0.0906,
      "epaisseur": 0
     },
     {
      "noeud": "03_cream",
      "id": "cream",
-     "bas": 0.0082,
-     "haut": 0.0595,
+     "bas": 0.01,
+     "haut": 0.0734,
      "epaisseur": 0
     }
    ]
@@ -1366,7 +1366,7 @@
    }
   ]
  },
- "version": "2.16.0",
+ "version": "2.17.0",
  "prend": [
   "pizza:margherita",
   "pizza:quattro",
@@ -1622,13 +1622,13 @@
   "models/plats/spritz.glb": "0ed63ca5",
   "models/plats/coca_cola.glb": "dd6279ce",
   "models/plats/complete.glb": "4fb66130",
-  "models/plats/savoyarde.glb": "d74d2a67",
-  "models/plats/poulet_champignons.glb": "213dcc32",
-  "models/plats/forestiere.glb": "07159844",
-  "models/plats/paysanne.glb": "fd3e4c88",
-  "models/plats/chevre_miel.glb": "91cfdeb0",
+  "models/plats/savoyarde.glb": "40852414",
+  "models/plats/poulet_champignons.glb": "cc5f159d",
+  "models/plats/forestiere.glb": "52425484",
+  "models/plats/paysanne.glb": "1586b3b4",
+  "models/plats/chevre_miel.glb": "43a63107",
   "models/plats/oceane.glb": "b59a3284",
-  "models/plats/guemene.glb": "8bdf72a7",
+  "models/plats/guemene.glb": "6c84672a",
   "models/plats/caramel.glb": "177e17af",
   "models/plats/choco_noisette.glb": "c058c067",
   "models/plats/choco_banane.glb": "e1b7e417"
@@ -1858,13 +1858,13 @@
   "models/plats/spritz.glb": "e6a2a19c",
   "models/plats/coca_cola.glb": "1ceea290",
   "models/plats/complete.glb": "b63cdd5c",
-  "models/plats/savoyarde.glb": "b8a94b24",
-  "models/plats/poulet_champignons.glb": "a3d02711",
-  "models/plats/forestiere.glb": "68540ac7",
-  "models/plats/paysanne.glb": "3cce6845",
-  "models/plats/chevre_miel.glb": "0b3fe955",
+  "models/plats/savoyarde.glb": "2923715e",
+  "models/plats/poulet_champignons.glb": "e65f6ebc",
+  "models/plats/forestiere.glb": "7973041a",
+  "models/plats/paysanne.glb": "a66a1473",
+  "models/plats/chevre_miel.glb": "9758b972",
   "models/plats/oceane.glb": "cdfafb24",
-  "models/plats/guemene.glb": "eaf4d5ab",
+  "models/plats/guemene.glb": "42d3a037",
   "models/plats/caramel.glb": "3fbc6a7f",
   "models/plats/choco_noisette.glb": "5fbe3312",
   "models/plats/choco_banane.glb": "2648b376"
