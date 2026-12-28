@@ -70,11 +70,11 @@ const PIZZAS = SITE.map(({ id, ecrits, noms = {}, ...propre }) => {
 /** Les pizzas d'abord : la roue s'ouvre sur elles. Elle tourne en boucle, donc les familles se suivent bien dans l'ordre du repas. */
 const majuscule = (t) => t[0].toUpperCase() + t.slice(1);
 /** Une galette : une assiette, et des ingrédients qu'on peut retirer un par un (les étages de sa recette). */
-const galette = (r) => { const { dish, ing } = recettes[r.id], L = [...new Set(ing.map((i) => i.id))]; return { angle: 0, forme: 'galette', ...r, plat: dish, prix: PRIX[r.id], pose: r.id, garnitures: [], ingredients: L.map((i, k) => (k ? nomDe(i) : majuscule(nomDe(i)))), retirables: L.length > 1 ? L.map((id) => ({ id, nom: nomDe(id) })) : [], supplements: [] }; };
-export const CARTE = (CUISINE === 'galette' ? GALETTES.map(galette) : [...PIZZAS, ...PLATS.map((p) => ({ angle: 0, forme: 'ronde', ...p, plat: recettes[p.id].dish, prix: PRIX[p.id], pose: p.id, garnitures: [], retirables: [], supplements: [] }))]).filter((r) => servi(r.id)); // en démo, le restaurant choisit ses plats
+const galette = (r) => { const { dish, ing } = recettes[r.id], L = [...new Set(ing.map((i) => i.id))]; return { angle: 0, forme: 'galette', ...r, plat: dish, prix: PRIX[r.id], pose: r.id, garnitures: [], ingredients: r.ingredients ?? L.map((i, k) => (k ? nomDe(i) : majuscule(nomDe(i)))), retirables: L.length > 1 && !r.ingredients ? L.map((id) => ({ id, nom: nomDe(id) })) : [], supplements: [] }; };
+export const CARTE = (CUISINE === 'galette' ? GALETTES.filter((r) => recettes[r.id]).map(galette) : [...PIZZAS, ...PLATS.map((p) => ({ angle: 0, forme: 'ronde', ...p, plat: recettes[p.id].dish, prix: PRIX[p.id], pose: p.id, garnitures: [], retirables: [], supplements: [] }))]).filter((r) => servi(r.id)); // en démo, le restaurant choisit ses plats
 export const FAMILLES = (CUISINE === 'galette' ? ORDRE_GALETTES : ORDRE).map(([id, nom]) => ({ id, nom, produits: CARTE.filter((r) => r.famille === id) })).filter((f) => f.produits.length);
 /** Ce que contient un plat, pour les filtres. */
 export const regimeDe = (r) => regime(r.id, recettes[r.id].ing.map((i) => i.id), r.details['Allergènes'] ?? '');
 export const N = CARTE.length;
 export const modulo = (k) => ((k % N) + N) % N;
-export const PLATS_SITE = [...PLATS, ...GALETTES];
+export const PLATS_SITE = [...PLATS, ...GALETTES.filter((r) => recettes[r.id])]; // un produit n'apparaît que lorsque la banque l'a livré

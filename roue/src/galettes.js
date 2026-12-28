@@ -6,6 +6,7 @@ const c = (id, nom, gout, allergenes) => ({ id, nom, famille: 'crepes', details:
 export const GALETTES = [
   g('complete', 'La Complète', 'Franc et doux', 'Lait, œufs'), g('oceane', 'L’Océane', 'Iodé et frais', 'Poisson, lait'), g('forestiere', 'La Forestière', 'Boisé et fondant', 'Lait'), g('chevre_miel', 'Chèvre et miel', 'Doux et corsé', 'Lait, noix'),
   g('savoyarde', 'La Savoyarde', 'Riche et fondant', 'Lait, œufs'), g('paysanne', 'La Paysanne', 'Doux et fumé', 'Lait, œufs'), g('poulet_champignons', 'Poulet champignons', 'Rond et doré', 'Lait, œufs'), g('guemene', 'La Guémené', 'Fumé et corsé', 'Lait'),
-  c('caramel', 'Caramel salé', 'Doux et salé', 'Gluten, lait, œufs'), c('choco_noisette', 'Chocolat noisette', 'Rond et chocolaté', 'Gluten, lait, œufs, noisettes'), c('choco_banane', 'Chocolat banane', 'Doux et fruité', 'Gluten, lait, œufs, noisettes'),
+  c('caramel', 'Caramel salé', 'Doux et salé', 'Gluten, lait, œufs'), c('choco_noisette', 'Chocolat noisette', 'Rond et chocolaté', 'Gluten, lait, œufs, noisettes'), c('choco_banane', 'Chocolat banane', 'Doux et fruité', 'Gluten, lait, œufs, noisettes'), c('beurre_sucre', 'Beurre sucre', 'Simple et doré', 'Gluten, lait, œufs'),
+  { id: 'cidre', nom: 'Bolée de cidre', famille: 'boire', ingredients: ['Cidre brut fermier', '25 cl'], details: { 'Goût': 'Sec et fruité', 'Portion': '25 cl', 'Servi': 'Bien frais', 'Allergènes': 'Sulfites, alcool' } },
 ];
-export const ORDRE_GALETTES = [['galettes', 'Galettes'], ['crepes', 'Crêpes']];
+export const ORDRE_GALETTES = [['galettes', 'Galettes'], ['crepes', 'Crêpes'], ['boire', 'À boire']];

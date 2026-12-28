@@ -16,18 +16,18 @@ export const PIECES = { // identifiant dans la banque : nom sur la carte
 };
 /** La banque a livré ce plat : ses ingrédients viennent de sa recette. */
 export const livre = (p) => recettes[p.id]?.dish === p.id;
-const b = (id, nom, prix) => ({ id, nom, prix, type: 'burger', etages: recettes[id]?.ing.map((i) => i.id) ?? [] }), s = (id, nom, prix, texte) => ({ id, nom, prix, type: 'simple', texte });
+const b = (id, nom, prix) => ({ id, nom, prix, type: 'burger', etages: recettes[id]?.ing.map((i) => i.id) ?? [] }), s = (id, nom, prix, texte, allergenes = '') => ({ id, nom, prix, type: 'simple', texte, allergenes });
 const TOUTE = {
   burger: [
     { nom: 'Burgers', produits: [b('classic_cheese', 'Classic Cheese', 12.5), b('double_smash', 'Double Smash', 14), b('bacon_bbq', 'Bacon BBQ', 14.5), b('crispy_chicken', 'Crispy Chicken', 13.5), b('montagnard', 'Montagnard', 15), b('veggie', 'Veggie', 13)] },
-    { nom: 'À côté', produits: [s('fries', 'Frites maison', 4.5, 'Coupées et cuites deux fois sur place'), s('onion_rings', 'Onion rings', 5, 'Six rondelles d’oignon panées')] },
-    { nom: 'Sucré', produits: [s('cookie', 'Cookie', 4, 'Pépites de chocolat, fleur de sel'), s('milkshake', 'Milkshake vanille', 6.5, 'Glace vanille, lait entier, chantilly')] }],
+    { nom: 'À côté', produits: [s('fries', 'Frites maison', 4.5, 'Coupées et cuites deux fois sur place'), s('onion_rings', 'Onion rings', 5, 'Six rondelles d’oignon panées', 'gluten, lait, œufs')] },
+    { nom: 'Sucré', produits: [s('cookie', 'Cookie', 4, 'Pépites de chocolat, fleur de sel', 'gluten, lait, œufs'), s('milkshake', 'Milkshake vanille', 6.5, 'Glace vanille, lait entier, chantilly', 'lait')] }],
 };
 /** La carte telle qu'on la montre : les familles qui ont au moins un produit livré. */
 export const CARTES = Object.fromEntries(Object.entries(TOUTE).map(([c, F]) => [c, F.map((f) => ({ ...f, produits: f.produits.filter(livre) })).filter((f) => f.produits.length)]));
 /** Les allergènes de chaque pièce, tels qu'un restaurant les écrirait (à vérifier par lui). Pour les filtres de la carte. */
 const ALLERGENES = { bun_sesame: 'gluten, sésame, lait, œufs', bun_potato: 'gluten, lait, œufs', sauce_burger: 'œufs, moutarde', sauce_mayo: 'œufs, moutarde', cheddar: 'lait', raclette: 'lait', fried_chicken: 'gluten, œufs', veggie_patty: 'gluten', fried_onion: 'gluten' };
-export const regimeDe = (p) => regime(p.id, p.etages ?? [], (p.etages ?? []).map((i) => ALLERGENES[i] ?? '').join(', '));
+export const regimeDe = (p) => regime(p.id, p.etages ?? [], p.allergenes ?? p.etages.map((i) => ALLERGENES[i] ?? '').join(', '));
 export const texte = (p) => { const l = p.etages?.map((i) => PIECES[i]); if (!l) return p.texte; const t = [...new Set(l)].join(', '); return t[0].toUpperCase() + t.slice(1); };
 export const prix = (n) => `${Number.isInteger(n) ? n : n.toFixed(2).replace('.', ',')}\u00a0€`;
 /** Ce qu'on peut retirer d'un produit : tout, sauf le pain et ce qui fait le burger. */

@@ -1,7 +1,7 @@
 // Les six styles des galettes, pour La roue et Vue de haut. Chacun est un lieu vu d'en haut, avec une vraie matière : la mer, le lin, le tricot, le sable, le bois peint, le drapeau.
 // L'assiette et ce qui est dessous sont dans vaisselle.js. tons : [accent, fond, second], par produit.
 import { GESTES, fiche, rangee, scene } from '../commun.js';
-const IDS = ['complete', 'oceane', 'forestiere', 'chevre_miel', 'savoyarde', 'paysanne', 'poulet_champignons', 'guemene', 'caramel', 'choco_noisette', 'choco_banane'];
+const IDS = ['complete', 'oceane', 'forestiere', 'chevre_miel', 'savoyarde', 'paysanne', 'poulet_champignons', 'guemene', 'caramel', 'choco_noisette', 'choco_banane', 'beurre_sucre', 'cidre'];
 const tons = (L) => Object.fromEntries(IDS.map((id, i) => [id, L[i % L.length]]));
 /** Plus petite qu'une pizza : on voit toute l'assiette, et un morceau des voisines de chaque côté. */
 const composer = (lettres) => function (W, H) {
