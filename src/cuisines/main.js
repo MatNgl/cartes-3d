@@ -10,6 +10,7 @@ import { CUISINES } from './donnees.js';
 import { bol } from './croquis.js';
 import { creerLieu, creerPlat, creerStyle } from './style.js';
 import { THEMES } from './themes.js';
+import { adresser, ecouter, entrer } from '../commun/apercus.js';
 
 const app = document.getElementById('app'), el = (n, cls = '', dedans = '') => { const e = document.createElement(n); if (cls) e.className = cls; e.innerHTML = dedans; return e; };
 let style = null, ou = '', redire = () => {}, bandes = new Map(), depuis = null, defile = 0; const champ = creerNom(() => redire());
@@ -28,7 +29,7 @@ const ranger = () => { for (const b of bandes.values()) if (b.a.isConnected) b.p
 function poke() { const page = el('div', 'page'); document.title = 'Poké | Cartes 3D'; page.append(barre('poke'), el('main', 'bientot', `${bol}<h1>Le poké arrive</h1><p>Un bol à composer soi-même, ingrédient par ingrédient. Il vient après les burgers et les galettes.</p>`)); app.append(page); }
 async function router() {
   if (location.hash.startsWith('#galette')) return location.replace(`roue/galettes.html${location.search}`); // les galettes ont leurs propres pages
-  const [c, t, x, y] = location.hash.slice(1).split('/'), th = THEMES[c]?.find((s) => s.id === t), vente = x === 'commande', d = depuis; depuis = null;
+  const [c, t, x, y] = location.hash.slice(1).split('/'), th = THEMES[c]?.find((s) => s.id === t), vente = x === 'commande', d = depuis; depuis = null; adresser('burger', th?.id, import.meta.env.PROD);
   if (th) {
     if (ou !== `${c}/${t}`) { style?.jeter(); const accueils = app.querySelectorAll('.page'); style = creerStyle(c, th); app.append(style.el); ou = `${c}/${t}`; await th.police().catch(() => {}); if (ou !== `${c}/${t}`) return; style.aller({ vente, id: vente ? y : x, depuis: d }); setTimeout(() => accueils.forEach((p) => p.remove()), d ? 800 : 0); } else style.aller({ vente, id: vente ? y : x });
     return;
@@ -36,4 +37,7 @@ async function router() {
   const s = style, v = ou.split('/')[1]; style = null; ou = ''; app.querySelectorAll('.page').forEach((p) => p.remove()); if (c === 'poke') { s?.jeter(); return poke(); } accueil(THEMES[c] ? c : 'burger', t === 'commande');
   if (s) { const b = bandes.get(v), r = b?.a.getBoundingClientRect(); if (r && s.burger === THEMES.burger.find((q) => q.id === v).vitrine) await s.sortir(r, { ...b.m, cx: b.m.cx + r.left, cy: b.m.cy + r.top }); else await s.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220 }).finished.catch(() => {}); s.jeter(); }
 }
-addEventListener('keydown', (e) => style?.touche(e)); addEventListener('hashchange', router); window.__burger = { get style() { return style; }, THEMES }; router();
+addEventListener('keydown', (e) => style?.touche(e)); document.addEventListener('gesturestart', (e) => e.preventDefault()); // deux doigts : on approche le burger, pas la page
+ ecouter(router); entrer(); window.__burger = { get style() { return style; }, THEMES,
+  /** Pour les images d'aperçu (scripts/apercus.cjs) : un burger à la place m, dans le décor d'un style, avec son nom ou sans. */
+  composer(id, m, burger, nom) { const t = THEMES.burger.find((x) => x.id === id), e = el('div', 'compo'), l = creerLieu(t), p = creerPlat(t, burger ?? t.vitrine); e.dataset.style = id; Object.assign(e.style, { position: 'fixed', inset: 0, zIndex: 99 }); e.append(l.el, p.el); if (nom) { const n = el('span', 'enseigne'); n.textContent = t.nom; e.append(n); } l.placer(m, true); p.placer(m); document.body.append(e); return Promise.all([p.pret, ...[...e.querySelectorAll('img')].map((i) => i.decode())]).then(() => {}); } }; router();

@@ -30,13 +30,17 @@ Un bouton en haut des accueils (`src/commun/cuisines.js`) choisit la cuisine : i
 
 **Toute la carte** : dans La roue, glisser vers le haut (ou le bouton « Carte ») fait monter la liste des plats (`src/commun/menu.js`) : c'est la fiche elle-même qui se lève (`socle`), et la carte ouverte garde le doigt pour elle ; en choisir un le fait grandir jusqu'au centre (`roue/src/envol.js`). Dans Vue de haut, le même geste ramène à la liste.
 
+**Les filtres** (végétarien, sans porc, sans gluten…) sont dans `src/commun/filtres.js`, dans la carte de La roue et des burgers, et derrière le bouton « Filtrer » de Vue de haut. Ce que contient chaque plat vient de `src/commun/regimes.js`, à partir des ingrédients et des allergènes écrits sur la carte. Un nouvel ingrédient qui est une viande ou un poisson doit y être ajouté.
+
+**Les liens partagés** : une messagerie ne lit que l'adresse avant le `#`. Chaque style a donc sa page, `burger-motel.html`, `roue/galettes-phare.html`…, écrite à la construction (`scripts/variantes.js`) avec le titre, le texte et l'image de `src/commun/apercus.js`. Le site met la bonne adresse dans la barre du navigateur. Refaire les images : `node scripts/apercus.cjs <port du site> <port de la roue> [burger|galette|pizza]`.
+
 **Les burgers**, dans `src/cuisines/`. Le décor, la photo et la 3D ont une seule caméra (`monde.js`) : ils se superposent, et restent collés quand on ouvre un style depuis l'accueil.
 
 - `donnees.js` : la carte, les prix, les suppléments. Un produit n'apparaît que lorsque la banque l'a livré (`prendre.mjs` a mis sa recette dans `aliments.json`, avec `dish` égal à son identifiant). Il lui faut `models/plats/<id>.glb`, `img/face/<id>.webp`, puis ses photos de scène (voir plus bas).
 - Les suppléments viennent de `supplements[<burger>]` dans `aliments.json` : leurs mesures changent d'un burger à l'autre. Seuls ceux qui ont un prix dans `PRIX_PLUS` sont proposés, trois au plus. Une pièce se pose à `bas` du pain du dessus + son propre `bas`, et le pain monte de son `epaisseur`.
 - `themes.js`, `themes.css` : pour chaque style, le décor, la lumière, la hauteur du regard, les couleurs et les lettres. `support.js` : l'assiette, le plateau ou la poêle, en relief.
 - `passages.js` : comment on change de burger. « Voir les couches » : `cadrerCouches` (`monde.js`) garde le burger à sa taille et occupe toute la hauteur, la fiche descend.
-- Au doigt : en 3D, tout ce qui est au-dessus de la fiche tourne le burger, même avant qu'elle soit prête (le geste est retenu). On change de burger en glissant sur la fiche.
+- Au doigt : en 3D, tout ce qui est au-dessus de la fiche tourne le burger, même avant qu'elle soit prête (le geste est retenu). On change de burger en glissant sur la fiche. Deux doigts l'approchent.
 - `style.js` : la page d'un style (`#burger/motel/<burger>`), sa commande (`#burger/motel/commande/<burger>`), « Personnaliser » et les gestes. La carte entière est dans `src/commun/menu.js`, partagée avec La roue.
 - `scene3d.js` : la 3D. Les étages viennent de la recette (`etages`, de bas en haut : `noeud`, `id`, `epaisseur`) ; ils servent à « Voir les couches » et à retirer un ingrédient.
 

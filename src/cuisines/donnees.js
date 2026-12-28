@@ -2,6 +2,7 @@
 // Les identifiants sont ceux de la banque. Un produit n'apparaît sur la carte que le jour où elle l'a livré.
 import { recettes, supplements } from '../../aliments.json';
 import { MAX_PLUS } from '../commun/prix.js';
+import { regime } from '../commun/regimes.js';
 export { MAX_PLUS };
 export const CUISINES = [
   { id: 'italien', nom: 'Italienne', etat: 'Onze styles', href: '' },
@@ -24,6 +25,9 @@ const TOUTE = {
 };
 /** La carte telle qu'on la montre : les familles qui ont au moins un produit livré. */
 export const CARTES = Object.fromEntries(Object.entries(TOUTE).map(([c, F]) => [c, F.map((f) => ({ ...f, produits: f.produits.filter(livre) })).filter((f) => f.produits.length)]));
+/** Les allergènes de chaque pièce, tels qu'un restaurant les écrirait (à vérifier par lui). Pour les filtres de la carte. */
+const ALLERGENES = { bun_sesame: 'gluten, sésame, lait, œufs', bun_potato: 'gluten, lait, œufs', sauce_burger: 'œufs, moutarde', sauce_mayo: 'œufs, moutarde', cheddar: 'lait', raclette: 'lait', fried_chicken: 'gluten, œufs', veggie_patty: 'gluten', fried_onion: 'gluten' };
+export const regimeDe = (p) => regime(p.id, p.etages ?? [], (p.etages ?? []).map((i) => ALLERGENES[i] ?? '').join(', '));
 export const texte = (p) => { const l = p.etages?.map((i) => PIECES[i]); if (!l) return p.texte; const t = [...new Set(l)].join(', '); return t[0].toUpperCase() + t.slice(1); };
 export const prix = (n) => `${Number.isInteger(n) ? n : n.toFixed(2).replace('.', ',')}\u00a0€`;
 /** Ce qu'on peut retirer d'un produit : tout, sauf le pain et ce qui fait le burger. */

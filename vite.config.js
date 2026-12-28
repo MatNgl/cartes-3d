@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { variantes } from './scripts/variantes.js';
 
 const page = (f) => resolve(import.meta.dirname, f);
 const pages = { carte: 'index.html', brace: 'brace-viva.html', nerofumo: 'nerofumo.html', corso: 'corso.html', giro: 'giro.html', commande: 'commande.html', cuisine: 'cuisine.html' };
@@ -28,7 +29,7 @@ const banque = {
 // base relative : le site fonctionne sous https://<user>.github.io/<repo>/
 export default defineConfig({
   base: './',
-  plugins: [banque],
+  plugins: [banque, variantes({ noms: ['burger'], pub, base: 'https://matngl.github.io/cartes-3d/' })],
   define: { __IMAGES__: JSON.stringify(images) },
   build: {
     target: 'es2022',

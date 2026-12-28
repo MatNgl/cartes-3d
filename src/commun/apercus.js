@@ -1,0 +1,19 @@
+// Ce qu'on voit quand on envoie un lien par message. Une messagerie ne lit que l'adresse avant le # : chaque style a donc sa page (burger-motel.html, galettes-phare.html…),
+// copie de celle de sa collection avec son titre et son image. La construction les écrit (vite.config.js) ; le site met la bonne dans la barre d'adresse (adresser).
+const PIZZAS = { controra: ['Controra', 'Des cercles de couleur qui ondulent sous la pizza.'], ruzzola: ['Ruzzola', 'Un seul trait, sur fond bleu.'], lido: ['Lido', 'Une plage italienne et ses parasols.'], lume: ['Lume', 'Une pizza dans le noir, une seule lumière.'], nebbia: ['Nebbia', 'Tout en blanc, derrière un verre cannelé.'], tovaglia: ['Tovaglia', 'La nappe à carreaux d’une trattoria.'], flipper: ['Flipper', 'Un diner italien, vinyle et chrome.'] };
+const GALETTES = { phare: ['Phare', 'La mer la nuit, vue du haut du phare.'], faience: ['Faïence', 'Une assiette peinte à la main sur une nappe rayée.'], mariniere: ['Marinière', 'Du tricot bleu et blanc, une assiette à l’ancre.'], dinard: ['Dinard', 'Le sable, l’écume et un parasol rayé.'], port: ['Le Port', 'Le bois peint d’un bateau, usé par le sel.'], gwenn: ['Gwenn ha Du', 'Le noir et blanc du drapeau breton.'] };
+const BURGERS = { diner: ['Flipper', 'Un comptoir de diner américain, une assiette à damier.'], ketchup: ['Ketchup', 'Une affiche de bande dessinée qui éclabousse.'], motel: ['Motel', 'Une table en terrasse, au bord de la route, au coucher du soleil.'], fumoir: ['Fumoir', 'Une poêle en fonte devant les braises.'] };
+/** page : le fichier copié ; prefixe : le nom des copies ; image(id) : dans public ; suite : ce qui suit le nom du style. */
+export const COLLECTIONS = {
+  burger: { page: 'cuisine.html', prefixe: 'burger-', ancre: 'burger/', image: (id) => `partage/burger-${id}.jpg`, suite: 'Les burgers en 3D', styles: BURGERS },
+  roue: { page: 'index.html', prefixe: 'roue-', ancre: '', image: (id) => `img/partage-pizza-${id}.jpg`, suite: 'La carte en 3D', styles: PIZZAS },
+  haut: { page: 'catalogue.html', prefixe: 'catalogue-', ancre: '', image: (id) => `img/partage-pizza-${id}.jpg`, suite: 'La carte vue de haut', styles: PIZZAS },
+  galettes: { page: 'galettes.html', prefixe: 'galettes-', ancre: '', image: (id) => `img/partage-galette-${id}.jpg`, suite: 'Les galettes en 3D', styles: GALETTES },
+  galettesHaut: { page: 'galettes-haut.html', prefixe: 'galettes-haut-', ancre: '', image: (id) => `img/partage-galette-${id}.jpg`, suite: 'Les galettes vues de haut', styles: GALETTES },
+};
+/** L'adresse du style ouvert, ou celle de la collection. Le dossier ne change pas : rien n'est rechargé. En développement, ces pages n'existent pas. */
+export function adresser(c, id, prod) { if (!prod) return; const { page, prefixe, styles } = COLLECTIONS[c], f = styles[id] ? `${prefixe}${id}.html` : page === 'index.html' ? './' : page, u = new URL(f, location.href); if (u.pathname !== location.pathname) history.replaceState(history.state, '', `${u.pathname}${location.search}${location.hash}`); }
+/** Arrivé par la page d'un style sans son # : on l'ouvre quand même. À appeler une fois, avant de lire l'adresse. */
+export function entrer() { const d = document.documentElement.dataset.depart; delete document.documentElement.dataset.depart; if (d && !location.hash) history.replaceState(history.state, '', `${location.pathname}${location.search}#${d}`); }
+/** Le bouton « précédent » du navigateur entre deux pages de style : certains navigateurs n'annoncent alors pas de changement de #. On attend un instant, et on relit l'adresse s'ils se taisent. */
+export function ecouter(router) { let n = 0; addEventListener('hashchange', () => { n++; router(); }); addEventListener('popstate', () => { const avant = n; setTimeout(() => { if (avant === n) router(); }, 30); }); }

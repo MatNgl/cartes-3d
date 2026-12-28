@@ -2,13 +2,16 @@
 import './style.css';
 import './boutique.css';
 import './galettes.css';
-import { CARTE, FAMILLES } from './carte.js';
+import { CARTE, FAMILLES, regimeDe } from './carte.js';
+import { creerFiltres } from '../../src/commun/filtres.js';
 import { creerFamilles, placeEnseigne } from './familles.js';
 import { ajuster, nomDe } from '../../src/commun/resto.js';
 import { STYLES } from './styles/index.js';
 import { prixEcrit, listeEcrite } from './texte.js';
 import { peindreHaut } from './haut.js';
 import { assiette } from './assiettes.js';
+import { CUISINE } from './cuisine.js';
+import { adresser, ecouter, entrer } from '../../src/commun/apercus.js';
 import { envoler, garnir } from './envol.js';
 import { creerSommaire, teindre, PAGE, IMG } from './sommaire.js';
 import { creerPanier } from './panier.js';
@@ -47,13 +50,19 @@ function etaler(s) {
     const f = nouveau('div', 'fiche'); f.append(nouveau('h2', 'titre', r.nom), nouveau('p', 'cout chiffre', prixEcrit(r.prix)), nouveau('p', 'avec', listeEcrite(r)));
     const plat = garnir(nouveau('div', 'plat'), s, r.id), rangee = nouveau('div', 'rangee'); f.append(rangee); a.append(plat, f, lien); panier.brancher(rangee, r, depuisPlat(plat)); return a;
   };
-  etal.replaceChildren(...FAMILLES.map((f) => { // un rayon par famille, son nom en tête
-    const g = nouveau('section', 'rayon'), grille = nouveau('div', 'grille'); g.dataset.famille = f.id; grille.append(...f.produits.map(article)); teindre(g, s, f.produits[0].id); if (FAMILLES.length > 1) g.append(nouveau('h2', 'titre enseigne-rayon', f.nom)); g.append(grille); return g; }));
-  catalogue.scrollTop = 0; situer();
+  rayons = FAMILLES.map((f) => { // un rayon par famille, son nom en tête
+    const g = nouveau('section', 'rayon'), grille = nouveau('div', 'grille'); g.dataset.famille = f.id; const articles = f.produits.map((r) => ({ r, a: article(r) })); teindre(g, s, f.produits[0].id); if (FAMILLES.length > 1) g.append(nouveau('h2', 'titre enseigne-rayon', f.nom)); g.append(grille); return { g, grille, articles }; });
+  catalogue.scrollTop = 0; garnirEtal();
 }
-const familles = creerFamilles((f) => { const g = etal.querySelector(`[data-famille=${f.id}]`); catalogue.scrollTo({ top: g === etal.firstChild ? 0 : g.offsetTop - familles.el.offsetHeight - familles.el.offsetTop + 2, behavior: reduit ? 'auto' : 'smooth' }); }); caisse.prepend(familles.el);
+/** Ce que les filtres laissent sur l'étal. Un plat écarté quitte la page : la grille se resserre. */
+let rayons = []; const rien = nouveau('p', 'vide-filtre', 'Aucun plat ne réunit tous ces choix.');
+function garnirEtal() { filtres.peindre(); const n = filtres.compte(); compteur.hidden = !n; compteur.textContent = n; filtrer.classList.toggle('actif', n > 0); for (const { grille, articles } of rayons) grille.replaceChildren(...articles.filter((x) => filtres.garde(x.r)).map((x) => x.a)); const L = rayons.filter((x) => x.grille.childElementCount).map((x) => x.g); etal.replaceChildren(...(L.length ? L : [rien])); situer(); }
+const filtres = creerFiltres({ produits: CARTE, regimeDe, change: () => { garnirEtal(); catalogue.scrollTop = 0; } }), boite = nouveau('div', 'filtrer'), panneau = nouveau('div', 'filtrer__panneau'), filtrer = nouveau('button', 'filtrer__bouton'), compteur = nouveau('b', '');
+filtrer.type = 'button'; filtrer.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>Filtrer</span>'; filtrer.append(compteur); filtrer.setAttribute('aria-expanded', 'false'); panneau.hidden = true; panneau.append(filtres.el, filtres.note); boite.hidden = !filtres.utile; boite.append(panneau, filtrer); caisse.append(boite);
+const deplier = (oui) => { panneau.hidden = !oui; filtrer.setAttribute('aria-expanded', String(oui)); }; filtrer.onclick = () => deplier(panneau.hidden); catalogue.addEventListener('pointerdown', () => deplier(false));
+const familles = creerFamilles((f) => { const g = etal.querySelector(`[data-famille=${f.id}]`); if (!g) return; catalogue.scrollTo({ top: g === etal.firstChild ? 0 : g.offsetTop - familles.el.offsetHeight - familles.el.offsetTop + 2, behavior: reduit ? 'auto' : 'smooth' }); }); caisse.prepend(familles.el);
 /** La famille qu'on a sous les yeux : la dernière dont le nom est passé sous le menu. */
-function situer() { let ici = null; const y = catalogue.scrollTop + catalogue.clientHeight * 0.4; for (const g of etal.children) if (!ici || g.offsetTop <= y) ici = g; if (ici) familles.montrer(ici.dataset.famille); }
+function situer() { let ici = null; const y = catalogue.scrollTop + catalogue.clientHeight * 0.4; for (const g of etal.children) if (!ici || g.offsetTop <= y) ici = g; if (ici?.dataset.famille) familles.montrer(ici.dataset.famille); }
 catalogue.addEventListener('scroll', situer, { passive: true });
 let haut = 0; catalogue.addEventListener('scroll', () => { const y = Math.max(0, catalogue.scrollTop); if (Math.abs(y - haut) < 8 && y > 8) return; $('.coin').classList.toggle('efface', y > haut && y > 40 && !ouverte); haut = y; }, { passive: true });
 
@@ -318,7 +327,7 @@ const revenir = () => { if (dedans) history.back(); else location.hash = `#${sty
 $('.retour').onclick = revenir;
 etal.addEventListener('click', (e) => { if (e.target.closest('a')) dedans = true; });
 async function router() {
-  const [s, id] = location.hash.slice(1).split('/'); const voulu = STYLES.find((x) => x.id === s);
+  const [s, id] = location.hash.slice(1).split('/'); const voulu = STYLES.find((x) => x.id === s); adresser(CUISINE === 'galette' ? 'galettesHaut' : 'haut', voulu?.id, import.meta.env.PROD);
   panier.fermer();
   if (!voulu) { if (ouverte) fermer(); style = null; caisse.hidden = true; catalogue.hidden = true; sommaire.hidden = false; document.title = PAGE.titre; peindreHaut('#0b0a09'); accueillir(); return; }
   sommaire.hidden = true; catalogue.hidden = false; const de = depuisAccueil; depuisAccueil = null; if (style !== voulu) { etaler(voulu); habillerCaisse(voulu.vitrine); if (de && !id) { const a = etal.querySelector(`[data-id=${voulu.vitrine}]`); catalogue.scrollTop = Math.max(0, a.offsetTop + a.offsetHeight / 2 - catalogue.clientHeight / 2 - 30); setTimeout(() => { haut = catalogue.scrollTop; $('.coin').classList.remove('efface'); }, 120); etal.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380 }); ranger(a, de); } }
@@ -326,7 +335,7 @@ async function router() {
   if (ouverte) fermer(); else { peindreHaut(voulu.haut(voulu.vitrine)); document.title = nomDe(voulu.nom); }
 }
 let attente = 0; addEventListener('resize', () => { cancelAnimationFrame(attente); attente = requestAnimationFrame(() => { if (!ouverte) return; egaliser(CARTE.find((x) => x.id === ouverte)); mesurer(); dessiner(); }); });
-addEventListener('hashchange', router);
+ecouter(router);
 document.fonts.addEventListener('loadingdone', () => { if (!ouverte || roule || atelier.ouvert) return; egale = ''; egaliser(CARTE.find((x) => x.id === ouverte)); mesurer(); dessiner(); }); // les lettres définitives n'ont pas la même largeur
 window.__catalogue = { STYLES, CARTE, vue, roue, prete, avancer, dessiner, get etat() { return { style: style?.id, ouverte, vive, tourne, roule, g, q }; }, get moteur() { return moteur; } };
-router();
+entrer(); router();

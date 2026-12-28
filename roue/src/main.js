@@ -1,5 +1,5 @@
 import './style.css';
-import { CARTE, FAMILLES, N, modulo } from './carte.js';
+import { CARTE, FAMILLES, N, modulo, regimeDe } from './carte.js';
 import { creerFamilles } from './familles.js';
 import { STYLES } from './styles/index.js';
 import { doux, entiere, estLarge, rangee } from './styles/commun.js';
@@ -19,6 +19,7 @@ import { assiette } from './assiettes.js';
 import { envoler, garnir } from './envol.js';
 import { creerMenu } from '../../src/commun/menu.js';
 import { CUISINE } from './cuisine.js';
+import { adresser, ecouter, entrer } from '../../src/commun/apercus.js';
 import './galettes.css';
 
 const $ = (s) => document.querySelector(s);
@@ -318,7 +319,7 @@ async function venir(r, rect) {
   roue.p = roue.cible = avantP = k; roue.v = vp = 0; vue.versZoom = 1; vue.va = 0; absent = moteur && !secours ? k : null; peindre(); reveiller(); approcher(); if (reduit) { absent = null; return peindre(); }
   const { rayon, cx, cy } = g.repos, vol = envoler(site, rect, { rayon, cx, cy }, style, r.id); await Promise.all([vol.fini, moteur && !secours ? moteur.charger(r).catch(() => {}) : null]); if (moi === saut) { absent = null; if (style && g) peindre(); } vol.retirer();
 }
-const menu = creerMenu({ hote: site, reduit, familles: FAMILLES, vignette: (plat, r, s) => garnir(plat, s, r.id, true), texte: listeEcrite, prix: (r) => prixEcrit(r.prix), choisir: venir,
+const menu = creerMenu({ hote: site, reduit, familles: FAMILLES, regimeDe, vignette: (plat, r, s) => garnir(plat, s, r.id, true), texte: listeEcrite, prix: (r) => prixEcrit(r.prix), choisir: venir,
   socle: () => g && !g.large && !zoom.z ? { haut: poignee.getBoundingClientRect().top, marge: g.carte ? (g.W - g.carte[0]) / 2 : 0, bouger(dy, p) { mer.style.translate = p ? `0 ${dy.toFixed(1)}px` : ''; mer.style.opacity = p > 0.06 ? Math.max(0, 1 - (p - 0.06) / 0.1) : ''; } } : null, brancher: (rangee, r, depart) => panier.brancher(rangee, r, depart) }); menu.bouton.onclick = () => { if (pret && style && !compo.cible) menu.ouvrir(style); };
 /** Le plat de l'accueil qu'on vient de toucher : il ne quitte pas l'écran, le décor du style s'ouvre autour de lui. */
 let depuis = null; sommaire.addEventListener('click', (e) => { const a = e.target.closest('.choix a'), plat = a?.querySelector('.plat'); depuis = plat && !reduit ? { plat: plat.getBoundingClientRect(), bande: a.getBoundingClientRect() } : null; });
@@ -329,7 +330,7 @@ function ouvrirRideau(s, o) {
 }
 let tour = 0;
 async function router() {
-  const voulu = STYLES.find((s) => s.id === location.hash.slice(1)); const moi = ++tour;
+  const voulu = STYLES.find((s) => s.id === location.hash.slice(1)); const moi = ++tour; adresser(CUISINE === 'galette' ? 'galettes' : 'roue', voulu?.id, import.meta.env.PROD);
   panier.fermer(); atelier.fermer(); compo.z = compo.v = 0; ranger(); menu.oublier(); absent = null; document.querySelector('.rideau')?.remove(); const o = depuis; depuis = null; const rideau = voulu && o ? ouvrirRideau(voulu, o) : null, k0 = rideau ? CARTE.findIndex((r) => r.id === voulu.vitrine) : 0;
   if (!voulu) { style = null; pret = false; site.hidden = true; sommaire.hidden = false; document.title = PAGE.titre; peindreHaut('#0b0a09'); accueillir(); return; }
   pret = false; style = null; sommaire.hidden = true; site.hidden = false; document.body.classList.toggle('attend', true);
@@ -396,6 +397,6 @@ function enPanne() { pannes++; secours = true; dprMax = 1.5; window.__toutPret =
 const moteurPret = preparer();
 let attente = 0;
 addEventListener('resize', () => { cancelAnimationFrame(attente); attente = requestAnimationFrame(() => { if (!style || !g) return; mesurer(); peindre(); }); });
-addEventListener('hashchange', router);
+ecouter(router);
 window.__carte = { get fond() { return fond; }, rienDessous: () => plateau?.montrer(false), vue, tours, trois, approcher, compo, atelier, STYLES, roue, zoom, cadrer, avancer, peindre, get g() { return g; }, get moteur() { return moteur; }, get etat() { return { maree, leve, entree, pret, tourne, style: style?.id }; }, CARTE };
-router();
+entrer(); router();

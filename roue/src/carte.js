@@ -3,6 +3,7 @@
 // Le site n'ajoute que ce qui lui est propre : l'ordre des pizzas, `angle` (repos, en degrés), `details` (vue détaillée du catalogue)
 // et `ecrits`, la façon de lire les ingrédients. Chaque texte y porte l'identifiant de l'ingrédient dans la banque, ou plusieurs s'il les réunit :
 // dans ce cas, `noms` donne le nom de chacun pour « Personnaliser ». La construction échoue si une garniture n'est pas écrite, ou si un texte parle d'un ingrédient qui n'est plus dans la recette (voir vite.config.js).
+import { regime } from '../../src/commun/regimes.js';
 import { recettes, supplements as banque } from '../aliments.json';
 import { PRIX, SUPPLEMENTS as PRIX_SUPPLEMENTS } from '../../src/commun/prix.js';
 import { servi } from '../../src/commun/resto.js';
@@ -72,6 +73,8 @@ const majuscule = (t) => t[0].toUpperCase() + t.slice(1);
 const galette = (r) => { const { dish, ing } = recettes[r.id], L = [...new Set(ing.map((i) => i.id))]; return { angle: 0, forme: 'galette', ...r, plat: dish, prix: PRIX[r.id], pose: r.id, garnitures: [], ingredients: L.map((i, k) => (k ? nomDe(i) : majuscule(nomDe(i)))), retirables: L.length > 1 ? L.map((id) => ({ id, nom: nomDe(id) })) : [], supplements: [] }; };
 export const CARTE = (CUISINE === 'galette' ? GALETTES.map(galette) : [...PIZZAS, ...PLATS.map((p) => ({ angle: 0, forme: 'ronde', ...p, plat: recettes[p.id].dish, prix: PRIX[p.id], pose: p.id, garnitures: [], retirables: [], supplements: [] }))]).filter((r) => servi(r.id)); // en démo, le restaurant choisit ses plats
 export const FAMILLES = (CUISINE === 'galette' ? ORDRE_GALETTES : ORDRE).map(([id, nom]) => ({ id, nom, produits: CARTE.filter((r) => r.famille === id) })).filter((f) => f.produits.length);
+/** Ce que contient un plat, pour les filtres. */
+export const regimeDe = (r) => regime(r.id, recettes[r.id].ing.map((i) => i.id), r.details['Allergènes'] ?? '');
 export const N = CARTE.length;
 export const modulo = (k) => ((k % N) + N) % N;
 export const PLATS_SITE = [...PLATS, ...GALETTES];

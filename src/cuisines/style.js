@@ -5,10 +5,11 @@ import { creerMenu } from '../commun/menu.js';
 import { ajuster, nomDe } from '../commun/resto.js';
 import { fileUrl } from '../data/files.js';
 import { regler3D, trois } from '../../roue/src/trois.js';
-import { ajouts, CARTES, MAX_PLUS, PIECES, prix, PRIX_PLUS, prixDe, retirables, texte, trouver } from './donnees.js';
+import { ajouts, CARTES, MAX_PLUS, PIECES, prix, PRIX_PLUS, prixDe, regimeDe, retirables, texte, trouver } from './donnees.js';
 import { cadrer, cadrerCouches, entre, poserDecor, poserPhoto } from './monde.js';
 import { creerPanier, nombre } from './panier.js';
 import { calme, gsap, passer } from './passages.js';
+import { envoler, rebondir } from './vol.js';
 
 const el = (nom, cls = '', dedans = '') => { const e = document.createElement(nom); if (cls) e.className = cls; e.innerHTML = dedans; return e; }, trait = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, bouton = (cls, dedans, fait, dit) => { const b = el('button', cls, dedans); b.type = 'button'; b.onclick = fait; if (dit) b.setAttribute('aria-label', dit); return b; };
 const image = (src, cls) => { const i = new Image(); i.src = src; i.alt = ''; i.className = cls; i.draggable = false; i.decoding = 'async'; return i; }, majuscule = (t) => t[0].toUpperCase() + t.slice(1);
@@ -21,7 +22,7 @@ const G = trait('<path d="M15 5l-7 7 7 7"/>'), D = trait('<path d="M9 5l7 7-7 7"
 
 export function creerStyle(c, t) {
   const TOUS = CARTES[c].flatMap((f) => f.produits), N = TOUS.length;
-  const page = el('div', 'theme'), panier = creerPanier(c, vignette); page.dataset.style = t.id; let k = 0, vente = false, compose = false, ouvert = false, sans = [], plus = [], ligne = null, moteur = null, attente = null, vivant = true, place = { S: 300, cx: 195, cy: 260 }, vol = null, enVol = false, prise = null, retard = 0; // prise : le doigt qui tourne le burger ; retard : ce qu'il a glissé avant que la 3D soit là
+  const page = el('div', 'theme'), panier = creerPanier(c, vignette); page.dataset.style = t.id; let k = 0, vente = false, compose = false, ouvert = false, sans = [], plus = [], ligne = null, moteur = null, attente = null, vivant = true, place = { S: 300, cx: 195, cy: 260 }, vol = null, enVol = false, prise = null, retard = 0, volent = false; // prise : le doigt qui tourne le burger ; retard : ce qu'il a glissé avant que la 3D soit là
  
   const ici = () => TOUS[k], adresse = (id = ici().id) => `#${[c, t.id, ...(vente ? ['commande'] : []), id].join('/')}`;
   /* ---------- les calques ---------- */
@@ -33,7 +34,7 @@ export function creerStyle(c, t) {
   const couches = bouton('couches', '', () => { ouvert = !ouvert; if (ouvert && !trois.actif) { regler3D(true); basculer(); } etager(); }), prec = bouton('cote prec', G, () => suivre(-1), 'Burger précédent'), suiv = bouton('cote suiv', D, () => suivre(1), 'Burger suivant');
   /* ---------- la fiche ---------- */
   const fiche = el('section', 'fiche', '<h2 class="titre"></h2><p class="cout chiffre"></p><p class="avec"></p><div class="points" aria-hidden="true"></div><div class="duo"></div>'), [titre, cout, avec, points, duo] = [...fiche.children], poignee = bouton('poignee', '', () => menu.ouvrir(t.id), 'Voir toute la carte'); fiche.prepend(poignee); points.append(...TOUS.map(() => el('i')));
-  const dire = el('p', 'vh'); dire.setAttribute('aria-live', 'polite'); const ajoutes = new Map(), ajouter = () => bouton('bouton', '', (e) => { panier.ajouter(ici().id, sans, 1, plus); const b = e.currentTarget; b.textContent = 'Ajouté'; clearTimeout(ajoutes.get(b)); ajoutes.set(b, setTimeout(() => { ajoutes.delete(b); chiffrer(); }, 1300)); }), ajout1 = ajouter(), ajout2 = ajouter();
+  const dire = el('p', 'vh'); dire.setAttribute('aria-live', 'polite'); const ajoutes = new Map(), ajouter = () => bouton('bouton', '', (e) => { volent = true; panier.ajouter(ici().id, sans, 1, plus); volent = false; const b = e.currentTarget, c = place.S * 1.08, de = { left: place.cx - c / 2, top: place.cy - c / 2, width: c, height: c }; envoler(page, (visible() && moteur.photo(c)) || fileUrl(`img/face/${ici().id}.webp`), de, caddie); b.textContent = 'Ajouté'; clearTimeout(ajoutes.get(b)); ajoutes.set(b, setTimeout(() => { ajoutes.delete(b); chiffrer(); }, 1300)); }), ajout1 = ajouter(), ajout2 = ajouter();
   duo.append(bouton('bouton vide', 'Personnaliser', () => composer(true)), ajout1);
   /* ---------- « Personnaliser » : un panneau à part, le burger reste sous les yeux ---------- */
   const perso = el('section', 'perso', '<header><h2 class="titre"></h2><p class="cout chiffre" aria-live="polite"></p></header><div class="defile"></div><div class="duo"></div>'), choix = perso.children[1], annuler = bouton('bouton vide', 'Annuler', () => composer(false)); perso.lastChild.append(annuler, ajout2); perso.inert = true; perso.setAttribute('aria-label', 'Personnaliser');
@@ -73,28 +74,29 @@ export function creerStyle(c, t) {
   /** Depuis la carte : la photo touchée grandit jusqu'à la scène. */
   function venir(x, rect) { const n = TOUS.indexOf(x); if (n === k || enVol) return; if (calme()) return changer(n, 1); changer(n, 0, true); enVol = true; const b = cible(), S0 = rect.width / 0.8, a = { S: S0, cx: rect.left + rect.width / 2, cy: rect.top + rect.height / 2 + 0.03 * S0 }; plat.el.classList.add('devant'); lieu.placer(b); const q = { t: 0 }; plat.placer(a); page.style.setProperty('--cy', `${b.cy}px`);
     gsap.to(q, { t: 1, duration: 0.62, ease: 'power3.inOut', onUpdate: () => plat.placer(entre(a, b, q.t)), onComplete: () => { plat.el.classList.remove('devant'); enVol = false; poser(b); basculer(); } }); }
-  const menu = creerMenu({ hote: page, reduit: calme(), familles: CARTES[c], vignette: (e, r) => { e.innerHTML = vignette(r); }, texte, prix: (r) => prix(r.prix), choisir: venir, brancher: (rangee, r) => { rangee.append(bouton('bouton', '', (e) => { panier.ajouter(r.id); if (!calme()) gsap.fromTo(e.currentTarget, { scale: 0.8 }, { scale: 1, duration: 0.45, ease: 'back.out(3)' }); }, `Ajouter ${r.nom}`)); },
-    socle: () => (large() || compose || ouvert ? null : { haut: fiche.getBoundingClientRect().top - page.getBoundingClientRect().top, marge: 0, bouger(dy, p) { fiche.style.translate = p ? `0 ${dy.toFixed(1)}px` : ''; fiche.style.opacity = p > 0.06 ? 0 : ''; } }) }); menu.bouton.onclick = () => menu.ouvrir(t.id); outils.append(en3D, caddie, menu.bouton);
+  const menu = creerMenu({ hote: page, reduit: calme(), familles: CARTES[c], regimeDe, vignette: (e, r) => { e.innerHTML = vignette(r); }, texte, prix: (r) => prix(r.prix), choisir: venir, brancher: (rangee, r) => { rangee.append(bouton('bouton', '', (e) => { volent = true; panier.ajouter(r.id); volent = false; if (!calme()) gsap.fromTo(e.currentTarget, { scale: 0.8 }, { scale: 1, duration: 0.45, ease: 'back.out(3)' }); envoler(page, fileUrl(`img/face/${r.id}.webp`), rangee.parentElement.querySelector('.plat').getBoundingClientRect(), caddie2); }, `Ajouter ${r.nom}`)); },
+    socle: () => (large() || compose || ouvert ? null : { haut: fiche.getBoundingClientRect().top - page.getBoundingClientRect().top, marge: 0, bouger(dy, p) { fiche.style.translate = p ? `0 ${dy.toFixed(1)}px` : ''; fiche.style.opacity = p > 0.06 ? 0 : ''; } }) }); menu.bouton.onclick = () => menu.ouvrir(t.id); const caddie2 = bouton('caddie', caddie.innerHTML, () => panier.ouvrir()); menu.tete.lastChild.before(caddie2); outils.append(en3D, caddie, menu.bouton);
   /* ---------- le panier ---------- */
-  let dernier = panier.compte(); const compter = () => { const m = panier.compte(); caddie.hidden = !m; caddie.querySelector('b').textContent = m; caddie.querySelector('span').textContent = prix(panier.sous()); caddie.setAttribute('aria-label', `Voir le panier, ${nombre(m)}, ${prix(panier.sous())}`); if (m > dernier && !calme()) gsap.fromTo(caddie, { scale: 1.18 }, { scale: 1, duration: 0.5, ease: 'back.out(3)', clearProps: 'transform' }); dernier = m; }, oublier = panier.suivre(compter);
+  let dernier = panier.compte(); const compter = () => { const m = panier.compte(); for (const s of [caddie, caddie2]) { s.hidden = !m; s.querySelector('b').textContent = m; s.querySelector('span').textContent = prix(panier.sous()); s.setAttribute('aria-label', `Voir le panier, ${nombre(m)}, ${prix(panier.sous())}`); if (m > dernier && !volent) rebondir(s); } dernier = m; }, oublier = panier.suivre(compter);
   page.append(lieu.el, plats, canvas, voile, tete, outils, prec, suiv, couches, fiche, perso, menu.el, dire, panier.el); compter(); en3D.setAttribute('aria-pressed', String(trois.actif));
   /* ---------- les gestes ---------- */
   // En 3D, tout ce qui est au-dessus de la fiche fait tourner le burger. S'il n'est pas encore prêt, le geste est retenu et lui est donné dès qu'il l'est : il ne passe jamais au suivant par erreur.
   const manipulable = () => trois.actif && !page.classList.contains('sans-3d'), surScene = (e) => { const r = (compose ? perso : fiche).getBoundingClientRect(); return large() ? e.clientX < r.left : e.clientY < r.top; };
-  let geste = null; const tenir = (e) => { try { page.setPointerCapture(e.pointerId); } catch { /* déjà parti */ } };
+  let geste = null; const tenir = (e) => { try { page.setPointerCapture(e.pointerId); } catch { /* déjà parti */ } }, doigts = new Map(), ecartes = () => { const [a, b] = [...doigts.values()]; return Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)); };
   page.addEventListener('pointerdown', (e) => {
-    if (e.button > 0 || enVol || prise || geste || e.target.closest('button:not(.poignee), a, dialog, .menu, .perso')) return; if (surScene(e) && manipulable()) { prise = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp }; retard = 0; tenir(e); if (visible()) moteur.prendre(); return; }
-    if (!compose) geste = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    if (e.button > 0 || enVol || geste || doigts.size > 1 || e.target.closest('button:not(.poignee), a, dialog, .menu, .perso')) return;
+    if (surScene(e) && manipulable()) { doigts.set(e.pointerId, { x: e.clientX, y: e.clientY, t: e.timeStamp }); prise = { pince: doigts.size > 1 || !!prise?.pince, ecart: doigts.size > 1 ? ecartes() : 0, zoom: moteur?.zoom ?? 1 }; retard = 0; tenir(e); if (visible()) moteur.prendre(); return; } // un doigt le tourne, deux doigts l'approchent
+    if (!compose && !doigts.size) geste = { x: e.clientX, y: e.clientY, id: e.pointerId };
   });
   page.addEventListener('pointermove', (e) => {
-    if (prise && e.pointerId === prise.id) { const dx = e.clientX - prise.x, dy = e.clientY - prise.y, dt = Math.max(1, e.timeStamp - prise.t); prise = { id: prise.id, x: e.clientX, y: e.clientY, t: e.timeStamp }; if (visible()) moteur.tourner(dx, dy, dt); else retard += dx; return; }
+    const q = doigts.get(e.pointerId); if (q) { const dx = e.clientX - q.x, dy = e.clientY - q.y, dt = Math.max(1, e.timeStamp - q.t); Object.assign(q, { x: e.clientX, y: e.clientY, t: e.timeStamp }); if (doigts.size > 1) { if (visible()) moteur.zoomer(prise.zoom * ecartes() / prise.ecart); } else if (visible()) moteur.tourner(dx, dy, dt); else retard += dx; return; }
     if (!geste || e.pointerId !== geste.id) return; if (geste.menu) return menu.suivre(e); const dx = e.clientX - geste.x, dy = e.clientY - geste.y; if (dy < -9 && -dy > Math.abs(dx) && !ouvert) { geste.menu = true; tenir(e); menu.saisir(e, t.id); }
   });
   for (const f of ['pointerup', 'pointercancel']) page.addEventListener(f, (e) => {
-    if (prise && e.pointerId === prise.id) { const vif = e.timeStamp - prise.t < 80; prise = null; if (visible()) moteur.lacher(vif); return; }
+    const q = doigts.get(e.pointerId); if (q) { doigts.delete(e.pointerId); if (doigts.size) return; const vif = e.timeStamp - q.t < 80 && !prise.pince; prise = null; if (visible()) moteur.lacher(vif); return; }
     if (!geste || e.pointerId !== geste.id) return; const g = geste; geste = null; if (g.menu) return menu.lacher(e); const dx = e.clientX - g.x; if (f === 'pointerup' && Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(e.clientY - g.y)) suivre(dx < 0 ? 1 : -1);
   });
-  page.addEventListener('wheel', (e) => { if (!menu.ouvert && !compose && !panier.el.open && !e.target.closest('.menu, .defile') && e.deltaY > 24) menu.ouvrir(t.id); }, { passive: true }); const surTaille = () => mesurer(0); addEventListener('resize', surTaille);
+  page.addEventListener('wheel', (e) => { if (visible() && surScene(e) && !e.target.closest('.menu, .perso, dialog')) return moteur.zoomer(Math.max(1, moteur.zoom * Math.exp(-e.deltaY * 0.0015))); if (!menu.ouvert && !compose && !panier.el.open && !e.target.closest('.menu, .defile') && e.deltaY > 24) menu.ouvrir(t.id); }, { passive: true }); const surTaille = () => mesurer(0); addEventListener('resize', surTaille);
 
   return {
     el: page,
