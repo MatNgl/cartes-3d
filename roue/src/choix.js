@@ -6,7 +6,7 @@ export { MAX_PLUS };
 /** Une clé lue ; null si elle parle d'une pizza ou d'un ingrédient qui n'existe plus. */
 export function lire(cle) {
   const [id, reste = ''] = cle.split(':'), r = CARTE.find((x) => x.id === id); if (!r) return null;
-  const mots = reste.match(/[-+][a-z]+/g) ?? [], sans = r.retirables.filter((i) => mots.includes(`-${i.id}`)), plus = r.supplements.filter((i) => mots.includes(`+${i.id}`));
+  const mots = reste.match(/[-+][a-z_]+/g) ?? [], sans = r.retirables.filter((i) => mots.includes(`-${i.id}`)), plus = r.supplements.filter((i) => mots.includes(`+${i.id}`));
   return mots.join('') === reste && sans.length + plus.length === mots.length && plus.length <= MAX_PLUS ? { r, sans, plus } : null;
 }
 /** Toujours dans l'ordre de la carte : le même choix donne la même clé, quel que soit l'ordre des touchers. */

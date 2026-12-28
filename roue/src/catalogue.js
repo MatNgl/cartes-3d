@@ -1,6 +1,7 @@
 // Le catalogue : les pizzas figées, vues de haut, toutes au même format. En toucher une l'ouvre en grand, en 3D, à faire tourner.
 import './style.css';
 import './boutique.css';
+import './galettes.css';
 import { CARTE, FAMILLES } from './carte.js';
 import { creerFamilles, placeEnseigne } from './familles.js';
 import { ajuster, nomDe } from '../../src/commun/resto.js';
@@ -8,6 +9,7 @@ import { STYLES } from './styles/index.js';
 import { prixEcrit, listeEcrite } from './texte.js';
 import { peindreHaut } from './haut.js';
 import { assiette } from './assiettes.js';
+import { envoler, garnir } from './envol.js';
 import { creerSommaire, teindre, PAGE, IMG } from './sommaire.js';
 import { creerPanier } from './panier.js';
 import { creerAtelier } from './atelier.js';
@@ -21,8 +23,6 @@ const params = new URLSearchParams(location.search);
 const essai = params.has('essai'), reduit = params.has('calme') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 tirer(params);
 const sommaire = $('#sommaire'), catalogue = $('#catalogue'), etal = $('.etal'), detail = $('#detail'), scene = $('.scene'), canvas = $('.scene canvas');
-const image = (src, classe) => { const im = new Image(); im.alt = ''; im.className = classe; im.decoding = 'async'; im.draggable = false; im.src = src; return im; };
-const garnir = (plat, style, id) => { plat.replaceChildren(image(assiette(style, id), 'assiette'), image(`${IMG}ronde-${id}.webp`, 'pizza')); return plat; };
 let [grand, voisin] = scene.querySelectorAll('.plat'); // la photo de la pizza ouverte, et celle de sa voisine pendant un passage : elles servent quand la 3D n'est pas prête
 const nouveau = (nom, classe, texte = '') => { const e = document.createElement(nom); e.className = classe; e.textContent = texte; return e; };
 
@@ -70,7 +70,7 @@ function reveillerMoteur() {
     const tactile = matchMedia('(pointer: coarse)').matches;
     const m = creerMoteur(canvas, { transparent: true, ombre: tactile ? 1536 : 2048,
       surPerte() { plateau?.oublier(); pannes++; dprMax = 1.5; vive = false; detail.classList.remove('vive'); if (roule) dessiner(); }, // carte graphique réinitialisée : l'image reprend sa place, le temps de tout relire
-      surRetour() { if (ouverte && !roule && pannes < 3) montrer(CARTE.find((x) => x.id === ouverte), ++tour); } }); plateau = creerPlateau(m.scene, m.renderer); return m;
+      surRetour() { if (ouverte && !roule && pannes < 3) montrer(CARTE.find((x) => x.id === ouverte), ++tour); } }); plateau = creerPlateau(m.scene, m.renderer, STYLES[0].vaisselle ? { bas: 0.052 } : {}); return m;
   })().catch((e) => { console.warn('3D indisponible', e); return null; });
   return pretMoteur;
 }
@@ -107,7 +107,7 @@ function mesurer() {
   const f = $('#detail .fiche'); detail.classList.toggle('long', f.scrollHeight > f.clientHeight + 1); // la fiche défile : les boutons ont besoin d'un fond
   const s = scene.getBoundingClientRect(), n = { H: s.height }, p = {}; detail.classList.toggle('tirable', tirable()); if (plein && !tirable()) { rabattre(); return mesurer(); }
   const bas = fiche.offsetHeight + parseFloat(getComputedStyle(fiche).marginBottom), T = $('#detail .titre'), reste = T.offsetTop + T.offsetHeight + 14 + (parseFloat(getComputedStyle(poignee).scrollMarginBottom) || 0); // ce qui dépasse encore de la fiche, le nom
-  if (plein) n.H = detail.clientHeight - bas; n.rayon = Math.min(s.width * 0.41, n.H * 0.43); p.H = detail.clientHeight - reste; p.rayon = Math.min(s.width * 0.455, p.H * 0.43);
+  if (plein) n.H = detail.clientHeight - bas; const place = style.vaisselle ? 0.86 : 1; n.rayon = Math.min(s.width * 0.41, n.H * 0.43) * place; p.H = detail.clientHeight - reste; p.rayon = Math.min(s.width * 0.455, p.H * 0.43) * place;
   g = { L: s.width, H: s.height, cx: s.width / 2, n, p, bas, course: bas - reste }; cadre();
   moteur?.taille(s.width, s.height, Math.min(devicePixelRatio || 1, dprMax));
 }
@@ -129,7 +129,7 @@ function dessiner() {
     for (const [e, vite] of TEXTES) { const f = Math.min(1, Math.max(0, (Math.abs(s) * vite - 0.05) / 0.43)); e.style.translate = `${-s * vite * Math.min(120, 0.7 * g.rayon)}px`; e.style.opacity = (1 - f) * (vite > 1 ? Math.max(0, 1 - 1.6 * q) : 1); }
   }
   if (!moteur || moteur.perdu || !(vive || roule)) return;
-  v = v.filter((o) => !o.photo).map((o) => ({ id: recette(o.k).id, x: o.x, angle: angleDe(o.k) - o.x, y: estVerre(recette(o.k)) ? -DESCEND * debout(vue.pente) : 0 })); // sans patinage : angle = distance / rayon
+  v = v.filter((o) => !o.photo).map((o) => ({ id: recette(o.k).id, x: o.x, angle: angleDe(o.k) - o.x / (style.bord ?? 1), y: estVerre(recette(o.k)) ? -DESCEND * debout(vue.pente) : 0 })); // sans patinage : angle = distance / rayon
   const part = v.reduce((n, o) => n + (estVerre(CARTE.find((x) => x.id === o.id)) ? Math.max(0, 1 - Math.abs(o.x) / g.pas) : 0), 0), recul = 1 - 0.23 * Math.min(1, part) * debout(vue.pente); // un verre debout est haut : on recule pour le voir en entier
   moteur.cadrer({ rayon: g.rayon * vue.zoom * recul, cx: g.cx, cy: g.cy - g.rayon * 0.05 * vue.pente, pente: vue.pente });
   plateau.poser(v.map((o) => ({ ...o, adresse: assiette(style, o.id) }))); moteur.dessiner(v);
@@ -219,7 +219,7 @@ async function ouvrir(id, depuis) {
 async function montrer(r, moi, pose = Promise.resolve()) {
   bouton3D.peindre(); if (!trois.actif) return; // à plat : la photo suffit
   const { id } = r; moteur = await reveillerMoteur(); if (!moteur) bouton3D.el.hidden = true; if (!moteur || moi !== tour) return;
-  try { await Promise.all([moteur.charger(r), plateau.preparer(assiette(style, id)), pose.catch(() => {})]); } catch (e) { console.warn('3D indisponible', e); return; }
+  try { await Promise.all([moteur.charger(r), moteur.dresser(style.vaisselle ? style.id : null), plateau.preparer(assiette(style, id)), pose.catch(() => {})]); } catch (e) { console.warn('3D indisponible', e); return; }
   if (moi !== tour) return;
   await recomposer(atelier.choix, true); if (moi !== tour) return; // telle quelle, ou ce qu'on composait si la carte graphique vient d'être réinitialisée
   moteur.habiller(null, style.lumiere); mesurer();
@@ -231,10 +231,14 @@ async function montrer(r, moi, pose = Promise.resolve()) {
   reveiller(); // elle se penche et tourne un peu : on comprend qu'on peut la prendre
 }
 function fermer() {
-  tour++; vive = false; arreter(); geste = null; doigts.clear(); rabattre(); const id = ouverte; ouverte = null; detail.hidden = true; catalogue.inert = false; dedans = false; caisse.classList.remove('grand');
+  const d = !reduit && ouverte ? grand.getBoundingClientRect() : null; tour++; vive = false; arreter(); geste = null; doigts.clear(); rabattre(); const id = ouverte; ouverte = null; detail.hidden = true; catalogue.inert = false; dedans = false; caisse.classList.remove('grand');
   if (style) { habillerCaisse(style.vitrine); peindreHaut(style.haut(style.vitrine)); document.title = nomDe(style.nom); }
-  const a = id && etal.querySelector(`[data-id=${id}]`); if (a) { a.scrollIntoView({ block: 'nearest' }); a.querySelector('a').focus({ preventScroll: true }); }
+  const a = id && etal.querySelector(`[data-id=${id}]`); if (a) { a.scrollIntoView({ block: 'nearest' }); a.querySelector('a').focus({ preventScroll: true }); if (d?.width) ranger(a, d, id); }
 }
+
+/** La photo d'un plat glisse jusqu'à sa place sur l'étal : depuis la vue détaillée, ou depuis l'accueil. */
+async function ranger(article, de, id) { const plat = article.querySelector('.plat'), q = plat.getBoundingClientRect(); if (q.bottom < 0 || q.top > innerHeight) return; plat.style.visibility = 'hidden'; const vol = envoler(document.body, de, { cx: q.left + q.width / 2, cy: q.top + q.height / 2, rayon: q.width / 2 }, style, id); await vol.fini; plat.style.visibility = ''; vol.retirer(false); }
+let depuisAccueil = null; sommaire.addEventListener('click', (e) => { const p = e.target.closest('.choix a')?.querySelector('.plat'); depuisAccueil = p && !reduit ? p.getBoundingClientRect() : null; });
 
 /** Le bouton « 3D ». Éteinte, la pizza se couche à plat et ne se manipule plus ; elle garde ce qu'on a composé. */
 function changer3D(oui) {
@@ -264,7 +268,7 @@ detail.addEventListener('pointermove', (e) => {
     const dx = Math.abs(e.clientX - geste.x0), dy = Math.abs(e.clientY - geste.y0); if (Math.hypot(dx, dy) < 8) return;
     if (dx > dy * 1.2 && !atelier.ouvert && (!geste.dessus || !manipulable())) return prendre(e);
     if (geste.tire && dy > dx) { // la jointure entre la pizza et la fiche, ou la fiche elle-même
-      if (e.clientY < geste.y0 && !versQ && q === 0) { doigts.delete(e.pointerId); geste = null; return; } // déjà en haut : rien
+      if (e.clientY < geste.y0 && !versQ && q === 0) { doigts.delete(e.pointerId); geste = null; avale = performance.now(); return revenir(); } // vers le haut : toute la carte
       doigts.clear(); Object.assign(geste, { mode: 'tirer', y: e.clientY, q0: versQ, traces: [[e.timeStamp, q]] }); vq = 0; tenir(e); etendre(true); return;
     }
     if (!doigts.has(e.pointerId)) { geste = null; return; }
@@ -313,7 +317,7 @@ async function router() {
   const [s, id] = location.hash.slice(1).split('/'); const voulu = STYLES.find((x) => x.id === s);
   panier.fermer();
   if (!voulu) { if (ouverte) fermer(); style = null; caisse.hidden = true; catalogue.hidden = true; sommaire.hidden = false; document.title = PAGE.titre; peindreHaut('#0b0a09'); accueillir(); return; }
-  sommaire.hidden = true; catalogue.hidden = false; if (style !== voulu) { etaler(voulu); habillerCaisse(voulu.vitrine); }
+  sommaire.hidden = true; catalogue.hidden = false; const de = depuisAccueil; depuisAccueil = null; if (style !== voulu) { etaler(voulu); habillerCaisse(voulu.vitrine); if (de && !id) { const a = etal.querySelector(`[data-id=${voulu.vitrine}]`); catalogue.scrollTop = Math.max(0, a.offsetTop + a.offsetHeight / 2 - catalogue.clientHeight / 2 - 30); setTimeout(() => { haut = catalogue.scrollTop; $('.coin').classList.remove('efface'); }, 120); etal.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380 }); ranger(a, de, voulu.vitrine); } }
   if (CARTE.some((r) => r.id === id)) return ouvrir(id, dedans ? etal.querySelector(`[data-id=${id}] .plat`) : null);
   if (ouverte) fermer(); else { peindreHaut(voulu.haut(voulu.vitrine)); document.title = nomDe(voulu.nom); }
 }

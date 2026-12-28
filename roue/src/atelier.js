@@ -25,7 +25,7 @@ export function creerAtelier({ detail, changer, ouvrirFermer }) {
   const groupe = (titre, liste, plus) => { const s = document.createElement('fieldset'), l = document.createElement('legend'), d = document.createElement('div'); l.textContent = titre; d.className = 'puces'; d.append(...liste.map((i) => puce(i, plus))); s.append(l, d); return s; };
   const nommer = () => { bouton.textContent = !ouvert ? 'Personnaliser' : ajoutee ? 'Terminer' : 'Annuler'; }; // déjà au panier : fermer n'enlève rien
   function montrer(oui) {
-    ouvert = oui; zone.hidden = !oui; for (const e of autres) e.hidden = oui; detail.classList.toggle('compose', oui); bouton.hidden = !actif || !r?.supplements.length; nommer(); bouton.setAttribute('aria-expanded', oui);
+    ouvert = oui; zone.hidden = !oui; for (const e of autres) e.hidden = oui; detail.classList.toggle('compose', oui); bouton.hidden = !actif || !(r?.supplements.length || r?.retirables.length); nommer(); bouton.setAttribute('aria-expanded', oui);
   }
   /** Revient à la pizza de la carte. */
   const vider = () => { choix = { sans: new Set(), plus: new Set() }; if (r) peindre(); };
@@ -34,7 +34,7 @@ export function creerAtelier({ detail, changer, ouvrirFermer }) {
   return {
     cle, fermer, compte(n) { ajoutee = n > 0; nommer(); }, get ouvert() { return ouvert; }, get choix() { return choix; },
     /** Une pizza s'ouvre : tout repart de la carte. */
-    recevoir(recette) { r = recette; vider(); zone.replaceChildren(...(r.supplements.length ? [groupe('Dans votre pizza', r.retirables, false), groupe(`Ajouter, ${MAX_PLUS} au maximum`, r.supplements, true)] : [])); peindre(); montrer(false); },
+    recevoir(recette) { r = recette; vider(); zone.replaceChildren(...(r.retirables.length ? [groupe(r.forme === 'galette' ? 'Dans votre assiette' : 'Dans votre pizza', r.retirables, false)] : []), ...(r.supplements.length ? [groupe(`Ajouter, ${MAX_PLUS} au maximum`, r.supplements, true)] : [])); peindre(); montrer(false); },
     /** Le bouton n'existe qu'en mode commande. */
     activer(oui) { actif = oui; if (!oui) fermer(); if (r) montrer(ouvert); },
   };

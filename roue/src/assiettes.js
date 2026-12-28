@@ -1,6 +1,7 @@
 // Ce qui porte chaque pizza, vu de haut : le soleil, la rosace, le parasol, la porcelaine, la majolique, l'assiette du diner.
 // Un seul dessin sert à l'image du catalogue et au plateau 3D de la vue détaillée. 100 = rayon de la pizza, le dessin va jusqu'à 150.
 import { CARTE } from './carte.js';
+import { dessous, VAISSELLE } from './vaisselle.js';
 const pt = (r, a) => `${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`;
 const courbe = (r, tours = 1, n = 720) => `M${Array.from({ length: n }, (_, i) => { const a = i / n * tours * 2 * Math.PI; return pt(r(a), a); }).join('L')}Z`;
 const rond = (r, c) => `<circle r="${r}" fill="${c}"/>`;
@@ -19,7 +20,7 @@ const DESSINS = {
   flipper: () => { const c = 2 * Math.PI * 110 / 72, d = 2 * Math.PI * 113.6 / 72; return `${ombre('o', 134, 6, 8, 0.5, 0.14)}<linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#8b888a"/><stop offset=".5" stop-color="#e9e6e4"/><stop offset=".74" stop-color="#6d6a6c"/><stop offset="1" stop-color="#d9d5d3"/></linearGradient>${rond(119, 'url(#c)')}${rond(115.4, '#f4ecdb')}${anneau(110, 3.6, '#141012', `stroke-dasharray="${c} ${c}"`)}${anneau(113.6, 3.6, '#141012', `stroke-dasharray="${d} ${d}" stroke-dashoffset="${d}"`)}${ombre('p', 110, 3, 4, 0.36, 0.12)}`; },
 };
 /** Un verre ne remplit pas le cercle : l'ombre d'une pizza n'a rien à faire sous lui. */
-const dessin = (style, id) => { const d = DESSINS[style.id](style.tons[id]); return CARTE.find((r) => r.id === id)?.forme === 'verre' ? d.replace(/<radialGradient id="p">.*?<\/radialGradient><circle[^>]*fill="url\(#p\)"\/>/g, '') : d; };
+const dessin = (style, id) => { if (VAISSELLE[style.id]) return dessous(style.id, style.tons[id][0]); const d = DESSINS[style.id](style.tons[id]); return CARTE.find((r) => r.id === id)?.forme === 'verre' ? d.replace(/<radialGradient id="p">.*?<\/radialGradient><circle[^>]*fill="url\(#p\)"\/>/g, '') : d; };
 const cache = new Map();
 /** Adresse d'image de l'assiette d'un style pour une pizza. */
 export function assiette(style, id) {

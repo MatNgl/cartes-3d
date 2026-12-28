@@ -1,6 +1,6 @@
 // Le panier gardé sur l’appareil, commun aux onze styles : { service, lines: [{ id, without, plus, qty, photo? }] }.
 // Chaque collection l’affiche à sa façon ; ici, on ne fait que le lire, l’écrire et prévenir quand une autre page l’a changé.
-const CLE = 'pizza-carte.panier';
+const cuisine = globalThis.document?.documentElement.dataset.cuisine, CLE = `pizza-carte.panier${cuisine ? `.${cuisine}` : ''}`; // une crêperie et une pizzeria ne livrent pas la même commande
 const lu = (cle) => { try { return JSON.parse(localStorage.getItem(cle)); } catch { return null; } };
 
 /** ancien : clé d’un panier d’avant la mise en commun, repris si le panier commun n’existe pas encore */

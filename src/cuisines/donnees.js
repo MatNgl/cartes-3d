@@ -6,7 +6,7 @@ export { MAX_PLUS };
 export const CUISINES = [
   { id: 'italien', nom: 'Italienne', etat: 'Onze styles', href: '' },
   { id: 'burger', nom: 'Burgers', etat: 'Quatre styles', href: 'cuisine.html#burger' },
-  { id: 'galette', nom: 'Galettes et crêpes', etat: 'Six styles', href: 'cuisine.html#galette' },
+  { id: 'galette', nom: 'Galettes et crêpes', etat: 'Six styles', href: 'roue/galettes.html' },
   { id: 'poke', nom: 'Poké', etat: 'Bientôt', href: 'cuisine.html#poke' },
 ];
 export const PIECES = { // identifiant dans la banque : nom sur la carte

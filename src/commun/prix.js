@@ -8,6 +8,9 @@ export const PRIX_CARTE = {
   margherita: 11, tonno: 14, regina: 13.5, quattro: 14.5, diavola: 14, ortolana: 13, tartufo: 18, parma: 16,
   tiramisu: 7.5, panna_cotta: 7,
   spritz: 9, coca_cola: 4,
+  // galettes et crêpes
+  complete: 9.5, oceane: 12.5, forestiere: 10.5, chevre_miel: 10.5, savoyarde: 12.5, paysanne: 11, poulet_champignons: 12, guemene: 11.5,
+  caramel: 5.5, choco_noisette: 6, choco_banane: 6.5,
 };
 export const PRIX = { ...PRIX_CARTE, ...RESTO?.prix }; // en démo, ceux du restaurant
 /** ce qu’un supplément ajoute au prix d’une pizza */

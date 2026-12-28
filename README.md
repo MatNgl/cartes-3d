@@ -20,11 +20,17 @@ Une seule barre sur les trois accueils (`src/commun/accueil.js`) : les collectio
 
 Un bouton en haut des accueils (`src/commun/cuisines.js`) choisit la cuisine : italienne, burgers, galettes et crêpes, poké. L'italienne a les onze styles ci-dessus. Les autres sont dans `cuisine.html`, code dans `src/cuisines/`.
 
-| Cuisine | Styles (`cuisine.html#<cuisine>/<style>`) |
+| Cuisine | Collections et styles |
 |---|---|
-| Burgers | Flipper (`diner`), Ketchup, Motel, Fumoir |
-| Galettes et crêpes | Phare, Faïence, Marinière, Dinard, Le Port, Gwenn ha Du |
+| Burgers | `cuisine.html#burger` : Flipper (`diner`), Ketchup, Motel, Fumoir |
+| Galettes et crêpes | `roue/galettes.html` (La roue) et `roue/galettes-haut.html` (Vue de haut) : Phare, Faïence, Marinière, Dinard, Le Port, Gwenn ha Du |
 | Poké | page d'attente |
+
+**Les galettes** partagent tout le code de La roue et de Vue de haut ; `<html data-cuisine="galette">` choisit leur carte (`roue/src/galettes.js`), leurs styles (`roue/src/styles/galettes/`) et leurs lettres (`roue/src/galettes.css`). Chaque galette repose dans une vraie assiette en relief, peinte dans `roue/src/vaisselle.js`. Les images des plats, des assiettes et des décors se refont avec `node roue/scripts/galettes.cjs plats [id...]` ou `styles [style...]`, le serveur de développement ouvert.
+
+**Toute la carte** : dans La roue, glisser vers le haut (ou le bouton « Carte ») fait monter la liste des plats (`roue/src/menu.js`) ; en choisir un le fait grandir jusqu'au centre (`roue/src/envol.js`). Dans Vue de haut, le même geste ramène à la liste.
+
+**Les burgers**, dans `src/cuisines/` :
 
 - `donnees.js` : les produits, leurs prix, leurs pièces, et ce qu'on peut retirer. Les identifiants sont ceux de la banque.
 - `themes.js`, `themes.css` : le décor, les couleurs, les lettres et la fiche de chaque style. `passages.js` : sa façon de changer de plat.

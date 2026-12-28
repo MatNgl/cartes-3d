@@ -1,6 +1,7 @@
 // Le mode commande, commun à la roue et au catalogue. Un interrupteur l'allume : la carte devient un menu où l'on commande, sur place, à emporter
 // ou en livraison. Éteint, il ne reste que la carte. Rien ne quitte l'appareil : c'est un prototype.
 import './boutique.css';
+import { CUISINE } from './cuisine.js';
 import { CARTE } from './carte.js';
 import { prixEcrit } from './texte.js';
 import { changements, enCle, enLigne, enToutes, lire, prixDe, ranger } from './choix.js';
@@ -8,7 +9,7 @@ import { garderPanier, lirePanier, suivrePanier } from '../../src/commun/panier.
 import { EMPORTER, fraisDe, MAX } from '../../src/commun/prix.js';
 
 export const RANGEE = { large: 58, haute: 74 }; // hauteur prise au bas de la fiche, en px ; sur téléphone, le repère passe au-dessus des boutons
-const DELAI = 30 * 60000, CLE = 'pizza-carte/roue';
+const DELAI = 30 * 60000, CLE = `pizza-carte/roue${CUISINE === 'italien' ? '' : `/${CUISINE}`}`;
 const IMG = `${import.meta.env.BASE_URL}img/`;
 const trait = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const PICTO = {
@@ -19,9 +20,9 @@ const PICTO = {
 };
 // Les trois façons de commander : ce qu'on demande, ce qu'on annonce, et les étapes jusqu'à la table ou la porte. s : « s » au pluriel.
 const MODES = {
-  place: { nom: 'Sur place', champs: ['table'], prevue: (s) => `Servie${s} vers `, annonce: (s, quoi) => `${quoi}${s} servie${s} vers`, qui: (c) => `À la table ${c.table}`, etapes: (s) => [`Reçue${s}`, 'Au four', `Servie${s}`] },
-  emporter: { nom: 'À emporter', champs: ['nom'], prevue: (s) => `Prête${s} à `, annonce: (s, quoi) => `${quoi}${s} à venir chercher à`, qui: (c) => `Au nom de ${c.nom}`, etapes: (s) => [`Reçue${s}`, 'Au four', `Prête${s}`] },
-  livraison: { nom: 'Livraison', champs: ['nom', 'adresse'], prevue: () => 'Livraison prévue à ', annonce: () => 'Livraison prévue à', qui: (c) => `Pour ${c.nom}, ${c.adresse}`, etapes: (s) => [`Reçue${s}`, 'Au four', 'En route', `Livrée${s}`] },
+  place: { nom: 'Sur place', champs: ['table'], prevue: (s) => `Servie${s} vers `, annonce: (s, quoi) => `${quoi}${s} servie${s} vers`, qui: (c) => `À la table ${c.table}`, etapes: (s) => [`Reçue${s}`, CUISINE === 'italien' ? 'Au four' : 'Sur le bilig', `Servie${s}`] },
+  emporter: { nom: 'À emporter', champs: ['nom'], prevue: (s) => `Prête${s} à `, annonce: (s, quoi) => `${quoi}${s} à venir chercher à`, qui: (c) => `Au nom de ${c.nom}`, etapes: (s) => [`Reçue${s}`, CUISINE === 'italien' ? 'Au four' : 'Sur le bilig', `Prête${s}`] },
+  livraison: { nom: 'Livraison', champs: ['nom', 'adresse'], prevue: () => 'Livraison prévue à ', annonce: () => 'Livraison prévue à', qui: (c) => `Pour ${c.nom}, ${c.adresse}`, etapes: (s) => [`Reçue${s}`, CUISINE === 'italien' ? 'Au four' : 'Sur le bilig', 'En route', `Livrée${s}`] },
 };
 const CHAMPS = {
   table: { texte: 'Numéro de table', manque: 'Indiquez votre numéro de table.', plus: { inputmode: 'numeric', autocomplete: 'off', maxlength: 3, enterkeyhint: 'done' }, propre: (v) => v.replace(/\D/g, '').replace(/^0+/, '') },
@@ -95,7 +96,7 @@ export function creerPanier({ hote, reduit, changer, derriere = () => [] }) {
   const entete = (titre) => el('header', {}, el('h2.titre', { id: 'titre-comptoir', tabindex: -1 }, titre), el('button.fermer', { type: 'button', 'aria-label': 'Fermer', html: PICTO.croix, onclick: fermer }));
   const lignes = (l, vivantes, mode) => el('ul.lignes', {}, ...ranger(Object.keys(l)).map((cle) => { const c = changements(cle); return el('li', { 'data-id': cle }, el('img', { src: imageDe(cle), alt: '' }), el('div', {}, el('h3.titre', {}, lire(cle).r.nom), c.length ? el('ul.modifs', { 'aria-label': 'Modifications' }, ...c.map((t) => el('li', {}, t))) : null, vivantes ? compteur(cle, (d) => { compter(cle, d); dessinerPanier([cle, d]); }) : el('p', {}, `${l[cle]}\u00A0×\u00A0${prixEcrit(prixDe(cle, mode))}`)), el('p.chiffre', {}, prixEcrit(prixDe(cle, mode) * l[cle]))); }));
   const somme = (l, mode) => { const st = sousTotal(l, mode), frais = fraisDe(mode, st); return [
-    mode === 'livraison' ? el('p.frais', {}, el('span', {}, 'Livraison'), el('span', {}, frais ? prixEcrit(frais) : 'offerte')) : mode === 'emporter' ? el('p.frais', {}, el('span', {}, `${prixEcrit(EMPORTER.remise)} de moins par pizza à emporter`)) : null,
+    mode === 'livraison' ? el('p.frais', {}, el('span', {}, 'Livraison'), el('span', {}, frais ? prixEcrit(frais) : 'offerte')) : mode === 'emporter' && CUISINE === 'italien' ? el('p.frais', {}, el('span', {}, `${prixEcrit(EMPORTER.remise)} de moins par pizza à emporter`)) : null,
     el('p.total', {}, el('span', {}, 'Total'), el('span.chiffre', {}, prixEcrit(st + frais)))].filter(Boolean); };
 
   function dessinerPanier(garderSur = null) {

@@ -4,6 +4,7 @@ import { creerModeles } from './modeles.js';
 import { creerLumiere } from './lumiere.js';
 import { creerPizza } from './pizza.js';
 import { creerPlat } from './plat.js';
+import { creerVaisselle } from './vaisselle.js';
 
 const CHAMP = 20; // degrés
 const NEUTRE = { env: 0.62, cle: 2.7, teinte: '#fff4e4', rebond: 0.35 }; // la lumière sans style, celle du catalogue
@@ -20,7 +21,7 @@ export function creerMoteur(canvas, { transparent = false, ombre = 2048, plafond
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(CHAMP, 1, 1, 100);
   const lumiere = creerLumiere(renderer, scene, { ombre });
-  const modeles = creerModeles(renderer, { plafond });
+  const modeles = creerModeles(renderer, { plafond }), vaisselle = creerVaisselle(renderer);
   let fond = null, reglee = null;
   /** Change d'univers : le fond et la lumière ; les pizzas restent en mémoire. */
   const habiller = (f, reglage) => { fond?.jeter(); fond = f; if (f) scene.add(f.mesh); if (reglage) { reglee = reglage; lumiere.regler(reglage); } };
@@ -28,13 +29,13 @@ export function creerMoteur(canvas, { transparent = false, ombre = 2048, plafond
   const pizzas = new Map(); // id -> promesse
   const pretes = new Map(), envoyees = new WeakSet();
   // iOS réinitialise la carte graphique quand la mémoire manque. Tout ce qui est chargé est alors jeté ; ce qui était en route est abandonné.
-  let perdu = false, epoque = 0, rompre = null, rupture = null;
+  let dressee = null, perdu = false, epoque = 0, rompre = null, rupture = null;
   const armer = () => { rupture = new Promise((_, non) => { rompre = non; }); rupture.catch(() => {}); }; armer();
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault(); perdu = true; epoque++; rompre(new Error('carte graphique réinitialisée')); armer();
-    for (const p of pretes.values()) p.groupe.removeFromParent(); pizzas.clear(); pretes.clear(); modeles.oublier(); surPerte?.();
+    for (const p of pretes.values()) p.groupe.removeFromParent(); pizzas.clear(); pretes.clear(); modeles.oublier(); const v = vaisselle.oublier(); if (v) dressee = () => vaisselle.dresser(v); surPerte?.();
   });
-  canvas.addEventListener('webglcontextrestored', () => { lumiere.renaitre(); perdu = false; surRetour?.(); });
+  canvas.addEventListener('webglcontextrestored', () => { lumiere.renaitre(); perdu = false; dressee?.(); dressee = null; surRetour?.(); });
   const image = () => new Promise((f) => { requestAnimationFrame(f); setTimeout(f, 60); });
 
   // Envoi des textures et compilation tout de suite : rien ne doit rester à faire pendant un geste. Une texture par image, pour ne pas saccader.
@@ -49,7 +50,7 @@ export function creerMoteur(canvas, { transparent = false, ombre = 2048, plafond
     if (!pizzas.has(recette.id)) {
       const moi = epoque, encore = () => { if (moi !== epoque) throw new Error('carte graphique réinitialisée'); };
       const p = Promise.race([rupture, (async () => {
-        const p = recette.plat ? await creerPlat(modeles, recette) : await creerPizza(modeles, recette, preparer).catch((e) => { // une alternative illisible ne doit pas priver de pizza : on revient à la référence
+        const p = recette.plat ? await creerPlat(modeles, recette, vaisselle) : await creerPizza(modeles, recette, preparer).catch((e) => { // une alternative illisible ne doit pas priver de pizza : on revient à la référence
           if (!recette.version || recette.version === recette.pose) throw e; recette.version = recette.pose; return creerPizza(modeles, recette, preparer);
         });
         encore(); p.groupe.visible = false; scene.add(p.groupe); await preparer(p.groupe);
@@ -94,8 +95,8 @@ export function creerMoteur(canvas, { transparent = false, ombre = 2048, plafond
   /** Photo d'une pizza vue de dessus, sur fond transparent et sous la lumière du catalogue (le canevas doit être transparent) : une image carrée de `cote` px. L'appelant redessine sa vue juste après, dans la même image. */
   const photo = (id, cote) => {
     if (perdu || !pretes.has(id)) return null; const rayon = Math.min(L, H) / 2.16, k = renderer.domElement.width / L, c = document.createElement('canvas'); c.width = c.height = cote;
-    if (fond) fond.mesh.visible = false; if (reglee) lumiere.regler(NEUTRE); cadrer({ rayon, cx: L / 2, cy: H / 2, pente: 0.001 }); dessiner([{ id, x: 0, angle: 0 }]); if (fond) fond.mesh.visible = true; if (reglee) lumiere.regler(reglee);
+    if (fond) fond.mesh.visible = false; const p = pretes.get(id); if (p.assiette) p.assiette.visible = false; if (reglee) lumiere.regler(NEUTRE); cadrer({ rayon, cx: L / 2, cy: H / 2, pente: 0.001 }); dessiner([{ id, x: 0, angle: 0 }]); if (fond) fond.mesh.visible = true; if (p.assiette) p.assiette.visible = true; if (reglee) lumiere.regler(reglee);
     const g = c.getContext('2d'), d = 2.12 * rayon; g.imageSmoothingQuality = 'high'; g.drawImage(renderer.domElement, (L / 2 - d / 2) * k, (H / 2 - d / 2) * k, d * k, d * k, 0, 0, cote, cote); return c.toDataURL('image/webp', 0.86);
   };
-  return { photo, renderer, scene, camera, lumiere, modeles, charger, garder, get perdu() { return perdu; }, pretes, taille, cadrer, dessiner, habiller };
+  return { photo, dresser: (id) => vaisselle.dresser(id), renderer, scene, camera, lumiere, modeles, charger, garder, get perdu() { return perdu; }, pretes, taille, cadrer, dessiner, habiller };
 }

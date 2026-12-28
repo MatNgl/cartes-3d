@@ -555,6 +555,637 @@
      "model": null
     }
    ]
+  },
+  "complete": {
+   "name": "La Complète",
+   "dish": "complete",
+   "cuisine": "galette",
+   "type": "galette",
+   "ing": [
+    {
+     "id": "ham",
+     "label": "Jambon blanc",
+     "model": null
+    },
+    {
+     "id": "emmental",
+     "label": "Emmental",
+     "model": null
+    },
+    {
+     "id": "egg",
+     "label": "Œuf miroir",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_galette",
+     "id": "galette",
+     "bas": 0,
+     "haut": 0.1073,
+     "epaisseur": 0.009
+    },
+    {
+     "noeud": "01_ham",
+     "id": "ham",
+     "bas": 0.0122,
+     "haut": 0.0574,
+     "epaisseur": 0.008
+    },
+    {
+     "noeud": "02_emmental",
+     "id": "emmental",
+     "bas": 0.0108,
+     "haut": 0.0659,
+     "epaisseur": 0.019
+    },
+    {
+     "noeud": "03_egg",
+     "id": "egg",
+     "bas": 0.0108,
+     "haut": 0.1221,
+     "epaisseur": 0.057
+    }
+   ]
+  },
+  "savoyarde": {
+   "name": "La Savoyarde",
+   "dish": "savoyarde",
+   "cuisine": "galette",
+   "type": "galette",
+   "ing": [
+    {
+     "id": "potato",
+     "label": "Pommes de terre",
+     "model": null
+    },
+    {
+     "id": "mushroom",
+     "label": "Champignons",
+     "model": null
+    },
+    {
+     "id": "lardons",
+     "label": "Lardons",
+     "model": null
+    },
+    {
+     "id": "raclette",
+     "label": "Raclette",
+     "model": null
+    },
+    {
+     "id": "egg",
+     "label": "Œuf miroir",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_galette",
+     "id": "galette",
+     "bas": 0,
+     "haut": 0.1051,
+     "epaisseur": 0.009
+    },
+    {
+     "noeud": "01_potato",
+     "id": "potato",
+     "bas": 0.009,
+     "haut": 0.1113,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "02_mushroom",
+     "id": "mushroom",
+     "bas": 0.0154,
+     "haut": 0.1322,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "03_lardons",
+     "id": "lardons",
+     "bas": 0.0083,
+     "haut": 0.174,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "04_raclette",
+     "id": "raclette",
+     "bas": 0.0095,
+     "haut": 0.1157,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "05_egg",
+     "id": "egg",
+     "bas": 0.067,
+     "haut": 0.1357,
+     "epaisseur": 0
+    }
+   ]
+  },
+  "poulet_champignons": {
+   "name": "Poulet champignons",
+   "dish": "poulet_champignons",
+   "cuisine": "galette",
+   "type": "galette",
+   "ing": [
+    {
+     "id": "chicken",
+     "label": "Poulet effiloché",
+     "model": null
+    },
+    {
+     "id": "mushroom",
+     "label": "Champignons",
+     "model": null
+    },
+    {
+     "id": "emmental",
+     "label": "Emmental",
+     "model": null
+    },
+    {
+     "id": "egg",
+     "label": "Œuf miroir",
+     "model": null
+    },
+    {
+     "id": "cream",
+     "label": "Crème fraîche",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_galette",
+     "id": "galette",
+     "bas": 0,
+     "haut": 0.112,
+     "epaisseur": 0.009
+    },
+    {
+     "noeud": "01_chicken",
+     "id": "chicken",
+     "bas": 0.0052,
+     "haut": 0.1502,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "02_mushroom",
+     "id": "mushroom",
+     "bas": 0.0085,
+     "haut": 0.1126,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "03_emmental",
+     "id": "emmental",
+     "bas": 0.0103,
+     "haut": 0.1444,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "04_egg",
+     "id": "egg",
+     "bas": 0.0529,
+     "haut": 0.1208,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "05_cream",
+     "id": "cream",
+     "bas": 0.0311,
+     "haut": 0.1465,
+     "epaisseur": 0
+    }
+   ]
+  },
+  "forestiere": {
+   "name": "La Forestière",
+   "dish": "forestiere",
+   "cuisine": "galette",
+   "type": "galette",
+   "ing": [
+    {
+     "id": "mushroom",
+     "label": "Champignons",
+     "model": null
+    },
+    {
+     "id": "lardons",
+     "label": "Lardons",
+     "model": null
+    },
+    {
+     "id": "emmental",
+     "label": "Emmental",
+     "model": null
+    },
+    {
+     "id": "cream",
+     "label": "Crème fraîche",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_galette",
+     "id": "galette",
+     "bas": 0,
+     "haut": 0.1059,
+     "epaisseur": 0.009
+    },
+    {
+     "noeud": "01_mushroom",
+     "id": "mushroom",
+     "bas": 0.008,
+     "haut": 0.1229,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "02_lardons",
+     "id": "lardons",
+     "bas": 0.0071,
+     "haut": 0.129,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "03_emmental",
+     "id": "emmental",
+     "bas": 0.01,
+     "haut": 0.1147,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "04_cream",
+     "id": "cream",
+     "bas": 0.0317,
+     "haut": 0.0778,
+     "epaisseur": 0
+    }
+   ]
+  },
+  "paysanne": {
+   "name": "La Paysanne",
+   "dish": "paysanne",
+   "cuisine": "galette",
+   "type": "galette",
+   "ing": [
+    {
+     "id": "onion_confit",
+     "label": "Oignons confits",
+     "model": null
+    },
+    {
+     "id": "lardons",
+     "label": "Lardons",
+     "model": null
+    },
+    {
+     "id": "emmental",
+     "label": "Emmental",
+     "model": null
+    },
+    {
+     "id": "egg",
+     "label": "Œuf miroir",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_galette",
+     "id": "galette",
+     "bas": -0.0001,
+     "haut": 0.1044,
+     "epaisseur": 0.009
+    },
+    {
+     "noeud": "01_onion_confit",
+     "id": "onion_confit",
+     "bas": 0.0096,
+     "haut": 0.1076,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "02_lardons",
+     "id": "lardons",
+     "bas": 0.0081,
+     "haut": 0.143,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "03_emmental",
+     "id": "emmental",
+     "bas": 0.0087,
+     "haut": 0.1127,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "04_egg",
+     "id": "egg",
+     "bas": 0.0588,
+     "haut": 0.1232,
+     "epaisseur": 0
+    }
+   ]
+  },
+  "chevre_miel": {
+   "name": "Chèvre et miel",
+   "dish": "chevre_miel",
+   "cuisine": "galette",
+   "type": "galette",
+   "ing": [
+    {
+     "id": "spinach",
+     "label": "Épinards",
+     "model": null
+    },
+    {
+     "id": "goat_cheese",
+     "label": "Chèvre",
+     "model": null
+    },
+    {
+     "id": "walnut",
+     "label": "Noix",
+     "model": null
+    },
+    {
+     "id": "honey",
+     "label": "Miel",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_galette",
+     "id": "galette",
+     "bas": 0,
+     "haut": 0.1089,
+     "epaisseur": 0.009
+    },
+    {
+     "noeud": "01_spinach",
+     "id": "spinach",
+     "bas": 0.013,
+     "haut": 0.1045,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "02_goat_cheese",
+     "id": "goat_cheese",
+     "bas": 0.0099,
+     "haut": 0.1088,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "03_walnut",
+     "id": "walnut",
+     "bas": 0.0383,
+     "haut": 0.1379,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "04_honey",
+     "id": "honey",
+     "bas": 0.034,
+     "haut": 0.136,
+     "epaisseur": 0
+    }
+   ]
+  },
+  "oceane": {
+   "name": "L’Océane",
+   "dish": "oceane",
+   "cuisine": "galette",
+   "type": "galette",
+   "ing": [
+    {
+     "id": "spinach",
+     "label": "Épinards",
+     "model": null
+    },
+    {
+     "id": "smoked_salmon",
+     "label": "Saumon fumé",
+     "model": null
+    },
+    {
+     "id": "cream",
+     "label": "Crème fraîche",
+     "model": null
+    },
+    {
+     "id": "lemon",
+     "label": "Citron",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_galette",
+     "id": "galette",
+     "bas": 0.0001,
+     "haut": 0.1039,
+     "epaisseur": 0.009
+    },
+    {
+     "noeud": "01_spinach",
+     "id": "spinach",
+     "bas": 0.0145,
+     "haut": 0.0906,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "02_smoked_salmon",
+     "id": "smoked_salmon",
+     "bas": 0.0236,
+     "haut": 0.1557,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "03_cream",
+     "id": "cream",
+     "bas": 0.0101,
+     "haut": 0.0622,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "04_lemon",
+     "id": "lemon",
+     "bas": 0.0594,
+     "haut": 0.1301,
+     "epaisseur": 0
+    }
+   ]
+  },
+  "guemene": {
+   "name": "La Guémené",
+   "dish": "guemene",
+   "cuisine": "galette",
+   "type": "galette",
+   "ing": [
+    {
+     "id": "onion_confit",
+     "label": "Oignons confits",
+     "model": null
+    },
+    {
+     "id": "andouille",
+     "label": "Andouille de Guémené",
+     "model": null
+    },
+    {
+     "id": "cream",
+     "label": "Crème fraîche",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_galette",
+     "id": "galette",
+     "bas": 0,
+     "haut": 0.1133,
+     "epaisseur": 0.009
+    },
+    {
+     "noeud": "01_onion_confit",
+     "id": "onion_confit",
+     "bas": 0.0181,
+     "haut": 0.101,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "02_andouille",
+     "id": "andouille",
+     "bas": 0.005,
+     "haut": 0.0803,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "03_cream",
+     "id": "cream",
+     "bas": 0.0082,
+     "haut": 0.0595,
+     "epaisseur": 0
+    }
+   ]
+  },
+  "caramel": {
+   "name": "Caramel beurre salé",
+   "dish": "caramel",
+   "cuisine": "galette",
+   "type": "crepe",
+   "ing": [
+    {
+     "id": "caramel",
+     "label": "Caramel au beurre salé",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_crepe",
+     "id": "crepe",
+     "bas": 0,
+     "haut": 0.1049,
+     "epaisseur": 0.08
+    },
+    {
+     "noeud": "01_caramel",
+     "id": "caramel",
+     "bas": 0.0485,
+     "haut": 0.1071,
+     "epaisseur": 0.015
+    }
+   ]
+  },
+  "choco_noisette": {
+   "name": "Chocolat noisette",
+   "dish": "choco_noisette",
+   "cuisine": "galette",
+   "type": "crepe",
+   "ing": [
+    {
+     "id": "chocolate",
+     "label": "Chocolat noisette",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_crepe",
+     "id": "crepe",
+     "bas": 0,
+     "haut": 0.1179,
+     "epaisseur": 0.08
+    },
+    {
+     "noeud": "01_chocolate",
+     "id": "chocolate",
+     "bas": 0.0519,
+     "haut": 0.114,
+     "epaisseur": 0.013
+    }
+   ]
+  },
+  "choco_banane": {
+   "name": "Chocolat banane",
+   "dish": "choco_banane",
+   "cuisine": "galette",
+   "type": "crepe",
+   "ing": [
+    {
+     "id": "chocolate",
+     "label": "Chocolat noisette",
+     "model": null
+    },
+    {
+     "id": "banana",
+     "label": "Banane",
+     "model": null
+    },
+    {
+     "id": "chocolate",
+     "label": "Chocolat noisette",
+     "model": null
+    }
+   ],
+   "etages": [
+    {
+     "noeud": "00_crepe",
+     "id": "crepe",
+     "bas": 0,
+     "haut": 0.1078,
+     "epaisseur": 0.08
+    },
+    {
+     "noeud": "01_chocolate",
+     "id": "chocolate",
+     "bas": 0.0513,
+     "haut": 0.1026,
+     "epaisseur": 0.01
+    },
+    {
+     "noeud": "02_banana",
+     "id": "banana",
+     "bas": 0.0576,
+     "haut": 0.2274,
+     "epaisseur": 0
+    },
+    {
+     "noeud": "03_chocolate",
+     "id": "chocolate",
+     "bas": 0.0525,
+     "haut": 0.2293,
+     "epaisseur": 0.008
+    }
+   ]
   }
  },
  "supplements": {
@@ -735,7 +1366,7 @@
    }
   ]
  },
- "version": "2.11.1",
+ "version": "2.16.0",
  "prend": [
   "pizza:margherita",
   "pizza:quattro",
@@ -753,7 +1384,18 @@
   "plat:tiramisu",
   "plat:panna_cotta",
   "plat:spritz",
-  "plat:coca_cola"
+  "plat:coca_cola",
+  "plat:complete",
+  "plat:savoyarde",
+  "plat:poulet_champignons",
+  "plat:forestiere",
+  "plat:paysanne",
+  "plat:chevre_miel",
+  "plat:oceane",
+  "plat:guemene",
+  "plat:caramel",
+  "plat:choco_noisette",
+  "plat:choco_banane"
  ],
  "fichiers": {
   "models/layouts/margherita.json": "473fdf15",
@@ -978,7 +1620,18 @@
   "models/plats/tiramisu.glb": "b95cdcbb",
   "models/plats/panna_cotta.glb": "11bc6d77",
   "models/plats/spritz.glb": "0ed63ca5",
-  "models/plats/coca_cola.glb": "dd6279ce"
+  "models/plats/coca_cola.glb": "dd6279ce",
+  "models/plats/complete.glb": "4fb66130",
+  "models/plats/savoyarde.glb": "d74d2a67",
+  "models/plats/poulet_champignons.glb": "213dcc32",
+  "models/plats/forestiere.glb": "07159844",
+  "models/plats/paysanne.glb": "fd3e4c88",
+  "models/plats/chevre_miel.glb": "91cfdeb0",
+  "models/plats/oceane.glb": "b59a3284",
+  "models/plats/guemene.glb": "8bdf72a7",
+  "models/plats/caramel.glb": "177e17af",
+  "models/plats/choco_noisette.glb": "c058c067",
+  "models/plats/choco_banane.glb": "e1b7e417"
  },
  "sorties": {
   "models/layouts/margherita.json": "5e865810",
@@ -1203,6 +1856,17 @@
   "models/plats/tiramisu.glb": "824a5910",
   "models/plats/panna_cotta.glb": "421ce367",
   "models/plats/spritz.glb": "e6a2a19c",
-  "models/plats/coca_cola.glb": "1ceea290"
+  "models/plats/coca_cola.glb": "1ceea290",
+  "models/plats/complete.glb": "b63cdd5c",
+  "models/plats/savoyarde.glb": "b8a94b24",
+  "models/plats/poulet_champignons.glb": "a3d02711",
+  "models/plats/forestiere.glb": "68540ac7",
+  "models/plats/paysanne.glb": "3cce6845",
+  "models/plats/chevre_miel.glb": "0b3fe955",
+  "models/plats/oceane.glb": "cdfafb24",
+  "models/plats/guemene.glb": "eaf4d5ab",
+  "models/plats/caramel.glb": "3fbc6a7f",
+  "models/plats/choco_noisette.glb": "5fbe3312",
+  "models/plats/choco_banane.glb": "2648b376"
  }
 }

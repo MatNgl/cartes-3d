@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr" data-cuisine="galette">
+<head>
+<meta charset="utf-8">
+<title>La roue des galettes | Cartes 3D</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Galettes et crêpes en 3D, dans leur assiette, en six styles bretons.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Cartes 3D">
+<meta property="og:url" content="https://matngl.github.io/cartes-3d/roue/galettes.html">
+<meta property="og:title" content="La roue des galettes">
+<meta property="og:description" content="Galettes et crêpes en 3D, dans leur assiette, en six styles bretons.">
+<meta property="og:image" content="https://matngl.github.io/cartes-3d/roue/img/partage-galettes.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Une galette bretonne dans son assiette">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="./icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icone-180.png">
+<style>html,body{background:#000}</style>
+</head>
+<body>
+<nav id="sommaire" aria-label="Choisir un style" hidden></nav>
+<div id="site" hidden>
+  <canvas id="ciel" aria-hidden="true"></canvas>
+  <div id="fixes" aria-hidden="true" hidden></div>
+  <main id="mer" aria-roledescription="carrousel" aria-label="La carte">
+    <div class="verre"></div>
+    <div class="eclats" aria-hidden="true"></div>
+    <div class="texte" aria-hidden="true"><div class="noms"></div><div class="garnitures"></div><div class="prix"></div><div class="repere"></div></div>
+    <div class="lecture"><p id="annonce" aria-live="polite"></p><button type="button" id="avant">Précédente</button><button type="button" id="apres">Suivante</button></div>
+    <button type="button" class="poignee" aria-expanded="true" aria-label="Informations de la galette"></button>
+    <div class="duo"><button type="button" class="bouton vide" id="perso">Personnaliser</button><div class="rangee"></div></div>
+  </main>
+  <div id="detail" role="dialog" aria-labelledby="titre-detail" hidden>
+    <section class="fiche defile"><h2 class="titre" id="titre-detail" tabindex="-1"></h2><p class="cout chiffre"></p><p class="avec"></p><dl></dl><div class="carte-libre" hidden></div><div class="duo"><button type="button" class="bouton vide" id="composer"></button><div class="rangee"></div></div></section>
+  </div>
+  <a class="enseigne" href="#" title="Revenir au choix des styles"></a>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

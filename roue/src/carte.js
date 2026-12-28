@@ -6,6 +6,8 @@
 import { recettes, supplements as banque } from '../aliments.json';
 import { PRIX, SUPPLEMENTS as PRIX_SUPPLEMENTS } from '../../src/commun/prix.js';
 import { servi } from '../../src/commun/resto.js';
+import { CUISINE } from './cuisine.js';
+import { GALETTES, ORDRE_GALETTES, nomDe } from './galettes.js';
 
 // Les suppléments : leur nom, par identifiant de la banque. Quelle pizza en propose, et où ils se posent, vient de la banque (clé « supplements »).
 export const SUPPLEMENTS = { // dans l'ordre où on les propose
@@ -65,8 +67,11 @@ const PIZZAS = SITE.map(({ id, ecrits, noms = {}, ...propre }) => {
   return { id, famille: 'pizze', nom: name, prix: PRIX[id], retirables, supplements, pate: base, pose: id, garnitures: [...new Set(ing.filter((i) => i.model).map((i) => i.model))], ingredients: Object.values(ecrits), ...propre };
 });
 /** Les pizzas d'abord : la roue s'ouvre sur elles. Elle tourne en boucle, donc les familles se suivent bien dans l'ordre du repas. */
-export const CARTE = [...PIZZAS, ...PLATS.map((p) => ({ angle: 0, forme: 'ronde', ...p, plat: recettes[p.id].dish, prix: PRIX[p.id], pose: p.id, garnitures: [], retirables: [], supplements: [] }))].filter((r) => servi(r.id)); // en démo, le restaurant choisit ses plats
-export const FAMILLES = ORDRE.map(([id, nom]) => ({ id, nom, produits: CARTE.filter((r) => r.famille === id) })).filter((f) => f.produits.length);
+const majuscule = (t) => t[0].toUpperCase() + t.slice(1);
+/** Une galette : une assiette, et des ingrédients qu'on peut retirer un par un (les étages de sa recette). */
+const galette = (r) => { const { dish, ing } = recettes[r.id], L = [...new Set(ing.map((i) => i.id))]; return { angle: 0, forme: 'galette', ...r, plat: dish, prix: PRIX[r.id], pose: r.id, garnitures: [], ingredients: L.map((i, k) => (k ? nomDe(i) : majuscule(nomDe(i)))), retirables: L.length > 1 ? L.map((id) => ({ id, nom: nomDe(id) })) : [], supplements: [] }; };
+export const CARTE = (CUISINE === 'galette' ? GALETTES.map(galette) : [...PIZZAS, ...PLATS.map((p) => ({ angle: 0, forme: 'ronde', ...p, plat: recettes[p.id].dish, prix: PRIX[p.id], pose: p.id, garnitures: [], retirables: [], supplements: [] }))]).filter((r) => servi(r.id)); // en démo, le restaurant choisit ses plats
+export const FAMILLES = (CUISINE === 'galette' ? ORDRE_GALETTES : ORDRE).map(([id, nom]) => ({ id, nom, produits: CARTE.filter((r) => r.famille === id) })).filter((f) => f.produits.length);
 export const N = CARTE.length;
 export const modulo = (k) => ((k % N) + N) % N;
-export const PLATS_SITE = PLATS;
+export const PLATS_SITE = [...PLATS, ...GALETTES];

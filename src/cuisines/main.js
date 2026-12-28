@@ -22,6 +22,7 @@ function accueil(c, commander) {
 }
 function poke() { const page = el('div', 'page'); document.title = 'Poké | Cartes 3D'; page.append(barre('poke'), el('main', 'bientot', `${dessiner({ type: 'simple', dessin: 'bol' })}<h1>Le poké arrive</h1><p>Un bol à composer soi-même, ingrédient par ingrédient. Il vient après les burgers et les galettes.</p>`)); app.replaceChildren(page); }
 function router() {
+  if (location.hash.startsWith('#galette')) return location.replace(`roue/galettes.html${location.search}`); // les galettes ont leurs propres pages
   const [c, t, x, y] = location.hash.slice(1).split('/'), th = THEMES[c]?.find((s) => s.id === t);
   if (th) { if (ou !== `${c}/${t}`) { style?.jeter(); style = creerStyle(c, th); app.replaceChildren(style.el); th.police().catch(() => {}); ou = `${c}/${t}`; } if (x === 'commande') style.aller(y ? 'fiche' : 'liste', y); else style.aller('carte', x); return; }
   style?.jeter(); style = null; ou = ''; if (c === 'poke') return poke(); accueil(THEMES[c] ? c : 'burger', t === 'commande');
