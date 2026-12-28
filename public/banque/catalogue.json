@@ -1,5 +1,5 @@
 {
- "version": "2.15.0",
+ "version": "2.16.0",
  "anciens": {
   "pizza:margherita_design": "pizza:margherita",
   "pizza:quattro_design": "pizza:quattro",
@@ -1529,6 +1529,95 @@
    }
   },
   {
+   "id": "chevre_miel",
+   "cle": "plat:chevre_miel",
+   "type": "plat",
+   "nom": "Chèvre et miel",
+   "fichiers": {
+    "models/plats/chevre_miel.glb": "91cfdeb0"
+   },
+   "poids": 1472084,
+   "triangles": 50200,
+   "formes": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "pizzas": [],
+   "recette": {
+    "name": "Chèvre et miel",
+    "dish": "chevre_miel",
+    "cuisine": "galette",
+    "type": "galette",
+    "ing": [
+     {
+      "id": "spinach",
+      "label": "Épinards",
+      "model": null
+     },
+     {
+      "id": "goat_cheese",
+      "label": "Chèvre",
+      "model": null
+     },
+     {
+      "id": "walnut",
+      "label": "Noix",
+      "model": null
+     },
+     {
+      "id": "honey",
+      "label": "Miel",
+      "model": null
+     }
+    ],
+    "etages": [
+     {
+      "noeud": "00_galette",
+      "id": "galette",
+      "bas": 0,
+      "haut": 0.1089,
+      "epaisseur": 0.009
+     },
+     {
+      "noeud": "01_spinach",
+      "id": "spinach",
+      "bas": 0.013,
+      "haut": 0.1045,
+      "epaisseur": 0
+     },
+     {
+      "noeud": "02_goat_cheese",
+      "id": "goat_cheese",
+      "bas": 0.0099,
+      "haut": 0.1088,
+      "epaisseur": 0
+     },
+     {
+      "noeud": "03_walnut",
+      "id": "walnut",
+      "bas": 0.0383,
+      "haut": 0.1379,
+      "epaisseur": 0
+     },
+     {
+      "noeud": "04_honey",
+      "id": "honey",
+      "bas": 0.034,
+      "haut": 0.136,
+      "epaisseur": 0
+     }
+    ]
+   },
+   "photos": {
+    "img/chevre_miel.webp": "8353ed22",
+    "img/dessus/chevre_miel.webp": "2d9e9e0b",
+    "img/dessus/chevre_miel-s.webp": "eb45ac4a"
+   }
+  },
+  {
    "id": "choco_banane",
    "cle": "plat:choco_banane",
    "type": "plat",
@@ -2430,6 +2519,171 @@
    }
   },
   {
+   "id": "forestiere",
+   "cle": "plat:forestiere",
+   "type": "plat",
+   "nom": "La Forestière",
+   "fichiers": {
+    "models/plats/forestiere.glb": "07159844"
+   },
+   "poids": 1456516,
+   "triangles": 42041,
+   "formes": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "pizzas": [],
+   "recette": {
+    "name": "La Forestière",
+    "dish": "forestiere",
+    "cuisine": "galette",
+    "type": "galette",
+    "ing": [
+     {
+      "id": "mushroom",
+      "label": "Champignons",
+      "model": null
+     },
+     {
+      "id": "lardons",
+      "label": "Lardons",
+      "model": null
+     },
+     {
+      "id": "emmental",
+      "label": "Emmental",
+      "model": null
+     },
+     {
+      "id": "cream",
+      "label": "Crème fraîche",
+      "model": null
+     }
+    ],
+    "etages": [
+     {
+      "noeud": "00_galette",
+      "id": "galette",
+      "bas": 0,
+      "haut": 0.1059,
+      "epaisseur": 0.009
+     },
+     {
+      "noeud": "01_mushroom",
+      "id": "mushroom",
+      "bas": 0.008,
+      "haut": 0.1229,
+      "epaisseur": 0
+     },
+     {
+      "noeud": "02_lardons",
+      "id": "lardons",
+      "bas": 0.0071,
+      "haut": 0.129,
+      "epaisseur": 0
+     },
+     {
+      "noeud": "03_emmental",
+      "id": "emmental",
+      "bas": 0.01,
+      "haut": 0.1147,
+      "epaisseur": 0
+     },
+     {
+      "noeud": "04_cream",
+      "id": "cream",
+      "bas": 0.0317,
+      "haut": 0.0778,
+      "epaisseur": 0
+     }
+    ]
+   },
+   "photos": {
+    "img/forestiere.webp": "12ae4a2d",
+    "img/dessus/forestiere.webp": "bf545afb",
+    "img/dessus/forestiere-s.webp": "3a0dd6c7"
+   }
+  },
+  {
+   "id": "guemene",
+   "cle": "plat:guemene",
+   "type": "plat",
+   "nom": "La Guémené",
+   "fichiers": {
+    "models/plats/guemene.glb": "8bdf72a7"
+   },
+   "poids": 1405764,
+   "triangles": 36751,
+   "formes": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "pizzas": [],
+   "recette": {
+    "name": "La Guémené",
+    "dish": "guemene",
+    "cuisine": "galette",
+    "type": "galette",
+    "ing": [
+     {
+      "id": "onion_confit",
+      "label": "Oignons confits",
+      "model": null
+     },
+     {
+      "id": "andouille",
+      "label": "Andouille de Guémené",
+      "model": null
+     },
+     {
+      "id": "cream",
+      "label": "Crème fraîche",
+      "model": null
+     }
+    ],
+    "etages": [
+     {
+      "noeud": "00_galette",
+      "id": "galette",
+      "bas": 0,
+      "haut": 0.1133,
+      "epaisseur": 0.009
+     },
+     {
+      "noeud": "01_onion_confit",
+      "id": "onion_confit",
+      "bas": 0.0181,
+      "haut": 0.101,
+      "epaisseur": 0
+     },
+     {
+      "noeud": "02_andouille",
+      "id": "andouille",
+      "bas": 0.005,
+      "haut": 0.0803,
+      "epaisseur": 0
+     },
+     {
+      "noeud": "03_cream",
+      "id": "cream",
+      "bas": 0.0082,
+      "haut": 0.0595,
+      "epaisseur": 0
+     }
+    ]
+   },
+   "photos": {
+    "img/guemene.webp": "5505cd61",
+    "img/dessus/guemene.webp": "6f96307f",
+    "img/dessus/guemene-s.webp": "8a31a77e"
+   }
+  },
+  {
    "id": "lasagne",
    "cle": "plat:lasagne",
    "type": "plat",
@@ -2679,6 +2933,95 @@
    }
   },
   {
+   "id": "oceane",
+   "cle": "plat:oceane",
+   "type": "plat",
+   "nom": "L’Océane",
+   "fichiers": {
+    "models/plats/oceane.glb": "b59a3284"
+   },
+   "poids": 1423976,
+   "triangles": 50930,
+   "formes": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "pizzas": [],
+   "recette": {
+    "name": "L’Océane",
+    "dish": "oceane",
+    "cuisine": "galette",
+    "type": "galette",
+    "ing": [
+     {
+      "id": "spinach",
+      "label": "Épinards",
+      "model": null
+     },
+     {
+      "id": "smoked_salmon",
+      "label": "Saumon fumé",
+      "model": null
+     },
+     {
+      "id": "cream",
+      "label": "Crème fraîche",
+      "model": null
+     },
+     {
+      "id": "lemon",
+      "label": "Citron",
+      "model": null
+     }
+    ],
+    "etages": [
+     {
+      "noeud": "00_galette",
+      "id": "galette",
+      "bas": 0.0001,
+      "haut": 0.1039,
+      "epaisseur": 0.009
+     },
+     {
+      "noeud": "01_spinach",
+      "id": "spinach",
+      "bas": 0.0145,
+      "haut": 0.0906,
+      "epaisseur": 0
+     },
+     {
+      "noeud": "02_smoked_salmon",
+      "id": "smoked_salmon",
+      "bas": 0.0236,
+      "haut": 0.1557,
+      "epaisseur": 0
+     },
+     {
+      "noeud": "03_cream",
+      "id": "cream",
+      "bas": 0.0101,
+      "haut": 0.0622,
+      "epaisseur": 0
+     },
+     {
+      "noeud": "04_lemon",
+      "id": "lemon",
+      "bas": 0.0594,
+      "haut": 0.1301,
+      "epaisseur": 0
+     }
+    ]
+   },
+   "photos": {
+    "img/oceane.webp": "3154f751",
+    "img/dessus/oceane.webp": "b7c172cb",
+    "img/dessus/oceane-s.webp": "9b9e4e13"
+   }
+  },
+  {
    "id": "panna_cotta",
    "cle": "plat:panna_cotta",
    "type": "plat",
@@ -2739,6 +3082,95 @@
     "img/panna_cotta.webp": "a28e4bc1",
     "img/dessus/panna_cotta.webp": "afe6dd8b",
     "img/dessus/panna_cotta-s.webp": "3c191277"
+   }
+  },
+  {
+   "id": "paysanne",
+   "cle": "plat:paysanne",
+   "type": "plat",
+   "nom": "La Paysanne",
+   "fichiers": {
+    "models/plats/paysanne.glb": "fd3e4c88"
+   },
+   "poids": 1452480,
+   "triangles": 50978,
+   "formes": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "pizzas": [],
+   "recette": {
+    "name": "La Paysanne",
+    "dish": "paysanne",
+    "cuisine": "galette",
+    "type": "galette",
+    "ing": [
+     {
+      "id": "onion_confit",
+      "label": "Oignons confits",
+      "model": null
+     },
+     {
+      "id": "lardons",
+      "label": "Lardons",
+      "model": null
+     },
+     {
+      "id": "emmental",
+      "label": "Emmental",
+      "model": null
+     },
+     {
+      "id": "egg",
+      "label": "Œuf miroir",
+      "model": null
+     }
+    ],
+    "etages": [
+     {
+      "noeud": "00_galette",
+      "id": "galette",
+      "bas": -0.0001,
+      "haut": 0.1044,
+      "epaisseur": 0.009
+     },
+     {
+      "noeud": "01_onion_confit",
+      "id": "onion_confit",
+      "bas": 0.0096,
+      "haut": 0.1076,
+      "epaisseur": 0
+     },
+     {
+      "noeud": "02_lardons",
+      "id": "lardons",
+      "bas": 0.0081,
+      "haut": 0.143,
+      "epaisseur": 0
+     },
+     {
+      "noeud": "03_emmental",
+      "id": "emmental",
+      "bas": 0.0087,
+      "haut": 0.1127,
+      "epaisseur": 0
+     },
+     {
+      "noeud": "04_egg",
+      "id": "egg",
+      "bas": 0.0588,
+      "haut": 0.1232,
+      "epaisseur": 0
+     }
+    ]
+   },
+   "photos": {
+    "img/paysanne.webp": "d20d1da9",
+    "img/dessus/paysanne.webp": "ec7d1972",
+    "img/dessus/paysanne-s.webp": "6eea38da"
    }
   },
   {

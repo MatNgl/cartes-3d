@@ -13,7 +13,7 @@ import { THEMES } from './themes.js';
 
 const app = document.getElementById('app'); let style = null, ou = '', redire = () => {}; const champ = creerNom(() => redire());
 const el = (n, cls = '', dedans = '') => { const e = document.createElement(n); if (cls) e.className = cls; e.innerHTML = dedans; return e; };
-const VEDETTES = { burger: ['classic_cheese', 'bacon_bbq', 'double_smash', 'montagnard'], galette: ['complete', 'savoyarde', 'poulet_champignons', 'caramel', 'choco_banane', 'choco_noisette'] };
+const VEDETTES = { burger: ['classic_cheese', 'bacon_bbq', 'double_smash', 'montagnard'], galette: ['complete', 'oceane', 'savoyarde', 'caramel', 'chevre_miel', 'choco_banane'] };
 function barre(c, changer) { const b = el('header', 'barre barre--seule'); b.append(creerCuisines({ base: './', ici: c })); if (!changer) return b; const i = creerCommande(changer); b.append(i.el); b.peindre = i.peindre; return b; }
 function accueil(c, commander) {
   const noms = [], titre = CUISINES.find((x) => x.id === c).nom, page = el('div', 'page'), b = barre(c, (oui) => { location.hash = oui ? `#${c}/commande` : `#${c}`; }), corps = el('main', 'bandes', `<h1 class="vh">${titre}, choisir un style</h1>`); b.peindre(commander); document.title = `${titre} | Cartes 3D`;
