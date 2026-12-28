@@ -28,16 +28,21 @@ Un bouton en haut des accueils (`src/commun/cuisines.js`) choisit la cuisine : i
 
 **Les galettes** partagent tout le code de La roue et de Vue de haut ; `<html data-cuisine="galette">` choisit leur carte (`roue/src/galettes.js`), leurs styles (`roue/src/styles/galettes/`) et leurs lettres (`roue/src/galettes.css`). Chaque galette repose dans une vraie assiette en relief, peinte dans `roue/src/vaisselle.js`. Les images des plats, des assiettes et des décors se refont avec `node roue/scripts/galettes.cjs plats [id...]` ou `styles [style...]`, le serveur de développement ouvert.
 
-**Toute la carte** : dans La roue, glisser vers le haut (ou le bouton « Carte ») fait monter la liste des plats (`roue/src/menu.js`) ; en choisir un le fait grandir jusqu'au centre (`roue/src/envol.js`). Dans Vue de haut, le même geste ramène à la liste.
+**Toute la carte** : dans La roue, glisser vers le haut (ou le bouton « Carte ») fait monter la liste des plats (`src/commun/menu.js`) ; en choisir un le fait grandir jusqu'au centre (`roue/src/envol.js`). Dans Vue de haut, le même geste ramène à la liste.
 
-**Les burgers**, dans `src/cuisines/` :
+**Les burgers**, dans `src/cuisines/`. Le décor, la photo et la 3D ont une seule caméra (`monde.js`) : ils se superposent, et restent collés quand on ouvre un style depuis l'accueil.
 
-- `donnees.js` : les produits, leurs prix, leurs pièces, et ce qu'on peut retirer. Les identifiants sont ceux de la banque.
-- `themes.js`, `themes.css` : le décor, les couleurs, les lettres et la fiche de chaque style. `passages.js` : sa façon de changer de plat.
-- `style.js` : la page d'un style, la carte (`#burger/motel/<plat>`) et la commande (`#burger/motel/commande`). `panier.js` : un panier par cuisine, partagé par ses styles.
-- Les ingrédients d'un plat livré viennent de sa recette (`aliments.json`). Ce qu'on peut ajouter à un burger vient de `supplements`, dans le même fichier : seuls ceux qui ont un prix dans `PRIX_PLUS` (`donnees.js`) sont proposés, trois au plus par burger. Une pièce se pose à `bas` du pain du dessus + son propre `bas`, et le pain monte de son `epaisseur`.
-- `croquis.js` : les dessins qui tiennent la place des plats que la banque n'a pas encore livrés.
-- `scene3d.js` : la 3D. Elle s'allume **toute seule** pour un plat dès que `prendre.mjs` a mis sa recette dans `aliments.json` avec `dish` égal à son identifiant. Il faut `models/plats/<id>.glb`, et la photo dans `img/face` (burgers, accompagnements, boissons) ou `img/dessus` (galettes, crêpes). Les étages d'un burger viennent de sa recette (`etages`, de bas en haut : `noeud`, `id`, `epaisseur`) : ils servent à « Voir les couches » et à retirer un ingrédient. `epaisseur` est ce dont le dessus descend ; elle ne se mesure pas sur le modèle, où la sauce et le fromage coulent plus bas.
+- `donnees.js` : la carte, les prix, les suppléments. Un produit n'apparaît que lorsque la banque l'a livré (`prendre.mjs` a mis sa recette dans `aliments.json`, avec `dish` égal à son identifiant). Il lui faut `models/plats/<id>.glb`, `img/face/<id>.webp`, puis ses photos de scène (voir plus bas).
+- Les suppléments viennent de `supplements[<burger>]` dans `aliments.json` : leurs mesures changent d'un burger à l'autre. Seuls ceux qui ont un prix dans `PRIX_PLUS` sont proposés, trois au plus. Une pièce se pose à `bas` du pain du dessus + son propre `bas`, et le pain monte de son `epaisseur`.
+- `themes.js`, `themes.css` : pour chaque style, le décor, la lumière, la hauteur du regard, les couleurs et les lettres. `support.js` : l'assiette, le plateau ou la poêle, en relief.
+- `passages.js` : comment on change de burger. Celui de Flipper, en 3D, est dans `scene3d.js` (`devenir`).
+- `style.js` : la page d'un style (`#burger/motel/<burger>`), sa commande (`#burger/motel/commande/<burger>`), « Personnaliser » et les gestes. La carte entière est dans `src/commun/menu.js`, partagée avec La roue.
+- `scene3d.js` : la 3D. Les étages viennent de la recette (`etages`, de bas en haut : `noeud`, `id`, `epaisseur`) ; ils servent à « Voir les couches » et à retirer un ingrédient.
+
+Refaire les images des burgers :
+
+- les photos de scène, quand un burger, un support ou une lumière change : `node node_modules/vite/bin/vite.js --port 5188`, puis `node scripts/burgers.cjs 5188 [style...]` ;
+- les décors, avec Blender (`bpy`) : `python scripts/lieux/flipper.py 800 96 <sortie.png>` (de même `motel.py`, `fumoir.py`), puis réduire à 1820 × 1610 dans `public/img/lieux/<style>.webp`. Leur `pente` doit rester celle de `themes.js`.
 
 ## Lancer le site
 

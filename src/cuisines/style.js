@@ -1,79 +1,98 @@
-// Un style : la carte (un plat à la fois, en grand) et la commande (la liste, puis le plat ouvert avec ses ingrédients). Les deux partagent la même scène : le plat passe de l'une à l'autre sans disparaître.
+// Un style de burger. La même scène du début à la fin : le décor, le burger et son support, la fiche. En mode commande, la fiche gagne « Personnaliser » et « Ajouter ».
+// Glisser sur la fiche change de burger ; glisser vers le haut fait monter toute la carte ; en 3D, le doigt sur le burger le tourne.
 import { SAC } from '../commun/accueil.js';
+import { creerMenu } from '../commun/menu.js';
 import { ajuster, nomDe } from '../commun/resto.js';
-import { MAX } from '../commun/prix.js';
 import { fileUrl } from '../data/files.js';
-import { ajouts, CARTES, livre, MAX_PLUS, PIECES, prix, PRIX_PLUS, prixDe, retirables, texte, trouver } from './donnees.js';
-import { dessiner, retirer } from './croquis.js';
+import { regler3D, trois } from '../../roue/src/trois.js';
+import { ajouts, CARTES, MAX_PLUS, PIECES, prix, PRIX_PLUS, prixDe, retirables, texte, trouver } from './donnees.js';
+import { cadrer, entre, poserDecor, poserPhoto } from './monde.js';
 import { creerPanier, nombre } from './panier.js';
 import { calme, gsap, passer } from './passages.js';
 
-const el = (nom, cls = '', dedans = '') => { const e = document.createElement(nom); if (cls) e.className = cls; e.innerHTML = dedans; return e; }, trait = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, bouton = (cls, dedans, fait, dit) => { const b = el('button', cls, dedans); b.type = 'button'; b.onclick = fait; if (dit) b.setAttribute('aria-label', dit); return b; };
-export const vignette = (p, sans) => (livre(p) ? `<img src="${fileUrl(`img/${p.type === 'burger' || p.type === 'simple' ? 'face' : 'dessus'}/${p.id}.webp`)}" alt="" loading="lazy">` : dessiner(p, sans));
-const G = trait('M15 5l-7 7 7 7'), D = trait('M9 5l7 7-7 7');
-
-/** La photo qui attend la 3D : prise sous le même angle qu'elle. */
-const photo = (p) => `<img class="photo" src="${fileUrl(`img/${p.type === 'burger' || p.type === 'simple' ? 'face/' : ''}${p.id}.webp`)}" alt="">`;
+const el = (nom, cls = '', dedans = '') => { const e = document.createElement(nom); if (cls) e.className = cls; e.innerHTML = dedans; return e; }, trait = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, bouton = (cls, dedans, fait, dit) => { const b = el('button', cls, dedans); b.type = 'button'; b.onclick = fait; if (dit) b.setAttribute('aria-label', dit); return b; };
+const image = (src, cls) => { const i = new Image(); i.src = src; i.alt = ''; i.className = cls; i.draggable = false; i.decoding = 'async'; return i; }, majuscule = (t) => t[0].toUpperCase() + t.slice(1);
+export const photoDe = (t, id) => fileUrl(`img/scene/${t.id}-${id}.webp`), vignette = (p) => `<img src="${fileUrl(`img/face/${p.id}.webp`)}" alt="" loading="lazy">`;
+/** Le décor d'un style, à poser dans une boîte : { el, placer(m) }. */
+export function creerLieu(t) { const e = el('span', 'decor', t.decor?.() ?? ''), l = t.lieu ? image(fileUrl(`img/lieux/${t.id}.webp`), 'lieu') : null; if (l) e.append(l); return { el: e, placer(m) { if (l) poserDecor(l, m); } }; }
+/** Un burger en photo, avec son support s'il part avec lui. */
+export function creerPlat(t, id, support = true) { const e = el('div', 'plat'), I = [...(t.support && support ? [image(photoDe(t, 'support'), 'photo')] : []), image(photoDe(t, id), 'photo')]; e.append(...I); return { el: e, placer(m) { for (const i of I) poserPhoto(i, m); }, pret: Promise.all(I.map((i) => i.decode().catch(() => {}))) }; }
+const G = trait('<path d="M15 5l-7 7 7 7"/>'), D = trait('<path d="M9 5l7 7-7 7"/>'), OUI = trait('<path d="m5 12.500 4.500 4.500L19 7.500"/>'), PLUS = trait('<path d="M6 12h12M12 6v12"/>'), CUBE = trait('<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>');
 
 export function creerStyle(c, t) {
-  const carte = CARTES[c], page = el('div', `theme t-${t.id}`, `<span class="decor">${t.decor()}</span>`), panier = creerPanier(c, vignette); let f = 0, k = 0, mode = '', ouvert = false, sans = [], plus = [], enPlus = false, n = 1, ligne = null, vivant = true, moteur = null, sansModele = false;
-  const ici = () => carte[f].produits[k], aller = (h) => { location.hash = h; }, adresse = (...x) => `#${[c, t.id, ...x].join('/')}`;
-  /* ---------- l'en-tête ---------- */
-  const tete = el('header'), retour = el('a', 'rond', trait('M20 12H4.500M11 5l-7 7 7 7')), enseigne = el('h1', 'enseigne'), inter = bouton('inter', `<i>${SAC}</i>`, () => aller(mode === 'carte' ? adresse('commande') : adresse(ici().id)), 'Commander'); inter.setAttribute('role', 'switch'); enseigne.textContent = nomDe(t.nom); tete.append(retour, enseigne, inter); ajuster(enseigne, () => Math.min(innerWidth, 900) - 166, { mini: 10 });
-  const nav = el('nav', 'familles'); nav.setAttribute('aria-label', 'Familles'); carte.forEach((x, i) => { const b = bouton('', x.nom, () => { if (mode === 'liste') { const s = liste.children[i]; liste.scrollTo({ top: s.offsetTop - 8, behavior: calme() ? 'auto' : 'smooth' }); } else if (i !== f) changer(i, 0, 1); }); nav.append(b); });
-  const marquer = (i) => [...nav.children].forEach((b, j) => { if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-  /* ---------- la scène ---------- */
-  const scene = el('div', 'scene'), voile = el('div', `voile v-${t.passage}`), note = el('span', 'croquis-note', 'Croquis'), couches = bouton('couches', '', () => { ouvert = !ouvert; ouvrir(); }); let plat = null; scene.append(voile, note, couches);
-  const fiche = el('section', 'fiche', '<div class="fiche__t"><h2></h2><b class="prix"></b></div><p class="fiche__p"></p><div class="onglets" role="tablist" aria-label="Personnaliser"></div><div class="ingredients" role="group"></div><div class="pas"></div><div class="achat"></div>'), [h2, cout, dit, onglets, ing, pas, achat] = ['h2', '.prix', '.fiche__p', '.onglets', '.ingredients', '.pas', '.achat'].map((s) => fiche.querySelector(s));
-  const compteur = el('span'); pas.append(bouton('', G, () => suivre(-1), 'Précédent'), compteur, bouton('', D, () => suivre(1), 'Suivant'));
-  const combien = el('output'), moins = bouton('', '−', () => { n = Math.max(1, n - 1); acheter(); }, 'Un de moins'), encore = bouton('', '+', () => { n = Math.min(MAX, n + 1); acheter(); }, 'Un de plus'), quantite = el('div', 'quantite'), ajout = bouton('fort', '', () => { panier.ajouter(ici().id, sans, n, plus); ajout.textContent = 'Ajouté au panier'; ajout.classList.add('fait'); setTimeout(() => { ajout.classList.remove('fait'); if (vivant) acheter(); }, 1300); }); quantite.append(moins, combien, encore); achat.append(quantite, ajout);
-  const acheter = () => { combien.textContent = n; moins.disabled = n < 2; encore.disabled = n >= MAX; cout.textContent = prix(prixDe(ici(), plus)); if (!ajout.classList.contains('fait')) ajout.textContent = `Ajouter, ${prix(prixDe(ici(), plus) * n)}`; };
-  function ouvrir() { const x = ici(), P = x.type === 'burger'; plat?.classList.toggle('ouvert', ouvert); if (moteur && plat?.contains(moteur.canvas)) moteur.ecarter(ouvert && P); couches.textContent = P ? (ouvert ? 'Refermer' : 'Voir les couches') : ouvert ? 'Replier' : 'Ouvrir'; }
-  /** Retirer, ajouter : un onglet pour chacun s'il y a les deux. Le plat change aussitôt. */
-  function personnaliser() {
-    const x = ici(), R = retirables(x), A = ajouts(x), choisi = (i) => (enPlus ? plus.includes(i) : !sans.includes(i)), nom = (i) => PIECES[i][0].toUpperCase() + PIECES[i].slice(1);
-    onglets.hidden = !A.length; onglets.replaceChildren(...(A.length ? [[false, 'Retirer', sans.length], [true, 'Ajouter', plus.length]] : []).map(([o, mot, k]) => { const b = bouton('', k ? `${mot} <i>${k}</i>` : mot, () => { enPlus = o; personnaliser(); }); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(o === enPlus)); return b; })); ing.setAttribute('aria-label', enPlus ? 'Ajouter un ingrédient' : 'Retirer un ingrédient');
-    ing.replaceChildren(...(enPlus ? A.map((s) => s.id) : R).map((i) => { const b = bouton('', enPlus ? `${nom(i)} <span>${prix(PRIX_PLUS[i])}</span>` : nom(i), () => {
-      if (enPlus) plus = plus.includes(i) ? plus.filter((y) => y !== i) : [...plus, i]; else sans = sans.includes(i) ? sans.filter((y) => y !== i) : [...sans, i]; const f = [...ing.children].indexOf(b);
-      if (x.type !== 'burger' && !ouvert) { ouvert = true; ouvrir(); } const s = plat.querySelector('svg.croquis'); if (s) retirer(s, x, sans); if (moteur && plat.contains(moteur.canvas)) moteur.composer(sans, plus); personnaliser(); acheter(); ing.children[f].focus({ preventScroll: true });
-    }); b.setAttribute('aria-pressed', String(choisi(i))); b.classList.toggle('en-plus', enPlus); b.disabled = enPlus && !choisi(i) && plus.length >= MAX_PLUS; return b; }));
+  const TOUS = CARTES[c].flatMap((f) => f.produits), N = TOUS.length, fixe = t.passage === 'toupie'; // fixe : le support reste en place quand on change de burger
+  const page = el('div', 'theme'), panier = creerPanier(c, vignette); page.dataset.style = t.id; let k = 0, vente = false, compose = false, ouvert = false, sans = [], plus = [], ligne = null, moteur = null, attente = null, vivant = true, place = { S: 300, cx: 195, cy: 260 }, vol = null, enVol = false;
+  const ici = () => TOUS[k], adresse = (id = ici().id) => `#${[c, t.id, ...(vente ? ['commande'] : []), id].join('/')}`;
+  /* ---------- les calques ---------- */
+  const lieu = creerLieu(t), support = fixe && t.support ? image(photoDe(t, 'support'), 'photo support') : null, plats = el('div', 'plats'), canvas = el('canvas', 'en3d'), voile = el('div', `voile v-${t.passage}`); let plat = null; canvas.setAttribute('aria-label', 'Burger en 3D : glisser dessus le fait tourner'); if (support) plats.append(support);
+  const poser = (m) => { place = m; lieu.placer(m); if (support) poserPhoto(support, m); plat?.placer(m); moteur?.placer(m); page.style.setProperty('--cy', `${m.cy}px`); };
+  /* ---------- l'en-tête et les outils ---------- */
+  const tete = el('header'), retour = el('a', 'rond', trait('<path d="M20 12H4.500M11 5l-7 7 7 7"/>')), enseigne = el('h1', 'enseigne'), inter = bouton('inter', `<i>${SAC}</i>`, () => { vente = !vente; if (!vente) finir(); location.replace(adresse()); }, 'Commander'); inter.setAttribute('role', 'switch'); retour.setAttribute('aria-label', 'Tous les styles'); enseigne.textContent = nomDe(t.nom); tete.append(retour, enseigne, inter); ajuster(enseigne, () => Math.min(innerWidth, 900) - 166, { mini: 10 });
+  const outils = el('div', 'outils'), en3D = bouton('trois', `${CUBE}<b>3D</b>`, () => { regler3D(!trois.actif); basculer(); }, 'Vue 3D'), caddie = bouton('caddie', `${SAC}<b></b><span></span>`, () => panier.ouvrir());
+  const couches = bouton('couches', '', () => { ouvert = !ouvert; if (ouvert && !trois.actif) { regler3D(true); basculer(); } etager(); }), prec = bouton('cote prec', G, () => suivre(-1), 'Burger précédent'), suiv = bouton('cote suiv', D, () => suivre(1), 'Burger suivant');
+  /* ---------- la fiche ---------- */
+  const fiche = el('section', 'fiche', '<h2 class="titre"></h2><p class="cout chiffre"></p><p class="avec"></p><div class="points" aria-hidden="true"></div><div class="duo"></div>'), [titre, cout, avec, points, duo] = [...fiche.children], poignee = bouton('poignee', '', () => menu.ouvrir(t.id), 'Voir toute la carte'); fiche.prepend(poignee); points.append(...TOUS.map(() => el('i')));
+  const dire = el('p', 'vh'); dire.setAttribute('aria-live', 'polite'); const ajoutes = new Map(), ajouter = () => bouton('bouton', '', (e) => { panier.ajouter(ici().id, sans, 1, plus); const b = e.currentTarget; b.textContent = 'Ajouté'; clearTimeout(ajoutes.get(b)); ajoutes.set(b, setTimeout(() => { ajoutes.delete(b); chiffrer(); }, 1300)); }), ajout1 = ajouter(), ajout2 = ajouter();
+  duo.append(bouton('bouton vide', 'Personnaliser', () => composer(true)), ajout1);
+  /* ---------- « Personnaliser » : un panneau à part, le burger reste sous les yeux ---------- */
+  const perso = el('section', 'perso', '<header><h2 class="titre"></h2><p class="cout chiffre" aria-live="polite"></p></header><div class="defile"></div><div class="duo"></div>'), choix = perso.children[1], annuler = bouton('bouton vide', 'Annuler', () => composer(false)); perso.lastChild.append(annuler, ajout2); perso.inert = true; perso.setAttribute('aria-label', 'Personnaliser');
+  function chiffrer() { const p = prix(prixDe(ici(), plus)); cout.textContent = perso.querySelector('.cout').textContent = p; for (const b of [ajout1, ajout2]) if (!ajoutes.has(b)) b.textContent = b === ajout1 ? `Ajouter` : `Ajouter, ${p}`; annuler.textContent = sans.length || plus.length ? 'Annuler' : 'Fermer'; }
+  function garnirPerso() {
+    const x = ici(), puce = (i, ajoute) => { const b = bouton('puce', `${PLUS}${OUI}<span>${majuscule(PIECES[i])}</span>${ajoute ? `<small>${prix(PRIX_PLUS[i])}</small>` : ''}`, () => { if (ajoute) plus = plus.includes(i) ? plus.filter((y) => y !== i) : [...plus, i]; else sans = sans.includes(i) ? sans.filter((y) => y !== i) : [...sans, i]; cocher(); chiffrer(); if (visible()) moteur.composer(sans, plus); }); b.dataset.ing = i; if (ajoute) b.dataset.plus = ''; return b; };
+    const groupe = (mot, L, a) => { const f = el('fieldset', '', `<legend>${mot}</legend><div class="puces"></div>`); f.lastChild.append(...L.map((i) => puce(i, a))); return f; }, A = ajouts(x).map((s) => s.id), R = retirables(x); perso.querySelector('.titre').textContent = x.nom; choix.replaceChildren(...(R.length ? [groupe('Dans votre burger', R, false)] : []), ...(A.length ? [groupe(`Ajouter, ${MAX_PLUS} au maximum`, A, true)] : [])); choix.scrollTop = 0; cocher();
   }
-  function ecrire() {
-    const x = ici(); h2.textContent = x.nom; dit.textContent = texte(x); compteur.textContent = `${k + 1} sur ${carte[f].produits.length}`; const en3d = livre(x) && !sansModele; note.hidden = en3d; couches.hidden = x.type === 'simple' || (en3d && x.type !== 'burger'); if (mode === 'carte') marquer(f);
-personnaliser(); acheter(); ouvrir();
+  function cocher() { for (const b of choix.querySelectorAll('.puce')) { const i = b.dataset.ing, a = 'plus' in b.dataset, la = a ? plus.includes(i) : !sans.includes(i); b.setAttribute('aria-pressed', String(la)); b.classList.toggle('retiree', !a && !la); b.disabled = a && !la && plus.length >= MAX_PLUS; } }
+  function composer(oui) { if (oui === compose || enVol) return; compose = oui; ligne?.progress(1); if (oui) { if (!trois.actif) { regler3D(true); basculer(); } garnirPerso(); ouvert = false; etager(); } else { sans = []; plus = []; if (visible()) moteur.composer(sans, plus); chiffrer(); } page.classList.toggle('compose', oui); perso.inert = !oui; fiche.inert = oui; mesurer(); if (oui) annuler.focus({ preventScroll: true }); }
+  const finir = () => composer(false);
+  /* ---------- la place du burger ---------- */
+  const large = () => page.clientWidth >= 900;
+  function cible() { const L = page.clientWidth, H = page.clientHeight, g = large(); if (g) return cadrer(L * 0.6, 84, H - 18, 700); const bas = H - (compose ? perso : fiche).offsetHeight, haut = compose ? 58 : t.id === 'motel' ? 92 : 76; page.style.setProperty('--bas', `${H - bas}px`); return cadrer(L, haut, bas); }
+  function mesurer(duree = 0.5) { if (!page.isConnected) return; moteur?.taille(page.clientWidth, page.clientHeight); vol?.kill(); vol = null; const a = place, b = cible(); if (!duree || calme()) return poser(b); const q = { t: 0 }; vol = gsap.to(q, { t: 1, duration: duree, ease: 'power3.out', onUpdate: () => poser(entre(a, b, q.t)), onComplete: () => { vol = null; } }); }
+  /* ---------- le texte ---------- */
+  function ecrire(d = 0) { const x = ici(); titre.textContent = x.nom; avec.textContent = texte(x); [...points.children].forEach((i, n) => i.classList.toggle('ici', n === k)); chiffrer(); etager(); dire.textContent = `${x.nom}, ${prix(x.prix)}`; if (d && !calme()) gsap.fromTo([titre, cout, avec], { x: 34 * d, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42, stagger: 0.05, delay: 0.16, ease: 'power3.out', clearProps: 'transform,opacity' }); history.replaceState(null, '', adresse()); if (page.isConnected) cible(); }
+  function etager() { couches.hidden = ici().type !== 'burger'; couches.textContent = ouvert ? 'Refermer' : 'Voir les couches'; if (visible()) moteur.ecarter(ouvert); }
+  /* ---------- la 3D : elle prend la place de la photo, au pixel près ---------- */
+  const visible = () => page.classList.contains('en-3d') && !!moteur && !moteur.mort, montrerPhoto = () => page.classList.remove('en-3d');
+  async function basculer() {
+    en3D.setAttribute('aria-pressed', String(trois.actif)); if (!trois.actif) { ouvert = false; etager(); if (compose) finir(); ligne?.progress(1); return montrerPhoto(); } const x = ici();
+    try { attente ??= import('./scene3d.js').then((m) => m.creerScene3D({ canvas, style: t, perdu: () => { moteur = attente = null; montrerPhoto(); const n = canvas.cloneNode(); canvas.replaceWith(n); page.classList.add('sans-3d'); } })); const m = await attente; if (!vivant) return m.jeter(); moteur = m; moteur.taille(page.clientWidth, page.clientHeight); await moteur.lire(x.id); while (ligne || vol || enVol) await new Promise((f) => { setTimeout(f, 40); }); /* rien de lourd pendant un passage */ if (!vivant || ici() !== x || !trois.actif || visible()) return; moteur.placer(place); if (!await moteur.montrer(x.id) || ici() !== x) return; moteur.composer(sans, plus); page.classList.add('en-3d'); if (ouvert) moteur.ecarter(true); voisins(); } catch (e) { console.warn('3D indisponible :', e.message); page.classList.add('sans-3d'); }
   }
-  function garnir(boite, x) { // le croquis tout de suite ; la 3D prend sa place si la banque a livré le plat
-    if (!livre(x) || sansModele) { boite.innerHTML = dessiner(x, sans); return; } boite.innerHTML = photo(x);
-    (async () => { try { moteur ??= await (await import('./scene3d.js')).creerScene3D({ perdu: () => { moteur = null; if (vivant && plat) { plat.innerHTML = photo(ici()); plat.classList.remove('a3d'); } } }); if (!vivant) { moteur?.jeter(); return; } await moteur.lire(x.id); while (ligne) await new Promise((f) => { setTimeout(f, 50); }); /* rien de lourd pendant un passage */ if (!vivant || boite !== plat) return; boite.append(moteur.canvas); if (!await moteur.montrer(x, sans, boite.querySelector('.photo')) || boite !== plat) return; moteur.composer(sans, plus); boite.classList.add('a3d'); if (ouvert) moteur.ecarter(true); } catch (e) { console.warn('3D indisponible :', e.message); } })();
+  async function voisins() { const x = ici(); for (const d of [1, -1]) { await new Promise((f) => { setTimeout(f, 500); }); if (!vivant || !moteur || ici() !== x) return; const v = TOUS[(k + d + N) % N]; new Image().src = photoDe(t, v.id); await moteur.lire(v.id).catch(() => {}); } }
+  /* ---------- d'un burger à l'autre ---------- */
+  function changer(n, d, photoEnVol = false) {
+    if (n === k && plat) return; ligne?.progress(1); if (compose) finir(); vol?.progress(1); const avant = plat, vu3D = visible(); k = n; ouvert = false; sans = []; plus = []; const x = ici(), suivant = creerPlat(t, x.id, !fixe); suivant.placer(place);
+    if (d && vu3D && fixe && moteur.charge(x.id) && !calme()) { plats.append(suivant.el); suivant.el.style.visibility = 'hidden'; plat = suivant; ecrire(d); moteur.devenir(x.id, d, () => {}, () => { avant.el.remove(); suivant.el.style.visibility = ''; mesurer(); voisins(); }); return; }
+    if (vu3D && !fixe && avant) { const im = moteur.figer(); im.className = 'fige'; avant.el.replaceChildren(im); } montrerPhoto(); plats.append(suivant.el); plat = suivant; ecrire(d); if (!avant) return basculer();
+    if (photoEnVol) { avant.el.remove(); return; } ligne = passer(d ? t.passage : t.passage, { page, sort: avant.el, entre: suivant.el, voile, d: d || 1, m: place }, () => { avant.el.remove(); ligne = null; mesurer(); basculer(); });
   }
-  function changer(nf, nk, d) {
-    ligne?.progress(1); const sort = plat; if (sort && moteur && sort.contains(moteur.canvas)) { const im = moteur.figer(); sort.replaceChildren(im); } f = nf; k = nk; ouvert = false; sans = []; plus = []; enPlus = false; n = 1; plat = el('div', 'plat'); garnir(plat, ici()); scene.insertBefore(plat, voile); ecrire(); if (mode === 'carte' || mode === 'fiche') history.replaceState(null, '', mode === 'carte' ? adresse(ici().id) : adresse('commande', ici().id));
-    if (!sort) return; if (!d) { sort.remove(); return; } ligne = passer(t.passage, { page, sort, entre: plat, voile, d }, () => { sort.remove(); ligne = null; }); if (!calme()) gsap.fromTo([h2, cout, dit], { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, stagger: 0.05, delay: 0.3, ease: 'power2.out', clearProps: 'transform,opacity' });
-  }
-  const suivre = (d) => { const L = carte[f].produits.length; if (L > 1) changer(f, (k + d + L) % L, d); };
-  let x0 = null; page.addEventListener('pointerdown', (e) => { x0 = mode === 'liste' || e.target.closest('button, a, dialog, canvas') ? null : [e.clientX, e.clientY]; }); page.addEventListener('pointerup', (e) => { if (x0 && Math.abs(e.clientX - x0[0]) > 45 && Math.abs(e.clientX - x0[0]) > Math.abs(e.clientY - x0[1])) suivre(e.clientX < x0[0] ? 1 : -1); x0 = null; }); page.addEventListener('pointercancel', () => { x0 = null; });
-  /* ---------- la commande ---------- */
-  const liste = el('main', 'liste'); carte.forEach((x) => { const s = el('section', '', `<h2>${x.nom}</h2>`), u = el('ul'); for (const p of x.produits) { const li = el('li'), a = el('a', 'ligne', `<span class="mini">${vignette(p)}</span><span><b></b><small></small><i>${prix(p.prix)}</i></span>`); li.dataset.id = p.id; a.href = adresse('commande', p.id); a.querySelector('b').textContent = p.nom; a.querySelector('small').textContent = texte(p); li.append(a, bouton('plus', '+', (e) => { panier.ajouter(p.id); if (!calme()) gsap.fromTo(e.currentTarget, { scale: 0.8 }, { scale: 1, duration: 0.45, ease: 'back.out(3)' }); }, `Ajouter ${p.nom}`)); u.append(li); } s.append(u); liste.append(s); });
-  liste.addEventListener('scroll', () => { const S = [...liste.children]; let i = S.findLastIndex((s) => s.offsetTop <= liste.scrollTop + 90); if (liste.scrollTop + liste.clientHeight >= liste.scrollHeight - 4) i = S.length - 1; marquer(Math.max(0, i)); }, { passive: true });
-  const caddie = bouton('caddie', `${SAC}<b></b><span></span>`, () => panier.ouvrir()); let dernier = panier.compte();
-  const compter = () => { const m = panier.compte(); caddie.hidden = !m; page.classList.toggle('a-panier', m > 0); caddie.querySelector('b').textContent = m; caddie.querySelector('span').textContent = prix(panier.sous()); caddie.setAttribute('aria-label', `Voir le panier, ${nombre(m)}, ${prix(panier.sous())}`); if (m > dernier && !calme()) gsap.fromTo(caddie, { scale: 1.1 }, { scale: 1, duration: 0.5, ease: 'back.out(3)', clearProps: 'transform' }); dernier = m; }; const oublier = panier.suivre(compter);
-  page.append(tete, nav, scene, fiche, liste, caddie, panier.el); compter();
+  const suivre = (d) => { if (enVol || compose || moteur?.occupee) return; changer((k + d + N) % N, d); };
+  /** Depuis la carte : la photo touchée grandit jusqu'à la scène. */
+  function venir(x, rect) { const n = TOUS.indexOf(x); if (n === k || enVol) return; if (calme()) return changer(n, 1); changer(n, 0, true); enVol = true; const b = cible(), S0 = rect.width / 0.8, a = { S: S0, cx: rect.left + rect.width / 2, cy: rect.top + rect.height / 2 + 0.03 * S0 }; plat.el.classList.add('devant'); if (support) support.style.opacity = 0; lieu.placer(b); const q = { t: 0 }; plat.placer(a); page.style.setProperty('--cy', `${b.cy}px`);
+    gsap.to(q, { t: 1, duration: 0.62, ease: 'power3.inOut', onUpdate: () => plat.placer(entre(a, b, q.t)), onComplete: () => { plat.el.classList.remove('devant'); enVol = false; poser(b); if (support) gsap.to(support, { opacity: 1, duration: 0.2 }); basculer(); } }); }
+  const menu = creerMenu({ hote: page, reduit: calme(), familles: CARTES[c], vignette: (e, r) => { e.innerHTML = vignette(r); }, texte, prix: (r) => prix(r.prix), choisir: venir, brancher: (rangee, r) => { rangee.append(bouton('bouton', '', (e) => { panier.ajouter(r.id); if (!calme()) gsap.fromTo(e.currentTarget, { scale: 0.8 }, { scale: 1, duration: 0.45, ease: 'back.out(3)' }); }, `Ajouter ${r.nom}`)); } }); menu.bouton.onclick = () => menu.ouvrir(t.id); outils.append(en3D, caddie, menu.bouton);
+  /* ---------- le panier ---------- */
+  let dernier = panier.compte(); const compter = () => { const m = panier.compte(); caddie.hidden = !m; caddie.querySelector('b').textContent = m; caddie.querySelector('span').textContent = prix(panier.sous()); caddie.setAttribute('aria-label', `Voir le panier, ${nombre(m)}, ${prix(panier.sous())}`); if (m > dernier && !calme()) gsap.fromTo(caddie, { scale: 1.18 }, { scale: 1, duration: 0.5, ease: 'back.out(3)', clearProps: 'transform' }); dernier = m; }, oublier = panier.suivre(compter);
+  page.append(lieu.el, plats, canvas, voile, tete, outils, prec, suiv, couches, fiche, perso, menu.el, dire, panier.el); compter(); en3D.setAttribute('aria-pressed', String(trois.actif));
+  /* ---------- les gestes ---------- */
+  let geste = null; page.addEventListener('pointerdown', (e) => { geste = e.button > 0 || compose || enVol || e.target.closest('button:not(.poignee), a, dialog, .menu, .perso') || (visible() && e.target.closest('canvas')) ? null : { x: e.clientX, y: e.clientY, id: e.pointerId }; });
+  page.addEventListener('pointermove', (e) => { if (!geste || e.pointerId !== geste.id) return; if (geste.menu) return menu.suivre(e); const dx = e.clientX - geste.x, dy = e.clientY - geste.y; if (dy < -9 && -dy > Math.abs(dx)) { geste.menu = true; try { page.setPointerCapture(e.pointerId); } catch { /* déjà parti */ } menu.saisir(e, t.id); } });
+  for (const f of ['pointerup', 'pointercancel']) page.addEventListener(f, (e) => { if (!geste || e.pointerId !== geste.id) return; const g = geste; geste = null; if (g.menu) return menu.lacher(e); const dx = e.clientX - g.x; if (f === 'pointerup' && Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(e.clientY - g.y)) suivre(dx < 0 ? 1 : -1); });
+  page.addEventListener('wheel', (e) => { if (!menu.ouvert && !compose && !panier.el.open && !e.target.closest('.menu, .defile') && e.deltaY > 24) menu.ouvrir(t.id); }, { passive: true }); const surTaille = () => mesurer(0); addEventListener('resize', surTaille);
 
-  /** Un plat glisse de sa ligne jusqu'à la scène, et retour : on ne le perd jamais de vue. */
-  const miniDe = (id) => liste.querySelector(`[data-id="${id}"] .mini`), cadre = (e) => (e?.querySelector('svg.croquis, img, canvas') ?? e)?.getBoundingClientRect();
-  function voler(de, a, quoi, fin) { gsap.fromTo(quoi, { x: de.left + de.width / 2 - a.left - a.width / 2, y: de.top + de.height / 2 - a.top - a.height / 2, scale: de.height / a.height }, { x: 0, y: 0, scale: 1, duration: 0.52, ease: 'power3.out', clearProps: 'transform', onComplete: fin }); }
   return {
     el: page,
-    /** m : carte, liste ou fiche ; id : le produit. */
-    aller(m, id) {
-      const avant = mode, p = id && trouver(c, id); if (m === 'fiche' && !p) m = 'liste'; const de = m === 'fiche' && avant === 'liste' ? cadre(miniDe(id)) : m === 'liste' && avant === 'fiche' ? cadre(plat) : null, partant = m === 'liste' && avant === 'fiche' ? ici().id : null; ligne?.progress(1);
-      mode = m; page.classList.remove('m-carte', 'm-liste', 'm-fiche'); page.classList.add(`m-${m}`); inter.setAttribute('aria-checked', String(m !== 'carte')); retour.href = m === 'fiche' ? adresse('commande') : m === 'liste' ? `#${c}/commande` : `#${c}`; retour.setAttribute('aria-label', m === 'fiche' ? 'Revenir à la liste' : 'Tous les styles'); document.title = `${nomDe(t.nom)} | Cartes 3D`;
-      if (p) { const nf = carte.findIndex((x) => x.produits.includes(p)), nk = carte[nf].produits.indexOf(p); if (!plat || nf !== f || nk !== k || m === 'fiche') changer(nf, nk, 0); else ecrire(); } else if (!plat) changer(0, 0, 0); else ecrire(); if (m === 'liste') marquer(0);
-      if (!de || calme()) return;
-      if (m === 'fiche') { voler(de, cadre(plat), plat); gsap.fromTo(fiche, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: 'power3.out', clearProps: 'transform,opacity' }); }
-      else { const li = miniDe(partant); li.scrollIntoView({ block: 'nearest' }); const a = cadre(li), copie = li.firstElementChild.cloneNode(true); copie.classList.add('vole'); Object.assign(copie.style, { left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px` }); page.append(copie); li.style.visibility = 'hidden'; voler(de, a, copie, () => { copie.remove(); li.style.visibility = ''; }); gsap.fromTo(liste, { opacity: 0 }, { opacity: 1, duration: 0.3, clearProps: 'opacity' }); }
+    /** vente : le mode commande ; id : le burger ; depuis : { rect, m }, la bande de l'accueil et la place du burger dedans, d'où tout s'ouvre. */
+    aller({ vente: v, id, carte, depuis }) {
+      const premier = !plat, change = v !== page.classList.contains('vente'); vente = v; page.classList.toggle('vente', v); inter.setAttribute('aria-checked', String(v)); retour.href = v ? `#${c}/commande` : `#${c}`; document.title = `${nomDe(t.nom)} | Cartes 3D`; const p = trouver(c, id ?? t.vitrine) ?? TOUS[0], n = TOUS.indexOf(p); if (premier || n !== k) changer(n, 0); else ecrire(); if (!premier) { if (change) mesurer(); return; }
+      if (!depuis || calme()) { mesurer(0); } else { enVol = true; const { rect: r, m } = depuis, L = page.clientWidth, H = page.clientHeight, b = cible(), q = { t: 0 }, bord = (u) => `inset(${r.top * (1 - u)}px ${(L - r.right) * (1 - u)}px ${(H - r.bottom) * (1 - u)}px ${r.left * (1 - u)}px)`; poser(m); page.style.clipPath = bord(0); page.classList.add('entre'); requestAnimationFrame(() => page.classList.remove('entre'));
+        gsap.to(q, { t: 1, duration: 0.72, ease: 'power3.inOut', onUpdate: () => { page.style.clipPath = bord(q.t); poser(entre(m, b, q.t)); }, onComplete: () => { page.style.clipPath = ''; enVol = false; mesurer(0); } }); }
+      if (carte) menu.ouvrir(t.id);
     },
-    touche(e) { if (panier.el.open || e.target.closest?.('input')) return; if (e.key === 'Escape') aller(retour.getAttribute('href')); else if (mode !== 'liste') { if (e.key === 'ArrowRight') suivre(1); if (e.key === 'ArrowLeft') suivre(-1); } },
-    jeter() { vivant = false; ligne?.kill(); oublier(); moteur?.jeter(); moteur = null; if (panier.el.open) panier.el.close(); },
+    /** Tout se replie dans la bande de l'accueil. */
+    sortir(rect, m) { if (calme() || !rect) return Promise.resolve(); enVol = true; menu.fermer(false); ligne?.progress(1); vol?.kill(); ouvert = false; montrerPhoto(); page.classList.add('sort'); const a = place, L = page.clientWidth, H = page.clientHeight, q = { t: 0 }; return new Promise((f) => { gsap.to(q, { t: 1, duration: 0.5, ease: 'power3.inOut', onUpdate: () => { const u = q.t; page.style.clipPath = `inset(${rect.top * u}px ${(L - rect.right) * u}px ${(H - rect.bottom) * u}px ${rect.left * u}px)`; poser(entre(a, m, u)); }, onComplete: f }); }); },
+    get burger() { return ici().id; },
+    touche(e) { if (panier.el.open || e.target.closest?.('input')) return; if (menu.ouvert) { if (e.key === 'Escape') menu.fermer(); return; } if (e.key === 'Escape') { if (compose) finir(); else location.hash = retour.getAttribute('href'); } else if (e.key === 'ArrowRight') suivre(1); else if (e.key === 'ArrowLeft') suivre(-1); },
+    jeter() { vivant = false; ligne?.kill(); vol?.kill(); oublier(); removeEventListener('resize', surTaille); moteur?.jeter(); moteur = null; if (panier.el.open) panier.el.close(); page.remove(); },
+    get moteur() { return moteur; }, poser,
   };
 }
